@@ -1,0 +1,756 @@
+@import 'tailwindcss';
+
+/* Black, sand and coral. */
+:root {
+  color-scheme: dark;
+  --black: #0a0a0a;
+  --sand: #d8ccb8;
+  --coral: #eb5939;
+  --brown: #221c16;
+  --brown-ink: #4a4338;
+  --coral-ink: #2b0f08;
+  --sand-line: #a89c87;
+  --ground: var(--black);
+  --surface: #171614;
+  --ink: var(--sand);
+  --muted: #9d9384;
+  --line: #3a362f;
+  --bar: #7a7061;
+  --accent: var(--coral);
+  --accent-press: #f06c4e;
+  --on-accent: var(--black);
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+/* The contact block turns the colours around. */
+.sand {
+  --ground: var(--sand);
+  --ink: var(--black);
+  --muted: var(--brown-ink);
+  --line: var(--sand-line);
+}
+
+@theme inline {
+  --color-*: initial;
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-device: var(--black);
+  --color-sand: var(--sand);
+
+  --shadow-window: 0 2px 6px rgb(40 26 12 / 0.18), 0 24px 48px -12px rgb(40 26 12 / 0.45);
+  --color-accent: var(--accent);
+  --color-accent-press: var(--accent-press);
+  --color-on-accent: var(--on-accent);
+
+  --font-sans: var(--font-site), system-ui, sans-serif;
+
+  --text-*: initial;
+  --text-small: 0.9375rem;
+  --text-small--line-height: 1.5;
+  --text-body: 1.0625rem;
+  --text-body--line-height: 1.6;
+  --text-title: clamp(1.25rem, 1.1rem + 0.6vw, 1.625rem);
+  --text-title--line-height: 1.35;
+  --text-heading: clamp(1.75rem, 1.35rem + 1.8vw, 3rem);
+  --text-heading--line-height: 1.1;
+  --text-name: calc(var(--u, 1vw) * 15);
+  --text-name--line-height: 1;
+
+  --radius-*: initial;
+  --radius-frame: 14px;
+  --radius-phone: 10px;
+}
+
+@layer base {
+  html {
+    background: var(--ground);
+    scrollbar-color: var(--bar) var(--ground);
+    -webkit-text-size-adjust: 100%;
+  }
+  html,
+  body {
+    overflow-x: clip;
+  }
+  body {
+    overflow-wrap: anywhere;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+  p {
+    text-wrap: pretty;
+  }
+  :focus-visible {
+    /* --ink always contrasts with the section; the text colour of a filled button does not. */
+    outline: 2px solid var(--ink);
+    outline-offset: 4px;
+    border-radius: 4px;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--on-accent);
+  }
+}
+
+@utility wrap {
+  width: 100%;
+  max-width: 84rem;
+  margin-inline: auto;
+  padding-inline: clamp(1.25rem, 4vw, 3.5rem);
+}
+
+@utility button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  height: 3rem;
+  padding-inline: 1.25rem;
+  border-radius: 999px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition:
+    transform 160ms var(--ease),
+    background-color 160ms var(--ease),
+    border-color 160ms var(--ease);
+  &:active {
+    transform: scale(0.97);
+  }
+  &:focus-visible {
+    border-radius: 999px;
+  }
+}
+
+/* 44px tap area without changing how the link looks. */
+@utility tap {
+  position: relative;
+  &::after {
+    content: '';
+    position: absolute;
+    inset: 50% -0.375rem auto;
+    height: 2.75rem;
+    transform: translateY(-50%);
+  }
+}
+
+/* The name stands on both sides of the face and tucks behind it. Everything is
+   measured in --u, so the gap always matches the width of the head. */
+.hero {
+  --u: 1vw;
+  background: radial-gradient(
+    var(--glow, ellipse 78% 34% at 58% 35%),
+    rgb(from var(--coral) r g b / 0.17),
+    rgb(from var(--coral) r g b / 0.11) 32%,
+    rgb(from var(--coral) r g b / 0.045) 62%,
+    rgb(from var(--coral) r g b / 0.012) 84%,
+    transparent
+  );
+}
+.portrait {
+  aspect-ratio: 1400 / 1375;
+  mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / 0.2) 6%, rgb(0 0 0 / 0.75) 15%, black 24%);
+}
+/* Once the picture stops at the screen edge, the cut shoulder has to fade too. */
+@media (min-width: 36rem) {
+  .portrait {
+    mask-image:
+      linear-gradient(to top, transparent, rgb(0 0 0 / 0.2) 6%, rgb(0 0 0 / 0.75) 15%, black 24%),
+      linear-gradient(to left, transparent, rgb(0 0 0 / 0.25) 5%, rgb(0 0 0 / 0.8) 13%, black 20%);
+    mask-composite: intersect;
+  }
+}
+@media (min-width: 64rem) {
+  .hero {
+    --u: min(1vw, 1.65svh, 16.5px);
+    --glow: ellipse 50% 50% at 55% 50%;
+    min-height: max(40rem, min(100svh, 68vw));
+  }
+  .hero-name {
+    font-size: calc(var(--u) * 10.5);
+    position: absolute;
+    inset-inline: 0;
+    bottom: calc(var(--u) * 26.5);
+    display: grid;
+    grid-template-columns: 1fr calc(var(--u) * 26.5) 1fr;
+  }
+  .portrait {
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: calc(var(--u) * 58);
+    margin-left: calc(var(--u) * -28.1);
+  }
+}
+
+/* Project bars. On a desktop each one is full height and lies over the one before;
+   opening a bar slides the later ones down. On a phone they are plain cards. */
+.bar-coral {
+  --ground: var(--coral);
+  --ink: var(--black);
+  --muted: var(--coral-ink);
+}
+.bar-dark {
+  --ground: var(--brown);
+  --ink: var(--sand);
+  --muted: var(--sand-line);
+}
+.bars {
+  display: grid;
+  gap: 1rem;
+}
+.bar {
+  display: block;
+  position: relative;
+  overflow: hidden;
+  border-radius: 24px;
+  /* Drawn above the picture and inside the part the next bar leaves visible. */
+  &:focus-visible {
+    border-radius: 24px;
+    outline: none;
+  }
+  &:focus-visible::after {
+    content: '';
+    position: absolute;
+    inset: 0.5rem;
+    border: 2px solid;
+    border-radius: 16px;
+  }
+}
+.bar-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  padding: 1.5rem;
+}
+.bar-name,
+.loud {
+  font-size: clamp(2.5rem, 5.6vw, 5rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  font-weight: 600;
+}
+.bar-side {
+  display: none;
+}
+.bar-copy {
+  margin-top: 1rem;
+}
+.bar-figure {
+  margin-top: 2rem;
+  font-size: clamp(4rem, 9vw, 8rem);
+  white-space: nowrap;
+}
+.bar-note {
+  margin-top: 0.5rem;
+  max-width: 22rem;
+}
+.bar-link {
+  margin-top: 1.25rem;
+  transition:
+    background-color 200ms var(--ease),
+    color 200ms var(--ease);
+}
+.bar-art {
+  max-width: none;
+  height: auto;
+  align-self: center;
+}
+
+/* Phone: the picture takes a different place in every card. */
+@media (max-width: 47.99rem) {
+  .suitcase .bar-art {
+    order: 1;
+    width: 92%;
+    margin: 2rem 0 -4.5rem;
+  }
+  .water .bar-art {
+    order: 1;
+    align-self: flex-start;
+    width: calc(100% + 13rem);
+    margin: 1.5rem 0 0 -9rem;
+    & ~ .bar-figure,
+    & ~ .bar-note,
+    & ~ .bar-link {
+      order: 2;
+    }
+    & ~ .bar-figure {
+      margin-top: 1rem;
+    }
+  }
+  .ribbon .bar-art {
+    width: calc(100% + 3rem);
+    margin: 0 -1.5rem 1.5rem;
+  }
+  .pad .bar-art {
+    order: 1;
+    width: 78%;
+    margin: 2rem 0;
+    & ~ .bar-copy,
+    & ~ .bar-link {
+      order: 2;
+    }
+  }
+}
+
+/* From a tablet up each card has its own arrangement on the same height. */
+@media (min-width: 48rem) {
+  .bars {
+    --strip: 6.25rem;
+    --open: 30rem;
+  }
+  .bar-in {
+    display: grid;
+    height: var(--open);
+    padding: 0 2.5rem 2rem;
+    column-gap: 2rem;
+    grid-template-rows: var(--strip) auto 1fr auto;
+    justify-items: start;
+  }
+  .bar-in > * {
+    position: relative;
+    margin: 0;
+  }
+  .bar-in > .bar-art {
+    position: absolute;
+  }
+  .bar-in > h3 {
+    grid-row: 1;
+    grid-column: 1 / -1;
+    align-self: center;
+  }
+
+  /* Text down the left, suitcase standing on the right edge of the card. */
+  .suitcase {
+    & .bar-in {
+      grid-template-columns: min(25rem, 48%) 1fr;
+      grid-template-rows: var(--strip) auto 1fr auto auto;
+    }
+    & .bar-copy {
+      grid-row: 2;
+    }
+    & .bar-figure {
+      grid-row: 3;
+      align-self: end;
+    }
+    & .bar-note {
+      grid-row: 4;
+      margin-top: 0.5rem;
+    }
+    & .bar-link {
+      grid-row: 5;
+      margin-top: 1.25rem;
+    }
+    & .bar-art {
+      right: 4%;
+      top: 1rem;
+      width: min(30rem, 47%);
+    }
+  }
+
+  /* The water runs through the whole card under the text. */
+  .water {
+    & .bar-in {
+      grid-template-columns: auto 1fr;
+      grid-template-rows: var(--strip) auto auto 1fr;
+    }
+    & .bar-figure {
+      grid-row: 2 / 4;
+    }
+    & .bar-copy {
+      grid-row: 2;
+      grid-column: 2;
+      max-width: 30rem;
+    }
+    & .bar-note {
+      grid-row: 3;
+      grid-column: 2;
+      margin-top: 0.75rem;
+    }
+    & .bar-link {
+      grid-row: 4;
+      grid-column: 1 / -1;
+      align-self: end;
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--ground);
+    }
+    & .bar-art {
+      /* Wider than the card, so the sleeve leaves through the right edge. */
+      left: 0;
+      bottom: -4.5rem;
+      width: 109%;
+    }
+  }
+
+  /* Mirrored: the hand writes in from the left, the text hangs on the right. */
+  .ribbon {
+    & .bar-in {
+      grid-template-columns: 1fr 22rem;
+      grid-template-rows: var(--strip) auto 1fr auto auto;
+    }
+    & h3 {
+      justify-self: end;
+    }
+    & .bar-copy {
+      grid-row: 2;
+    }
+    & .bar-figure {
+      grid-row: 3;
+      align-self: end;
+    }
+    & .bar-note {
+      grid-row: 4;
+      margin-top: 0.5rem;
+    }
+    & .bar-link {
+      grid-row: 5;
+      margin-top: 1.25rem;
+    }
+    & .bar-in > :not(.bar-art, h3, .bar-side) {
+      grid-column: 2;
+    }
+    & .bar-art {
+      left: 0;
+      bottom: 0.5rem;
+      width: min(100% - 27rem, 44rem);
+    }
+  }
+
+  /* Three columns with the controller standing between the words. */
+  .pad {
+    & .bar-in {
+      grid-template-columns: 1fr 1fr 1fr;
+    }
+    & .bar-copy {
+      grid-row: 2;
+    }
+    & .bar-link {
+      grid-row: 4;
+      grid-column: 1;
+    }
+    & .bar-figure {
+      grid-row: 2 / 4;
+      grid-column: 3;
+      align-self: end;
+    }
+    & .bar-note {
+      grid-row: 4;
+      grid-column: 3;
+      margin-top: 0.75rem;
+    }
+    & .bar-art {
+      height: calc(100% - 2rem);
+      width: auto;
+      top: 1rem;
+      left: 47%;
+      translate: -50%;
+    }
+  }
+}
+@media (min-width: 48rem) and (max-width: 63.99rem) {
+  .ribbon .bar-in {
+    grid-template-columns: 1fr 19rem;
+  }
+  .ribbon .bar-art {
+    bottom: 6rem;
+    width: calc(100% - 23rem);
+  }
+  .water .bar-art {
+    bottom: -2rem;
+  }
+  .pad .bar-art {
+    top: 6rem;
+    left: 49%;
+    height: 18rem;
+  }
+}
+@media (min-width: 64rem) {
+  .bars {
+    position: relative;
+    display: block;
+    height: calc(var(--strip) * 3 + var(--open));
+    /* clip, not hidden: focusing a covered bar must not scroll the stack. */
+    overflow: clip;
+    border-radius: 24px;
+    & li {
+      position: absolute;
+      inset-inline: 0;
+      top: 0;
+      transform: translateY(calc(var(--i) * var(--strip) + var(--down) * (var(--open) - var(--strip))));
+      transition: transform 520ms var(--ease);
+    }
+  }
+  /* The extra height sits behind the next bar's round corners. */
+  .bar {
+    height: calc(var(--open) + 1.5rem);
+  }
+  .bars li:last-child .bar {
+    height: var(--open);
+  }
+  .bar:focus-visible::after {
+    bottom: auto;
+    height: calc(var(--open) - 1rem);
+  }
+  .bar-side {
+    display: block;
+    grid-row: 1;
+    grid-column: 1 / -1;
+    place-self: center end;
+  }
+  .ribbon .bar-side {
+    justify-self: start;
+  }
+  .bar-side,
+  .bar-art {
+    transition: opacity 300ms var(--ease);
+  }
+  .bar[data-open='true'] .bar-side,
+  .bar[data-open='false'] .bar-art {
+    opacity: 0;
+  }
+}
+
+/* Project title: as loud as the name on the home page. */
+.case-name {
+  font-size: clamp(3.5rem, 11vw, 10rem);
+  line-height: 1;
+}
+
+/* The services machine. Four pictures side by side make one drawing, so a plain grid already works. */
+.machine {
+  scroll-margin-top: 0;
+}
+.machine-stage {
+  padding-block: 4rem;
+}
+.machine-window {
+  position: relative;
+  margin-top: 1.5rem;
+}
+.machine-track {
+  display: grid;
+  gap: 3rem 0;
+  max-width: 84rem;
+  margin-inline: auto;
+}
+.machine-text {
+  padding: 1rem clamp(1.25rem, 4vw, 3.5rem) 0;
+}
+.machine-name {
+  font-size: clamp(1.75rem, 1.6rem + 0.7vw, 2.25rem);
+  line-height: 1.1;
+}
+.ball {
+  display: none;
+}
+@media (min-width: 48rem) {
+  .machine-track {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+@media (min-width: 64rem) {
+  .machine-track {
+    grid-template-columns: repeat(4, 1fr);
+    padding-inline: 1.5rem;
+  }
+  .machine-text {
+    padding-inline: 2rem;
+  }
+}
+/* With room and scroll timelines, the machine passes sideways while the ball stays in the
+   middle and turns, so it looks like it rolls along the belt. Page scroll and machine move 1:1. */
+@supports (animation-timeline: view()) {
+  @media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+    .machine {
+      --cell: min(100vw, 54svh);
+      --ball: calc(var(--cell) * 0.1);
+      height: calc(100svh + var(--cell) * 3);
+      view-timeline: --machine;
+    }
+    .machine-stage {
+      position: sticky;
+      top: 0;
+      height: 100svh;
+      padding-block: 0;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      overflow: clip;
+    }
+    .machine-window {
+      margin-top: clamp(0.5rem, 2svh, 1.5rem);
+    }
+    .machine-track {
+      grid-template-columns: repeat(4, var(--cell));
+      width: calc(var(--cell) * 4);
+      max-width: none;
+      margin-inline: calc(50vw - var(--cell) / 2) 0;
+      padding-inline: 0;
+      animation: machine-pass linear both;
+      animation-timeline: --machine;
+      animation-range: contain;
+    }
+    .machine-text {
+      padding: 0.5rem 1.25rem 0;
+    }
+    .ball {
+      display: block;
+      position: absolute;
+      left: calc(50vw - var(--ball) / 2);
+      top: calc(var(--cell) * 0.8 - var(--ball));
+      width: var(--ball);
+    }
+    /* 3 cells of belt over a ball of 0.1 cell is 9.55 turns. */
+    .ball-seam {
+      transform-origin: 50px 50px;
+      animation: ball-roll linear both;
+      animation-timeline: --machine;
+      animation-range: contain;
+    }
+  }
+  @media (min-width: 48rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
+    .machine {
+      --cell: 62svh;
+    }
+    .machine-text {
+      padding-inline: 8%;
+    }
+  }
+}
+@keyframes machine-pass {
+  to {
+    transform: translateX(calc(var(--cell) * -3));
+  }
+}
+@keyframes ball-roll {
+  to {
+    transform: rotate(3438deg);
+  }
+}
+
+/* Two hands with tin can phones reach in from the edges of the page. */
+.phones-text {
+  padding: 74vw clamp(1.25rem, 4vw, 3.5rem) 0;
+}
+@media (min-width: 48rem) {
+  .phones {
+    min-height: 35.6vw;
+  }
+  .phones-text {
+    width: 36%;
+    margin-inline: auto;
+    padding: 18vw 0 0;
+  }
+}
+
+/* The post box stands on the big address, with the hand coming in from the edge of the page. */
+.post {
+  min-height: 34rem;
+}
+.post-box {
+  width: 45vw;
+  height: auto;
+}
+@media (min-width: 48rem) {
+  .post-box {
+    width: auto;
+    height: min(40rem, 100% - 4rem);
+  }
+}
+
+/* The address fills the content width on every screen. */
+.email {
+  font-size: min(10.1vw, 8.6rem);
+  line-height: 1.05;
+  min-height: 2.75rem;
+  align-content: center;
+  text-decoration: underline transparent;
+  text-decoration-thickness: 0.05em;
+  text-underline-offset: 0.12em;
+  transition: text-decoration-color 200ms var(--ease);
+  &:hover {
+    text-decoration-color: currentColor;
+  }
+}
+
+@utility underlined {
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+  &:hover {
+    text-decoration-thickness: 2px;
+  }
+}
+
+/* The hero enters once, on load. Nothing else on the page moves by itself. */
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+  .enter {
+    animation: enter 560ms var(--ease) backwards;
+    animation-delay: calc(var(--i, 0) * 70ms);
+  }
+  .enter-name {
+    animation: enter-name 900ms var(--ease) backwards;
+  }
+}
+@keyframes enter {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+    filter: blur(4px);
+  }
+}
+/* Each word slides out from behind the portrait. */
+@keyframes enter-name {
+  from {
+    opacity: 0;
+    transform: translateX(var(--from));
+  }
+}
+
+.zoom,
+.lift {
+  transition: transform 500ms var(--ease);
+}
+@media (hover: hover) and (prefers-reduced-motion: no-preference) {
+  .project:hover .zoom {
+    transform: scale(1.02);
+  }
+  .project:hover .lift {
+    transform: translateY(-5%);
+  }
+}
+@media (hover: hover) {
+  .bar:hover .bar-link {
+    background: var(--ink);
+    color: var(--ground);
+  }
+  .water:hover .bar-link {
+    background: var(--color-sand);
+    color: var(--ink);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .button,
+  .email,
+  .zoom,
+  .lift,
+  .bars li,
+  .bar-side,
+  .bar-art,
+  .bar-link {
+    transition: none;
+  }
+  .button:active {
+    transform: none;
+  }
+}
