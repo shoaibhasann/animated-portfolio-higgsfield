@@ -35,13 +35,6 @@ export const CONTACT_ROOFTOP_VIDEO = '/rooftop.mp4'
 // the frozen clip and carries the mailto hotspot.
 export const CONTACT_CARD_IMAGE = '/rooftop-card.webp'
 
-// "The Elevator" testimonials: full-bleed cinematic clips, scroll-scrubbed.
-// Intro: lift arrives -> character exits right -> camera dollies to the cab's
-// back wall. Outro: camera pulls back out -> doors close. All-intra H.264 so
-// frame-accurate scrubbing stays smooth.
-export const ELEVATOR_INTRO_VIDEO = '/lift-intro.mp4'
-export const ELEVATOR_OUTRO_VIDEO = '/lift-outro.mp4'
-
 // Retired from the tech-logo belt (component removed) but the clips are kept:
 // crank = flywheel-turning loop, rest = wipe-forehead break — reusable for the
 // Idle Interrupt or a loading/404 gag later.

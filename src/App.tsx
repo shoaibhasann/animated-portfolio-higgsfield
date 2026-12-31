@@ -5,7 +5,6 @@ import MarqueeSection from './sections/MarqueeSection'
 import AboutSection from './sections/AboutSection'
 import ServicesSection from './sections/ServicesSection'
 import ProjectsSection from './sections/ProjectsSection'
-import TestimonialsSection from './sections/TestimonialsSection'
 import ContactSection from './sections/ContactSection'
 import FooterDrift from './sections/FooterDrift'
 import { initWipeReveal } from './lib/wipeReveal'
@@ -30,7 +29,6 @@ function App() {
       <AboutSection />
       <ServicesSection />
       <ProjectsSection />
-      <TestimonialsSection />
       <FooterDrift />
       <ContactSection />
     </div>
