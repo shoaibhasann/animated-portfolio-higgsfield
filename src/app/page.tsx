@@ -2,7 +2,7 @@ import Image from 'next/image'
 import { Bars } from './bars'
 import { Contact } from './parts'
 import { TinString } from './tin-string'
-import { DESCRIPTION, EMAIL, LINKS, SITE_URL } from './site'
+import { DESCRIPTION, EMAIL, LINKS, SITE_URL, WHATSAPP } from './site'
 
 const SERVICES = [
   {
@@ -79,8 +79,8 @@ export default function Home() {
                   <a href={`mailto:${EMAIL}`} className="button bg-accent text-on-accent hover:bg-accent-press">
                     Email me
                   </a>
-                  <a href="#work" className="button border border-line bg-ground hover:border-ink">
-                    See the work
+                  <a href={WHATSAPP.href} className="button border border-line bg-ground hover:border-ink">
+                    WhatsApp me
                   </a>
                 </div>
               </div>
