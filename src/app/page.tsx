@@ -23,6 +23,14 @@ const SERVICES = [
   },
 ]
 
+// Only tools used in the client projects, or sold as a service above.
+const SKILLS = [
+  { name: 'Websites', tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
+  { name: 'Data and logins', tools: ['PostgreSQL', 'Prisma', 'MongoDB', 'Better Auth'] },
+  { name: 'Search', tools: ['Technical SEO', 'Schema markup', 'Google Search Console'] },
+  { name: 'Leads and payments', tools: ['n8n', 'WhatsApp', 'Meta lead ads', 'Razorpay'] },
+]
+
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
@@ -32,6 +40,7 @@ const jsonLd = {
   url: SITE_URL,
   image: `${SITE_URL}/portrait.webp`,
   address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
+  knowsAbout: SKILLS.flatMap((skill) => skill.tools),
   sameAs: LINKS.map((link) => link.href),
 }
 
@@ -140,6 +149,19 @@ export default function Home() {
                 </p>
                 <p>While I work on yours, I send you an update every two days.</p>
               </div>
+            </div>
+            <div className="wrap mt-16 lg:mt-24">
+              <h3 className="text-title font-semibold">What I work with</h3>
+              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-6 lg:grid-cols-4">
+                {SKILLS.map((skill) => (
+                  <div key={skill.name}>
+                    <dt className="text-small font-semibold">{skill.name}</dt>
+                    {skill.tools.map((tool) => (
+                      <dd key={tool} className="mt-1">{tool}</dd>
+                    ))}
+                  </div>
+                ))}
+              </dl>
             </div>
           </section>
         </main>
