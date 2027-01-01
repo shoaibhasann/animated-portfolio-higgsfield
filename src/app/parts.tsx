@@ -36,6 +36,43 @@ export function Shot({ project, sizes, stage, lead = false }: { project: Screens
   )
 }
 
+type Screen = { src: string; alt: string; sizes: string; className?: string }
+
+/* A laptop around a 16:10 screenshot. Every part is sized from the width, so it scales like a picture. */
+export function MacBook({ src, alt, sizes, className = '' }: Screen) {
+  return (
+    <div className={`device ${className}`}>
+      <div className="mac-lid">
+        <Image src={src} alt={alt} width={2000} height={1250} sizes={sizes} className="mac-screen" />
+      </div>
+      <div className="mac-base" />
+    </div>
+  )
+}
+
+/* A phone around a 1:2 screenshot. `bar` carries the colour of the page's own top edge up behind the status bar. */
+export function IPhone({ src, alt, sizes, bar, className = '' }: Screen & { bar: string }) {
+  return (
+    <div className={`device ${className}`}>
+      <div className="phone-body">
+        <div className="phone-screen">
+          <div className={`phone-bar ${bar}`} aria-hidden="true">
+            <span>9:41</span>
+            <svg viewBox="0 0 66 14" className="fill-current">
+              <path d="M0 9h3v4H0zM5 6.500h3V13H5zM10 3.500h3V13h-3zM15 0.500h3V13h-3z" />
+              <path d="M31 2.200c2.700 0 5.200 1 7.100 2.800l1.300-1.400A12 12 0 0 0 31 .300a12 12 0 0 0-8.400 3.300L23.900 5A10.200 10.200 0 0 1 31 2.200zm0 4.200c1.600 0 3 .600 4.100 1.600l1.400-1.400A8 8 0 0 0 31 4.400a8 8 0 0 0-5.500 2.200L26.900 8A6 6 0 0 1 31 6.400zm0 4-2.600 0 2.600 2.700 2.600-2.700z" />
+              <rect x="44.500" y="1" width="18" height="11.500" rx="3.500" className="fill-none stroke-current opacity-50" />
+              <rect x="46.200" y="2.700" width="14.600" height="8.100" rx="2" />
+              <path d="M64 5v3.500c1-.3 1.600-1 1.600-1.750S65 5.300 64 5z" className="opacity-50" />
+            </svg>
+          </div>
+          <Image src={src} alt={alt} width={520} height={1040} sizes={sizes} className="h-auto w-full" />
+        </div>
+      </div>
+    </div>
+  )
+}
+
 export function Contact() {
   return (
     <footer id="contact" className="envelope sand relative bg-ground text-ink">

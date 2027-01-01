@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { Contact } from '../../parts'
+import { Contact, IPhone, MacBook } from '../../parts'
 import { RollLink } from '../../roll-link'
 import { SITE_URL } from '../../site'
 import { MONTHS } from './months'
@@ -111,34 +111,32 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="wrap py-16 lg:py-28">
-          <h2 className="loud max-w-[12em]">247 pages, edited by the client&rsquo;s own team</h2>
-          <div className="relative mt-8 lg:mt-16">
-            <Image
-              src="/work/russianmbbs.webp"
-              alt="Home page of russianmbbs.com with two medical students"
-              width={2000}
-              height={1250}
-              sizes="(min-width: 1344px) 1232px, 92vw"
-              className="h-auto w-full rounded-phone lg:rounded-frame"
-            />
-            <Image
-              src="/work/russianmbbs-phone.webp"
-              alt="The MBBS in Russia page on a phone"
-              width={520}
-              height={1040}
-              sizes="(min-width: 1024px) 260px, 26vw"
-              className="absolute right-[4%] -bottom-[12%] h-auto w-[26%] max-w-[16.25rem] rounded-phone border-[3px] border-device bg-device shadow-window lg:rounded-[28px] lg:border-[8px]"
-            />
+        <section className="lamp">
+          <div className="wrap py-16 lg:py-28">
+            <h2 className="loud max-w-[12em]">247 pages, edited by the client&rsquo;s own team</h2>
+            <div className="relative mt-10 lg:mt-16">
+              <MacBook
+                src="/work/russianmbbs.webp"
+                alt="Home page of russianmbbs.com with two medical students"
+                sizes="(min-width: 1344px) 1060px, 80vw"
+              />
+              <IPhone
+                src="/work/russianmbbs-phone.webp"
+                alt="The MBBS in Russia page on a phone"
+                sizes="(min-width: 1024px) 240px, 24vw"
+                bar="bg-screen text-device"
+                className="absolute right-[1%] -bottom-[5%] w-[24%] sm:w-[19%]"
+              />
+            </div>
+            <dl className="mt-16 grid gap-6 sm:mt-10 sm:max-w-[62%] sm:grid-cols-3">
+              {FACTS.map(([label, value]) => (
+                <div key={label}>
+                  <dt className="text-small text-muted">{label}</dt>
+                  <dd className="mt-1 font-semibold">{value}</dd>
+                </div>
+              ))}
+            </dl>
           </div>
-          <dl className="mt-16 grid gap-6 sm:mt-10 sm:max-w-[62%] sm:grid-cols-3">
-            {FACTS.map(([label, value]) => (
-              <div key={label}>
-                <dt className="text-small text-muted">{label}</dt>
-                <dd className="mt-1 font-semibold">{value}</dd>
-              </div>
-            ))}
-          </dl>
         </section>
 
         <section className="bar-coral overflow-x-clip bg-ground text-ink">
@@ -156,13 +154,11 @@ export default function Page() {
                 Open the pass-rate page
               </a>
             </div>
-            <Image
+            <MacBook
               src="/work/russianmbbs-fmge.webp"
               alt="Exam pass rates by session, with a link to the official source in every row"
-              width={2000}
-              height={1250}
-              sizes="(min-width: 1024px) 1100px, 160vw"
-              className="bleed-right aspect-square object-cover object-[14%_0] shadow-window lg:aspect-[6/5]"
+              sizes="(min-width: 1024px) 860px, 130vw"
+              className="bleed-right"
             />
           </div>
         </section>
@@ -179,13 +175,12 @@ export default function Page() {
               Try the planner
             </a>
           </div>
-          <Image
+          <IPhone
             src="/work/russianmbbs-planner-phone.webp"
             alt="First question of the MBBS Abroad Planner on a phone"
-            width={520}
-            height={1040}
             sizes="(min-width: 768px) 360px, 72vw"
-            className="-mb-10 h-auto w-[72%] max-w-[22.5rem] justify-self-center rounded-[32px] border-[8px] border-line bg-device md:w-full md:justify-self-end"
+            bar="bg-russianmbbs text-screen"
+            className="-mb-24 w-[78%] max-w-[23rem] justify-self-center md:w-full md:justify-self-end"
           />
         </section>
 
