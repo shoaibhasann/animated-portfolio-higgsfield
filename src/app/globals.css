@@ -554,6 +554,119 @@
   width: calc(100% + var(--out) + 10rem);
 }
 
+/* The same on the left. */
+.bleed-left {
+  --out: max(clamp(1.25rem, 4vw, 3.5rem), (100vw - 84rem) / 2 + 3.5rem);
+  width: calc(100% + var(--out) + 10rem);
+  margin-left: calc((var(--out) + 10rem) * -1);
+}
+
+/* The water drawing runs from edge to edge, with the hand coming in from the right. */
+.river {
+  position: relative;
+  overflow: clip;
+}
+/* Wider than the page, so the sleeve leaves through the right edge. */
+.river-art {
+  width: 190vw;
+  max-width: none;
+  height: auto;
+  margin-left: -75vw;
+}
+@media (min-width: 48rem) {
+  .river-art {
+    width: 109%;
+    margin: -8vw 0 0;
+  }
+}
+@media (min-width: 64rem) {
+  .river {
+    min-height: max(100svh - 5rem, 57vw);
+  }
+  .river-art {
+    position: absolute;
+    bottom: 0;
+    margin: 0;
+  }
+}
+
+/* The weekly clicks as water: an ink edge, two strokes under it like the drawing has. */
+.water-chart svg {
+  overflow: visible;
+}
+.water-chart path.recharts-curve {
+  stroke-linejoin: round;
+}
+.water-edge path {
+  stroke: var(--black);
+  stroke-width: 3.5px;
+}
+.water-under path,
+.water-deep path {
+  stroke: var(--black);
+  stroke-width: 1.5px;
+  opacity: 0.45;
+  transform: translateY(0.75rem);
+}
+.water-deep path {
+  opacity: 0.25;
+  transform: translateY(1.75rem);
+}
+.water-number {
+  fill: var(--ink);
+  font-size: clamp(0.75rem, 3.6vw, 0.9375rem);
+  font-weight: 600;
+}
+.water-sums {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2rem 1rem;
+  /* Covers the hairline where the chart ends. */
+  margin-top: -1px;
+  padding: 2rem clamp(1.25rem, 4vw, 3.5rem) 0;
+  & > :first-child {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+}
+.water-sum {
+  display: block;
+  font-size: clamp(4rem, 9vw, 8rem);
+}
+/* Each sum stands under its own four weeks: the 13 points divide the page into 12. */
+@media (min-width: 64rem) {
+  .water-sums {
+    grid-template-columns: 5fr 4fr 3fr;
+    gap: 0;
+    padding: 1rem 0 0;
+    & > :first-child {
+      grid-column: auto;
+      order: 0;
+      align-self: end;
+      padding-right: 2rem;
+      margin-left: max(clamp(1.25rem, 4vw, 3.5rem), (100vw - 84rem) / 2 + 3.5rem);
+    }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .water-chart {
+      overflow: clip;
+      view-timeline: --water;
+      & > * {
+        animation: water-rise linear both;
+        animation-timeline: --water;
+        animation-range: entry 20% cover 42%;
+      }
+    }
+  }
+}
+@keyframes water-rise {
+  from {
+    transform: translateY(70%);
+  }
+}
+
 /* Devices around the screenshots, measured in cqw: hundredths of the device's own width. */
 .device {
   container-type: inline-size;

@@ -1,4 +1,4 @@
-import type { Clicks } from '../clicks-chart'
+import type { Clicks } from '../clicks'
 
 /* Search Console, sc-domain:russianmbbs.com, web search, read on 31 December 2026. */
 export const MONTHS: Clicks[] = [

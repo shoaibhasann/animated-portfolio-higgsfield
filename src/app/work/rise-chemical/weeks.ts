@@ -1,4 +1,4 @@
-import type { Clicks } from '../clicks-chart'
+import type { Clicks } from '../clicks'
 
 /* Search Console export of 29 December 2026, risechemicalindia.com, web search, all countries. */
 export const WEEKS: Clicks[] = [

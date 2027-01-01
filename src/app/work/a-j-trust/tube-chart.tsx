@@ -1,7 +1,7 @@
 'use client'
 
 import { LabelList, Line, LineChart, ResponsiveContainer, XAxis, YAxis } from 'recharts'
-import type { Clicks } from '../clicks-chart'
+import type { Clicks } from '../clicks'
 
 /* Each number stands on the side of its point where the tube does not pass. */
 const PLACES = ['above', 'below', 'left', 'left', 'peak', 'below', 'below', 'above', 'end'] as const
