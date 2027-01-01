@@ -38,7 +38,7 @@ export function Shot({ project, sizes, stage, lead = false }: { project: Screens
 
 export function Contact() {
   return (
-    <footer id="contact" className="sheet sand bg-ground text-ink">
+    <footer id="contact" className="envelope sand relative bg-ground text-ink">
       <div className="relative overflow-x-clip pt-16 lg:pt-28">
         <div className="post wrap flex flex-col items-start">
           <h2 className="loud max-w-[9em]"><span className="shine shine-scroll">Tell me what your website should do</span></h2>

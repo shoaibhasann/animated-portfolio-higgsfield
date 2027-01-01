@@ -523,6 +523,14 @@
   line-height: 1;
 }
 
+/* Every section arrives in its own way, each taken from something drawn on the page.
+   Without scroll timelines, or with reduced motion, the sections simply follow each other. */
+.risers,
+.flood,
+.doors {
+  display: none;
+}
+
 /* The services machine. Four pictures side by side make one drawing, so a plain grid already works. */
 .machine {
   scroll-margin-top: 0;
@@ -571,7 +579,9 @@
     .machine {
       --cell: min(100vw, 54svh);
       --ball: calc(var(--cell) * 0.1);
-      height: calc(100svh + var(--cell) * 3);
+      /* The belt, a short rest, then the ball fills the screen. */
+      --flood: 85svh;
+      height: calc(100svh + var(--cell) * 3 + var(--flood));
       view-timeline: --machine;
     }
     .machine-stage {
@@ -595,7 +605,7 @@
       padding-inline: 0;
       animation: machine-pass linear both;
       animation-timeline: --machine;
-      animation-range: contain;
+      animation-range: contain 0% contain calc(100% - var(--flood));
     }
     .machine-text {
       padding: 0.5rem 1.25rem 0;
@@ -612,7 +622,39 @@
       transform-origin: 50px 50px;
       animation: ball-roll linear both;
       animation-timeline: --machine;
-      animation-range: contain;
+      animation-range: contain 0% contain calc(100% - var(--flood));
+    }
+    /* About: the ball grows until the screen is coral, and the coral section carries on from there. */
+    .flood {
+      display: block;
+      position: absolute;
+      inset: -100svh 0;
+      background: var(--coral);
+      pointer-events: none;
+      animation: flood cubic-bezier(0.5, 0, 0.8, 0.6) both;
+      animation-timeline: --machine;
+      animation-range: contain calc(100% - var(--flood) * 0.85) contain 98%;
+    }
+    /* Services: two doors in the colour of the section above slide open on the machine. */
+    .doors {
+      display: block;
+      &::before,
+      &::after {
+        content: '';
+        position: absolute;
+        inset: 0 50% 0 0;
+        background: var(--surface);
+        border-right: 1px solid var(--sand-line);
+        animation: door linear both;
+        animation-timeline: --machine;
+        animation-range: entry 35% entry 100%;
+      }
+      &::after {
+        --away: 101%;
+        inset: 0 0 0 50%;
+        border-right: 0;
+        border-left: 1px solid var(--sand-line);
+      }
     }
   }
   @media (min-width: 48rem) and (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
@@ -627,6 +669,19 @@
 @keyframes machine-pass {
   to {
     transform: translateX(calc(var(--cell) * -3));
+  }
+}
+@keyframes flood {
+  from {
+    clip-path: circle(0 at 50% calc(100svh + var(--cell) * 0.8 - var(--ball) / 2));
+  }
+  to {
+    clip-path: circle(hypot(50vw, 100svh) at 50% calc(100svh + var(--cell) * 0.8 - var(--ball) / 2));
+  }
+}
+@keyframes door {
+  to {
+    transform: translateX(var(--away, -101%));
   }
 }
 @keyframes ball-roll {
@@ -741,57 +796,12 @@
   }
 }
 
-/* A section slides over the one before it like a sheet, while that one sinks back and dims. */
-.sheet {
-  position: relative;
-  border-radius: 2rem 2rem 0 0;
-}
-@media (min-width: 64rem) {
-  .sheet {
-    border-radius: 3rem 3rem 0 0;
-  }
-}
-
-/* The hero enters once, on load. Everything else waits for the scroll or the pointer. */
-@media (prefers-reduced-motion: no-preference) {
-  html {
-    scroll-behavior: smooth;
-  }
-  .enter {
-    animation: enter 560ms var(--ease) backwards;
-    animation-delay: calc(var(--i, 0) * 70ms);
-  }
-  .enter-name {
-    animation: enter-name 900ms var(--ease) backwards;
-  }
-}
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(16px);
-    filter: blur(4px);
-  }
-}
-/* Each word slides out from behind the portrait. */
-@keyframes enter-name {
-  from {
-    opacity: 0;
-    transform: translateX(var(--from));
-  }
-}
-
 @keyframes shine {
   from {
     background-position: 100% 0;
   }
   to {
     background-position: 0 0;
-  }
-}
-@keyframes recede {
-  to {
-    transform: translateY(35svh) scale(0.94);
-    opacity: 0.3;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
@@ -804,44 +814,111 @@
       animation-timeline: view();
       animation-range: cover 20% cover 60%;
     }
-    .recede,
-    .machine-stage {
-      transform-origin: 50% 100%;
-      animation: recede linear both;
-      animation-timeline: view();
-      animation-range: exit;
+
+    /* Work: the colours of the four project bars rise over the hero, one column after another. */
+    .work {
+      view-timeline: --work;
     }
-    .machine-stage {
-      animation-timeline: --machine;
+    .risers {
+      --height: 36svh;
+      position: absolute;
+      inset: auto 0 calc(100% - 1px);
+      height: var(--height);
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      pointer-events: none;
+      & > span {
+        --tone: var(--sand);
+        position: relative;
+        margin-right: -1px;
+      }
+      & > :nth-child(4n + 2) {
+        --tone: var(--coral);
+        --late: 16%;
+      }
+      & > :nth-child(4n + 3) {
+        --tone: var(--brown);
+        --late: 6%;
+      }
+      & > :nth-child(4n) {
+        --late: 24%;
+      }
+      @media (min-width: 64rem) {
+        grid-template-columns: repeat(8, 1fr);
+      }
+      @media (width < 64rem) {
+        & > :nth-child(n + 5) {
+          display: none;
+        }
+      }
+      & > span::before,
+      & > span::after {
+        content: '';
+        position: absolute;
+        inset: 0;
+        background: var(--tone);
+        transform-origin: 50% 100%;
+        animation: rise linear both;
+        animation-timeline: --work;
+        animation-range: entry calc(18% + var(--late, 0%)) entry calc(48% + var(--late, 0%));
+      }
+      & > span::after {
+        inset: -1px;
+        background: var(--surface);
+        animation-range: entry calc(36% + var(--late, 0%)) entry calc(66% + var(--late, 0%));
+      }
+    }
+
+    /* Contact: the top edge is an open envelope that closes to a straight line. */
+    main,
+    .envelope {
+      --flap: clamp(4.5rem, 10vw, 9rem);
+    }
+    .envelope {
+      margin-top: calc(var(--flap) * -1);
+      animation: envelope linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 65%;
+    }
+    main > :last-child {
+      padding-bottom: calc(var(--flap) + clamp(3rem, 6vw, 6rem));
     }
   }
 }
+@keyframes rise {
+  from {
+    transform: scaleY(0);
+  }
+}
+@keyframes envelope {
+  from {
+    clip-path: polygon(0 0, 50% var(--flap), 100% 0, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 50% 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
 
-/* The same sheet, from one page to the next. */
+/* A new page opens out of a circle, like the ball does on the home page. */
 @media (prefers-reduced-motion: no-preference) {
   @view-transition {
     navigation: auto;
   }
-  /* Safari paints the live page behind the two snapshots. */
-  ::view-transition {
-    background: var(--black);
-  }
-  ::view-transition-old(root) {
-    animation: page-out 550ms var(--ease) both;
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
   }
   ::view-transition-new(root) {
-    animation: page-in 550ms var(--ease) both;
-  }
-}
-@keyframes page-out {
-  to {
-    transform: translateY(-8vh) scale(0.95);
-    opacity: 0.3;
+    animation: page-in 700ms var(--ease) both;
   }
 }
 @keyframes page-in {
   from {
-    transform: translateY(100vh);
+    clip-path: circle(0 at 50% 100%);
+  }
+  to {
+    clip-path: circle(hypot(50vw, 100vh) at 50% 100%);
   }
 }
 

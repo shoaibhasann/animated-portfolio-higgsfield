@@ -151,7 +151,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="recede wrap grid gap-4 py-20 lg:grid-cols-2 lg:gap-12 lg:py-40">
+        <section className="wrap grid gap-4 py-20 lg:grid-cols-2 lg:gap-12 lg:py-40">
           <h2 className="text-heading font-semibold tracking-tight">What happens after the buyer pays</h2>
           <div className="max-w-[36rem] lg:justify-self-end">
             <p className="text-title font-medium">
