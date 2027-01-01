@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Link from 'next/link'
 import { Contact } from './parts'
+import { RollLink } from './roll-link'
 
 export const metadata: Metadata = { title: 'Page not found, Shoaib Ansari', alternates: { canonical: null } }
 
@@ -9,9 +10,9 @@ export default function NotFound() {
     <>
       <header className="wrap flex h-16 items-center lg:h-20">
         <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
-          <Link className="tap hover:underline" href="/">Shoaib Ansari</Link>
-          <Link className="tap ml-auto hover:underline" href="/#work">Work</Link>
-          <a className="tap hover:underline" href="#contact">Contact</a>
+          <RollLink href="/" text="Shoaib Ansari" />
+          <RollLink className="ml-auto" href="/#work" text="Work" />
+          <RollLink href="#contact" text="Contact" />
         </nav>
       </header>
       <main className="wrap py-20 lg:py-40">

@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { CopyEmail } from './copy-email'
+import { RollLink } from './roll-link'
 import { EMAIL, LINKS, WHATSAPP } from './site'
 
 export type Screens = { image: string; alt: string; phone?: string }
@@ -38,10 +39,10 @@ export function Shot({ project, sizes, stage, lead = false }: { project: Screens
 
 export function Contact() {
   return (
-    <footer id="contact" className="sand bg-ground text-ink">
+    <footer id="contact" className="sheet sand bg-ground text-ink">
       <div className="relative overflow-x-clip pt-16 lg:pt-28">
         <div className="post wrap flex flex-col items-start">
-          <h2 className="loud max-w-[9em]">Tell me what your website should do</h2>
+          <h2 className="loud max-w-[9em]"><span className="shine shine-scroll">Tell me what your website should do</span></h2>
           <p className="mt-6 max-w-[32rem] text-title md:max-lg:max-w-[50vw] lg:mt-8">
             A few lines about your business are enough to start. If you already have a site, send its address too.
           </p>
@@ -63,12 +64,12 @@ export function Contact() {
           href={`mailto:${EMAIL}`}
           className="email -ml-[0.04em] block w-fit font-semibold tracking-[-0.05em] whitespace-nowrap"
         >
-          {EMAIL}
+          <span className="shine">{EMAIL}</span>
         </a>
         <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6 text-small lg:mt-16">
           {[...LINKS, WHATSAPP].map((link) => (
             <li key={link.name}>
-              <a href={link.href} className="tap hover:underline">{link.name}</a>
+              <RollLink href={link.href} text={link.name} />
             </li>
           ))}
         </ul>

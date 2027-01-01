@@ -1,6 +1,6 @@
 import type { Metadata } from 'next'
-import Link from 'next/link'
 import { Contact, Shot } from '../../parts'
+import { RollLink } from '../../roll-link'
 import { SITE_URL } from '../../site'
 import { ClicksChart } from '../clicks-chart'
 import { WEEKS } from './weeks'
@@ -43,15 +43,15 @@ export default function Page() {
 
       <header className="wrap flex h-16 items-center lg:h-20">
         <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
-          <Link className="tap hover:underline" href="/">Shoaib Ansari</Link>
-          <Link className="tap ml-auto hover:underline" href="/#work">Work</Link>
-          <a className="tap hover:underline" href="#contact">Contact</a>
+          <RollLink href="/" text="Shoaib Ansari" />
+          <RollLink className="ml-auto" href="/#work" text="Work" />
+          <RollLink href="#contact" text="Contact" />
         </nav>
       </header>
 
       <main id="main">
         <section className="wrap pt-8 lg:pt-20">
-          <h1 className="case-name enter -ml-[0.04em] font-semibold tracking-[-0.05em]">Rise Chemical</h1>
+          <h1 className="case-name enter -ml-[0.04em] font-semibold tracking-[-0.05em]"><span className="shine shine-load">Rise Chemical</span></h1>
           <div className="mt-6 grid gap-10 lg:mt-12 lg:grid-cols-2 lg:gap-12">
             <div className="enter [--i:1]">
               <p className="max-w-[34rem] text-title font-medium">
@@ -160,7 +160,7 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="wrap grid gap-4 py-20 lg:grid-cols-2 lg:gap-12 lg:py-40">
+        <section className="recede wrap grid gap-4 py-20 lg:grid-cols-2 lg:gap-12 lg:py-40">
           <h2 className="text-heading font-semibold tracking-tight">Four answers and the enquiry is ready</h2>
           <div className="max-w-[36rem] lg:justify-self-end">
             <p className="text-title font-medium">
