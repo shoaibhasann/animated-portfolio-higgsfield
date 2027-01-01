@@ -17,7 +17,7 @@ export default function NotFound() {
       </header>
       <main className="wrap py-20 lg:py-40">
         <h1 className="max-w-[48rem] text-heading font-semibold tracking-tight">There is no page at this address</h1>
-        <p className="mt-4 max-w-[36rem] text-title">The link may be old, or a letter may be missing. The four projects are all on the home page.</p>
+        <p className="mt-4 max-w-[36rem] text-title">The link may be old, or a letter may be missing. The five projects are all on the home page.</p>
         <Link href="/#work" className="button mt-8 border border-line hover:border-ink">See the work</Link>
       </main>
       <Contact />

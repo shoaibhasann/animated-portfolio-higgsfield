@@ -103,7 +103,7 @@ export default function Home() {
             </div>
             <div className="wrap py-16 lg:py-28">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-baseline lg:justify-between">
-              <h2 className="text-heading font-semibold tracking-tight">Four client projects</h2>
+              <h2 className="text-heading font-semibold tracking-tight">Five client projects</h2>
               <p className="text-muted">Click numbers are from Google Search Console.</p>
             </div>
             <Bars />

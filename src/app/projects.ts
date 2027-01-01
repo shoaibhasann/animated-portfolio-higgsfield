@@ -55,4 +55,15 @@ export const PROJECTS: Project[] = [
     art: { src: '/work/card-soldxp.webp', width: 1000, height: 1394 },
     layout: 'pad',
   },
+  {
+    client: 'Neha Glass',
+    tone: 'bar-coral',
+    href: '/work/neha-glass',
+    text: 'It makes glassware and gift sets in its own factory in Firozabad. Bulk buyers pick their designs on the site and send one enquiry for all of them.',
+    figure: '414',
+    note: 'Designs in the online catalogue on 1\u00a0January\u00a02027.',
+    link: 'See how it was done',
+    art: { src: '/work/card-neha.webp', width: 2400, height: 1216 },
+    layout: 'ribbon blown',
+  },
 ]

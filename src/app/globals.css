@@ -433,6 +433,22 @@
     }
   }
 
+  /* The same side, with the name over the blowpipe and a larger picture. */
+  .blown {
+    & h3 {
+      justify-self: start;
+    }
+    & .bar-art {
+      bottom: 0;
+      width: min(100% - 25rem, 47rem);
+    }
+    & .bar-link {
+      border-color: var(--ink);
+      background: var(--ink);
+      color: var(--ground);
+    }
+  }
+
   /* Three columns with the controller standing between the words. */
   .pad {
     & .bar-in {
@@ -485,7 +501,7 @@
   .bars {
     position: relative;
     display: block;
-    height: calc(var(--strip) * 3 + var(--open));
+    height: calc(var(--strip) * 4 + var(--open));
     /* clip, not hidden: focusing a covered bar must not scroll the stack. */
     overflow: clip;
     border-radius: 24px;
@@ -514,7 +530,7 @@
     grid-column: 1 / -1;
     place-self: center end;
   }
-  .ribbon .bar-side {
+  .ribbon:not(.blown) .bar-side {
     justify-self: start;
   }
   .bar-side,
@@ -779,6 +795,69 @@
 @keyframes bubble-fill {
   from {
     transform: scale(0);
+  }
+}
+
+/* The blowpipe comes in from the left edge. A phone shows its glass end. */
+.blown-art {
+  width: 185vw;
+  max-width: none;
+  height: auto;
+  margin: 1rem 0 0 -87vw;
+}
+@media (min-width: 48rem) {
+  .blown-art {
+    width: 94%;
+    margin: -14.5vw 0 0;
+  }
+}
+
+/* The catalogue: one small drawing for each design. */
+.shelf {
+  display: grid;
+  gap: 0.5rem 2rem;
+  padding-block: 1rem;
+  border-top: 1px solid var(--line);
+  & svg {
+    flex: none;
+    width: 1.5rem;
+    height: 1.5rem;
+    fill: var(--glint);
+    stroke: var(--black);
+    stroke-width: 1.4;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+}
+.shelf-glass {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.375rem 0.1875rem;
+}
+@media (min-width: 64rem) {
+  .shelf {
+    grid-template-columns: 15rem 1fr;
+    & svg {
+      width: 1.875rem;
+      height: 1.875rem;
+    }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .shelf-glass {
+      animation: shelf-fill linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 30%;
+    }
+  }
+}
+@keyframes shelf-fill {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0);
   }
 }
 
@@ -1352,7 +1431,7 @@
       animation-range: cover 20% cover 60%;
     }
 
-    /* Work: the colours of the four project bars rise over the hero, one column after another. */
+    /* Work: the colours of the project bars rise over the hero, one column after another. */
     .work {
       view-timeline: --work;
     }
