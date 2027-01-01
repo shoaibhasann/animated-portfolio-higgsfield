@@ -2,40 +2,6 @@ import Image from 'next/image'
 import { CopyEmail } from './copy-email'
 import { EMAIL, LINKS, WHATSAPP } from './site'
 
-export type Screens = { image: string; alt: string; phone?: string }
-
-/* The site stands on a stage: the lead project runs off the bottom edge, the others float. */
-export function Shot({ project, sizes, stage, lead = false }: { project: Screens; sizes: string; stage: string; lead?: boolean }) {
-  return (
-    <div className={`relative overflow-hidden rounded-frame ${stage} ${lead ? 'aspect-[4/3] sm:aspect-video' : 'aspect-[4/3] sm:max-lg:aspect-video'}`}>
-      <div className={`zoom absolute inset-x-[8%] ${lead ? 'top-[15%] sm:top-[11%]' : 'top-[15%]'}`}>
-        <Image
-          src={project.image}
-          alt={project.alt}
-          width={2000}
-          height={1250}
-          sizes={sizes}
-          loading={lead ? 'eager' : 'lazy'}
-          fetchPriority={lead ? 'high' : 'auto'}
-          className="aspect-[16/10] w-full rounded-phone object-cover object-top shadow-window"
-        />
-      </div>
-      {project.phone && (
-        <div className="lift absolute right-[4%] -bottom-[8%] w-[20%]">
-          <Image
-            src={project.phone}
-            alt=""
-            width={520}
-            height={1040}
-            sizes="(min-width: 1024px) 240px, 20vw"
-            className="h-auto w-full rounded-phone border-[3px] border-device bg-device shadow-window lg:border-[6px]"
-          />
-        </div>
-      )}
-    </div>
-  )
-}
-
 type Screen = { src: string; alt: string; sizes: string; className?: string }
 
 /* A laptop around a 16:10 screenshot. Every part is sized from the width, so it scales like a picture. */

@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
-import { Contact, Shot } from '../../parts'
+import Image from 'next/image'
+import { Contact, IPhone, MacBook } from '../../parts'
 import { RollLink } from '../../roll-link'
 import { SITE_URL } from '../../site'
 
@@ -19,7 +20,6 @@ const FACTS = [
   ['Started', 'December 2026'],
   ['My work', 'Shop, admin panel, guides'],
   ['Built with', 'Next.js and PostgreSQL'],
-  ['Payments', 'Razorpay'],
 ]
 
 const jsonLd = {
@@ -35,7 +35,7 @@ const DAYS = [
   ['14 December', 'First line of code'],
   ['20 December', 'Shop open to browse'],
   ['30 December', 'Online payment open'],
-  ['31 December', 'First two orders, from one buyer who paid 10% online'],
+  ['31 December', 'First online order, from a buyer who paid 10% upfront'],
 ]
 
 export default function Page() {
@@ -46,28 +46,101 @@ export default function Page() {
         Skip to the project
       </a>
 
-      <header className="wrap flex h-16 items-center lg:h-20">
-        <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
-          <RollLink href="/" text="Shoaib Ansari" />
-          <RollLink className="ml-auto" href="/#work" text="Work" />
-          <RollLink href="#contact" text="Contact" />
-        </nav>
-      </header>
+      <div className="sand bg-ground text-ink">
+        <header className="wrap flex h-16 items-center lg:h-20">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+            <RollLink href="/" text="Shoaib Ansari" />
+            <RollLink className="ml-auto" href="/#work" text="Work" />
+            <RollLink href="#contact" text="Contact" />
+          </nav>
+        </header>
+      </div>
 
       <main id="main">
-        <section className="wrap pt-8 lg:pt-20">
-          <h1 className="case-name enter -ml-[0.04em] font-semibold tracking-[-0.05em]"><span className="shine shine-load">SoldXP</span></h1>
-          <div className="mt-6 grid gap-10 lg:mt-12 lg:grid-cols-2 lg:gap-12">
-            <div className="enter [--i:1]">
-              <p className="max-w-[34rem] text-title font-medium">
-                A Delhi store that sells new and used consoles, games and cameras. I built its online shop, from the product pages
-                to the panel where staff handle orders.
-              </p>
-              <a href="https://soldxp.com" className="button mt-6 border border-line hover:border-ink">
-                Visit soldxp.com
-              </a>
+        {/* The project card from the home page, opened to the full screen. */}
+        <section className="sand bg-ground text-ink">
+          <div className="case-top wrap grid gap-8 pt-6 pb-12 md:grid-cols-[1fr_1fr] lg:pt-10">
+            <div className="flex flex-col items-start gap-6 md:justify-between">
+              <h1 className="case-name -ml-[0.04em] font-semibold tracking-[-0.05em] whitespace-nowrap">
+                <span className="shine shine-load">SoldXP</span>
+              </h1>
+              <div>
+                <p className="max-w-[30rem] text-title font-medium">
+                  A Delhi store that sells new and used consoles, games and cameras. I built its online shop, from the product pages
+                  to the panel where staff handle orders.
+                </p>
+                <a href="https://soldxp.com" className="button mt-6 bg-ink text-ground">
+                  Visit soldxp.com
+                </a>
+              </div>
             </div>
-            <dl className="enter grid grid-cols-2 content-start gap-x-6 gap-y-6 [--i:2] lg:max-w-[32rem] lg:justify-self-end">
+            <Image
+              src="/work/card-soldxp.webp"
+              alt="Drawing of a game controller taken apart layer by layer, with a coral price tag tied to its shell"
+              width={1000}
+              height={1394}
+              preload
+              fetchPriority="high"
+              sizes="(min-width: 768px) 50vw, 92vw"
+              className="case-art"
+            />
+          </div>
+        </section>
+
+        <section className="sand overflow-x-clip bg-ground text-ink">
+          <div className="wrap grid gap-12 pt-12 pb-16 lg:grid-cols-[1.45fr_1fr] lg:gap-20 lg:pt-24 lg:pb-32">
+            <div>
+              <h2 className="text-title font-semibold">
+                From first line of code to first online order<span className="sr-only"> in 17 days</span>
+              </h2>
+              {/* The price tag from the drawing. */}
+              <svg viewBox="0 0 760 460" className="tag" aria-hidden="true">
+                <g className="tag-swing">
+                  <path className="tag-string" d="M84 240C150 190 190 30 120 12" />
+                  <path
+                    fillRule="evenodd"
+                    className="tag-body"
+                    d="M88 104H694a14 14 0 0 1 14 14V392a14 14 0 0 1-14 14H88L18 330V180ZM84 236a20 20 0 1 0 .1 0Z"
+                  />
+                  <path className="tag-string" d="M84 240C50 180 40 0 120 12" />
+                  <text x="128" y="316">17 days</text>
+                </g>
+              </svg>
+            </div>
+            <ol className="steps lg:self-end">
+              {DAYS.map(([day, text]) => (
+                <li key={day}>
+                  <span className="block text-title font-semibold">{day}</span>
+                  <span className="mt-1 block max-w-[20rem]">{text}</span>
+                </li>
+              ))}
+            </ol>
+          </div>
+        </section>
+
+        <section className="lamp">
+          <div className="wrap py-16 lg:py-28">
+            <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
+              <h2 className="loud max-w-[10em]">The shop opened before it was finished</h2>
+              <p className="max-w-[30rem] lg:justify-self-end">
+                People could look around first. A few days later they could order on WhatsApp, while I finished the checkout.
+              </p>
+            </div>
+            <div className="relative mt-10 lg:mt-16">
+              <MacBook
+                src="/work/soldxp.webp"
+                alt="The product list on soldxp.com with consoles, prices and filters"
+                sizes="(min-width: 1344px) 1060px, 80vw"
+              />
+              <IPhone
+                src="/work/soldxp-phone.webp"
+                alt="The same product list on a phone"
+                sizes="(min-width: 1024px) 240px, 24vw"
+                bar="bg-soldxp-day text-device"
+                className="absolute right-[1%] -bottom-[5%] w-[24%] sm:w-[19%]"
+              />
+            </div>
+            <dl className="mt-16 grid gap-6 sm:mt-10 sm:max-w-[62%] sm:grid-cols-3">
               {FACTS.map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-small text-muted">{label}</dt>
@@ -76,91 +149,63 @@ export default function Page() {
               ))}
             </dl>
           </div>
-          <div className="mt-12 lg:mt-20">
-            <Shot
-              lead
-              stage="bg-accent"
-              sizes="(min-width: 1344px) 1035px, 80vw"
-              project={{ image: '/work/soldxp.webp', phone: '/work/soldxp-phone.webp', alt: 'The product list on soldxp.com with consoles, prices and filters' }}
+        </section>
+
+        <section className="bar-coral overflow-x-clip bg-ground text-ink">
+          <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:py-28">
+            <div className="lg:order-2">
+              <h2 className="loud">How&nbsp;worn is&nbsp;it?</h2>
+              <p className="mt-6 max-w-[32rem]">
+                That is the first worry with a used console. Each one gets a grade: Mint, Solid or Battle-worn. Small pictures of a
+                scratched panel show what each word means.
+              </p>
+              <p className="mt-4 max-w-[32rem]">
+                The price sits above the grades and the warranty right below, so the buyer does not have to hunt for either.
+              </p>
+            </div>
+            <MacBook
+              src="/work/soldxp-condition.webp"
+              alt="A used PS5 page with three condition grades: Mint, Solid and Battle-worn"
+              sizes="(min-width: 1024px) 860px, 130vw"
+              className="bleed-left"
             />
           </div>
         </section>
 
-        <section className="wrap py-20 lg:py-36">
-          <div className="grid gap-4 lg:grid-cols-2 lg:gap-12">
-            <h2 className="text-heading font-semibold tracking-tight">From first line of code to first online order in 17 days</h2>
-            <p className="max-w-[36rem] lg:justify-self-end">
-              The shop did not wait for every part to be ready. It opened for browsing first. Buyers could order on WhatsApp a few
-              days later, while I finished the checkout.
-            </p>
-          </div>
-          <ol className="mt-10 grid border-y border-line lg:mt-20 lg:grid-cols-4">
-            {DAYS.map(([day, text], index) => (
-              <li
-                key={day}
-                className="border-line py-6 not-first:border-t lg:py-10 lg:not-first:border-t-0 lg:not-first:border-l lg:not-first:pl-8 lg:pr-6"
-              >
-                <span className={`block text-title font-semibold ${index === 3 ? '' : 'text-muted'}`}>{day}</span>
-                <span className="mt-2 block">{text}</span>
-              </li>
-            ))}
-          </ol>
-        </section>
-
-        <section className="wrap grid items-center gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-          <Shot
-            stage="bg-surface"
-            sizes="(min-width: 1024px) 660px, 80vw"
-            project={{
-              image: '/work/soldxp-condition.webp',
-              phone: '/work/soldxp-condition-phone.webp',
-              alt: 'A used PS5 page with three condition grades: Mint, Solid and Battle-worn',
-            }}
-          />
-          <div className="max-w-[36rem]">
-            <h2 className="text-heading font-semibold tracking-tight">How worn is it?</h2>
-            <p className="mt-4">
-              That is the first worry with a used console. Each one gets a grade: Mint, Solid or Battle-worn. Small pictures of a
-              scratched panel show what each word means.
-            </p>
-            <p className="mt-4">
-              The price sits above the grades and the warranty right below, so the buyer does not have to hunt for either.
-            </p>
-          </div>
-        </section>
-
-        <section className="wrap grid items-center gap-8 pt-20 lg:grid-cols-[1fr_1.5fr] lg:gap-16 lg:pt-36">
-          <div className="lg:order-2">
-            <Shot
-              stage="bg-sand"
-              sizes="(min-width: 1024px) 660px, 80vw"
-              project={{
-                image: '/work/soldxp-checkout.webp',
-                phone: '/work/soldxp-checkout-phone.webp',
-                alt: 'Checkout with the choice to pay 5,700 rupees now and 51,299 to the courier',
-              }}
+        <section className="sand overflow-clip bg-ground text-ink">
+          <div className="wrap grid gap-10 pt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 lg:pt-28">
+            <div className="md:self-center md:pb-16 lg:pb-28">
+              <h2 className="loud">Pay 10% now, the rest at the door</h2>
+              <p className="mt-6 max-w-[34rem]">
+                Sending ₹56,999 to a shop you have never used is hard. So buyers outside Delhi NCR can pay ₹5,700 online through
+                Razorpay and give the courier the rest. In Delhi NCR they can pay everything on delivery.
+              </p>
+              <p className="mt-4 max-w-[34rem]">
+                Once the buyer types a PIN code, the checkout shows the choices and a delivery date for that place.
+              </p>
+            </div>
+            <IPhone
+              src="/work/soldxp-checkout-phone.webp"
+              alt="Checkout on a phone with the choice to pay 5,700 rupees now and 51,299 to the courier"
+              sizes="(min-width: 768px) 360px, 72vw"
+              bar="bg-soldxp-night text-screen"
+              className="-mb-24 w-[78%] max-w-[23rem] justify-self-center md:w-full md:justify-self-end"
             />
           </div>
-          <div className="max-w-[36rem]">
-            <h2 className="text-heading font-semibold tracking-tight">Pay 10% now, the rest at the door</h2>
-            <p className="mt-4">
-              Sending ₹56,999 to a shop you have never used is hard. So buyers outside Delhi NCR can pay ₹5,700 online and give the
-              courier the rest. In Delhi NCR they can pay everything on delivery.
-            </p>
-            <p className="mt-4">Once the buyer types a PIN code, the checkout shows the choices and a delivery date for that place.</p>
-          </div>
         </section>
 
-        <section className="wrap grid gap-4 py-20 lg:grid-cols-2 lg:gap-12 lg:py-40">
-          <h2 className="text-heading font-semibold tracking-tight">What happens after the buyer pays</h2>
-          <div className="max-w-[36rem] lg:justify-self-end">
-            <p className="text-title font-medium">
-              Outside Delhi NCR, the order goes to the courier service by itself. Staff get an email that says how much is left to collect.
-            </p>
-            <p className="mt-4 text-muted">
-              They pack it and book the pickup from the admin panel, where they also change prices and stock. The buyer gets a
-              WhatsApp message when the order is confirmed.
-            </p>
+        <section className="bar-dark relative bg-ground text-ink">
+          <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
+            <h2 className="loud">Then the order goes to the courier by itself</h2>
+            <div className="max-w-[34rem] lg:justify-self-end">
+              <p className="text-title font-medium">
+                That is for orders outside Delhi NCR. Staff get an email that says how much is left to collect.
+              </p>
+              <p className="mt-4 text-muted">
+                They pack it and book the pickup from the admin panel, where they also change prices and stock. The buyer gets a
+                WhatsApp message when the order is confirmed.
+              </p>
+            </div>
           </div>
         </section>
       </main>

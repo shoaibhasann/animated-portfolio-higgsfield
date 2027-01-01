@@ -47,6 +47,8 @@
   --color-sand: var(--sand);
   --color-screen: #fff;
   --color-russianmbbs: #d52a1f;
+  --color-soldxp-day: #f5f4ed;
+  --color-soldxp-night: #05030d;
 
   --shadow-window: 0 2px 6px rgb(40 26 12 / 0.18), 0 24px 48px -12px rgb(40 26 12 / 0.45);
   --color-accent: var(--accent);
@@ -780,6 +782,88 @@
   }
 }
 
+/* The price tag hangs by its loop of string and settles as it comes into view. */
+.tag {
+  width: 100%;
+  overflow: visible;
+  margin-top: 2rem;
+  & text {
+    fill: var(--black);
+    font-size: 158px;
+    font-weight: 600;
+    letter-spacing: -0.055em;
+  }
+}
+.tag-body {
+  fill: var(--coral);
+  stroke: var(--black);
+  stroke-width: 5px;
+  stroke-linejoin: round;
+}
+.tag-string {
+  fill: none;
+  stroke: var(--black);
+  stroke-width: 4px;
+  stroke-linecap: round;
+}
+.tag-swing {
+  transform: rotate(-5deg);
+  transform-origin: 120px 12px;
+}
+
+/* The dates sit on a dashed assembly line, like the parts in the drawing. */
+.steps > li {
+  position: relative;
+  padding: 0 0 2rem 2.5rem;
+  &::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0.5rem;
+    width: 1.125rem;
+    height: 1.125rem;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  &:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(0.5625rem - 1px);
+    top: 1.875rem;
+    bottom: -0.25rem;
+    border-left: 2px dashed var(--ink);
+  }
+  &:last-child {
+    padding-bottom: 0;
+    &::before {
+      background: var(--coral);
+    }
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .tag {
+      view-timeline: --tag;
+    }
+    .tag-swing {
+      animation: tag-swing linear both;
+      animation-timeline: --tag;
+      animation-range: entry 20% cover 55%;
+    }
+  }
+}
+@keyframes tag-swing {
+  from {
+    transform: rotate(12deg);
+  }
+  55% {
+    transform: rotate(-9deg);
+  }
+  80% {
+    transform: rotate(-3deg);
+  }
+}
+
 /* Devices around the screenshots, measured in cqw: hundredths of the device's own width. */
 .device {
   container-type: inline-size;
@@ -1375,18 +1459,6 @@
   }
 }
 
-.zoom,
-.lift {
-  transition: transform 500ms var(--ease);
-}
-@media (hover: hover) and (prefers-reduced-motion: no-preference) {
-  .project:hover .zoom {
-    transform: scale(1.02);
-  }
-  .project:hover .lift {
-    transform: translateY(-5%);
-  }
-}
 @media (hover: hover) {
   .bar:hover .bar-link {
     background: var(--ink);
@@ -1400,8 +1472,6 @@
 @media (prefers-reduced-motion: reduce) {
   .button,
   .email,
-  .zoom,
-  .lift,
   .bars li,
   .bar-side,
   .bar-art,
