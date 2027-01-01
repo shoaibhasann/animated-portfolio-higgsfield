@@ -61,7 +61,7 @@ export default function Page() {
 
       <div className="bar-dark bg-ground text-ink">
         <header className="wrap flex h-16 items-center lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
             <RollLink href="/" text="Shoaib Ansari" />
             <RollLink className="ml-auto" href="/#work" text="Work" />
             <RollLink href="#contact" text="Contact" />
@@ -71,12 +71,12 @@ export default function Page() {
 
       <main id="main">
         {/* The project card from the home page, opened to the full screen. */}
-        <section className="bar-dark overflow-clip bg-ground text-ink">
+        <section className="case-screen bar-dark overflow-x-clip bg-ground text-ink [--drop:0.1] [--free:0.21] [--ratio:1.96] [--text:calc(15.5rem+min(9vw,8rem))]">
           <div className="wrap relative z-1 pt-6 lg:pt-8">
             <h1 className="case-name case-name-long -ml-[0.04em] font-semibold tracking-[-0.05em]">
               <span className="shine shine-load">AJ Medical Academy</span>
             </h1>
-            <p className="mt-6 max-w-[38rem] text-title font-medium">
+            <p className="mt-6 max-w-[38rem] text-title lg:max-w-[43rem]">
               Indian students who study medicine abroad have to pass the FMGE before they can practise at home. I built the platform
               where they sit mock exams for it.
             </p>
@@ -100,8 +100,8 @@ export default function Page() {
           <div className="wrap grid gap-6 pt-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-12 lg:pt-28">
             <h2 className="loud max-w-[11em]">I cut the connection in the middle of an exam</h2>
             <p className="max-w-[34rem] lg:justify-self-end">
-              A student may sit the exam on mobile data. Answers go to the server every 12 seconds, and each one is also kept on the
-              device the moment it is picked.
+              A student may sit the exam on mobile data. Each answer is kept on the device the moment it is picked and goes to the
+              server every 12 seconds.
             </p>
           </div>
           <div className="strips mt-10 lg:mt-16">
@@ -117,11 +117,11 @@ export default function Page() {
           <div className="wrap grid gap-6 pt-12 pb-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-12 lg:pt-20 lg:pb-28">
             <p className="flex flex-wrap items-end gap-x-6 gap-y-3">
               <span className="strip-sum">14</span>
-              <span className="max-w-[16rem] pb-1 text-title font-medium lg:pb-3">still there when I opened the exam again</span>
+              <span className="max-w-[16rem] pb-1 text-title lg:pb-3">still there when I opened the exam again</span>
             </p>
             <p className="max-w-[34rem] text-small text-muted lg:justify-self-end lg:pb-3">
-              Tested on 31 December 2026 on a test copy of the platform. Opened on a phone with the same account, the exam was also
-              at question 14 with every answer in place.
+              Tested on 31 December 2026 on a test copy of the platform. A phone with the same account also opened at question 14,
+              with every answer in place.
             </p>
           </div>
         </section>
@@ -185,7 +185,7 @@ export default function Page() {
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
             <h2 className="loud">Part&nbsp;B stays shut until Part&nbsp;A is handed in</h2>
-            <p className="max-w-[34rem] text-title font-medium lg:justify-self-end">
+            <p className="max-w-[34rem] text-title lg:justify-self-end">
               The browser does not receive the Part B questions early, so a student cannot dig them out of the page.
             </p>
           </div>

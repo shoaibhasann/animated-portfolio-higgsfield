@@ -55,7 +55,7 @@ export default function Home() {
 
       <div className="relative">
         <header className="wrap flex h-16 items-center lg:absolute lg:inset-x-0 lg:top-0 lg:z-10 lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
             <RollLink href="#work" text="Work" />
             <RollLink href="#services" text="Services" />
             <RollLink href="#about" text="About" />
@@ -80,7 +80,7 @@ export default function Home() {
               />
             </div>
             <div className="wrap relative grid gap-6 pt-5 pb-16 lg:grid-cols-[13rem_auto] lg:items-end lg:justify-between lg:pt-0 lg:pb-12 xl:grid-cols-[15.5rem_auto]">
-              <p className="enter text-title font-medium [--i:3]">
+              <p className="enter text-title [--i:3]">
                 I build websites that people find on Google, and the lead systems behind them.
               </p>
               <div className="enter flex flex-col gap-4 [--i:4]">
@@ -153,7 +153,7 @@ export default function Home() {
               <Image src="/art/can-right.webp" alt="" width={1010} height={1000} sizes="(min-width: 768px) 36vw, 44vw" className="absolute top-[22vw] right-0 h-auto w-[44%] md:top-0 md:w-[36%]" />
               <TinString box="0 0 1000 660" from={[425, 122]} to={[596, 345]} className="md:hidden" />
               <TinString box="0 0 1000 356" from={[348, 100]} to={[669, 102]} className="max-md:hidden" />
-              <div className="phones-text grid gap-6 text-title font-medium">
+              <div className="phones-text grid gap-6 text-title">
                 <p>
                   I have finished more than 10 paid projects for clinics, shops, manufacturers and education companies. Six
                   of those clients pay me every month to keep improving their sites.

@@ -50,7 +50,7 @@ export default function Page() {
 
       <div className="sand bg-ground text-ink">
         <header className="wrap flex h-16 items-center lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
             <RollLink href="/" text="Shoaib Ansari" />
             <RollLink className="ml-auto" href="/#work" text="Work" />
             <RollLink href="#contact" text="Contact" />
@@ -67,7 +67,7 @@ export default function Page() {
                 <span className="shine shine-load">SoldXP</span>
               </h1>
               <div>
-                <p className="max-w-[30rem] text-title font-medium">
+                <p className="max-w-[30rem] text-title">
                   A Delhi store that sells new and used consoles, games and cameras. I built its online shop, from the product pages
                   to the panel where staff handle orders.
                 </p>
@@ -179,11 +179,8 @@ export default function Page() {
             <div className="md:self-center md:pb-16 lg:pb-28">
               <h2 className="loud">Pay 10% now, the rest at the door</h2>
               <p className="mt-6 max-w-[34rem]">
-                Sending ₹56,999 to a shop you have never used is hard. So buyers outside Delhi NCR can pay ₹5,700 online through
-                Razorpay and give the courier the rest. In Delhi NCR they can pay everything on delivery.
-              </p>
-              <p className="mt-4 max-w-[34rem]">
-                Once the buyer types a PIN code, the checkout shows the choices and a delivery date for that place.
+                Sending ₹56,999 to a shop you have never used is hard. So buyers outside Delhi NCR can pay ₹5,700 online and
+                give the courier the rest. In Delhi NCR they can pay everything on delivery.
               </p>
             </div>
             <IPhone
@@ -200,12 +197,11 @@ export default function Page() {
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
             <h2 className="loud">Then the order goes to the courier by itself</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
-              <p className="text-title font-medium">
+              <p className="text-title">
                 That is for orders outside Delhi NCR. Staff get an email that says how much is left to collect.
               </p>
               <p className="mt-4 text-muted">
-                They pack it and book the pickup from the admin panel, where they also change prices and stock. The buyer gets a
-                WhatsApp message when the order is confirmed.
+                They book the pickup from the admin panel, and the buyer gets a WhatsApp message.
               </p>
             </div>
           </div>

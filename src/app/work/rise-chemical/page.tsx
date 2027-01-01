@@ -45,7 +45,7 @@ export default function Page() {
 
       <div className="bar-coral bg-ground text-ink">
         <header className="wrap flex h-16 items-center lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
             <RollLink href="/" text="Shoaib Ansari" />
             <RollLink className="ml-auto" href="/#work" text="Work" />
             <RollLink href="#contact" text="Contact" />
@@ -60,7 +60,7 @@ export default function Page() {
             <h1 className="case-name -ml-[0.04em] font-semibold tracking-[-0.05em]">
               <span className="shine shine-load">Rise Chemical</span>
             </h1>
-            <p className="mt-6 max-w-[32rem] text-title font-medium lg:mt-8">
+            <p className="mt-6 max-w-[32rem] text-title lg:mt-8">
               A Delhi company that makes ferric alum and sells water treatment chemicals in bulk. I built its website and wrote the
               guides its buyers look for on Google.
             </p>
@@ -160,10 +160,10 @@ export default function Page() {
               <h2 className="loud">One guide brought 113 clicks</h2>
               <p className="mt-6 max-w-[32rem]">
                 People ask Google how much sodium hypochlorite goes into a litre of water. This guide opens with a short answer, then
-                shows the formula, worked out for a plant that treats 10 million litres a day. Its figures link to their sources.
+                shows the formula, worked out for a plant that treats 10 million litres a day.
               </p>
               <p className="mt-4 max-w-[32rem] text-small text-muted">
-                No other page on the site gets more clicks from Google. The whole site had 396 in the same 13 weeks.
+                The whole site had 396 in the same 13 weeks.
               </p>
               <a
                 href="https://risechemicalindia.com/guides/sodium-hypochlorite-dosing"
@@ -186,9 +186,8 @@ export default function Page() {
             <div className="md:self-center md:pb-16 lg:pb-28">
               <h2 className="loud">A calculator that leads to a quote</h2>
               <p className="mt-6 max-w-[34rem]">
-                A buyer enters how much water the plant treats and the dose. The page works out the kilos per day, the tonnes per
-                month and how long the smallest order will last. The button under the result opens the enquiry form with ferric alum
-                already chosen.
+                A buyer enters how much water the plant treats and the dose. The page works out the kilos per day and the tonnes
+                per month. One button then opens the enquiry form with ferric alum already chosen.
               </p>
               <a href="https://risechemicalindia.com/products/ferric-alum" className="button mt-6 bg-ink text-ground">
                 Try it on the ferric alum page
@@ -208,10 +207,9 @@ export default function Page() {
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
             <h2 className="loud">The old form had eleven fields. Now it asks four things</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
-              <p className="text-title font-medium">One question at a time: name, product, quantity, phone.</p>
+              <p className="text-title">One question at a time: name, product, quantity, phone.</p>
               <p className="mt-4 text-muted">
-                Email, company and city come after that, and the buyer can skip them. Export buyers can switch the product pages and
-                the form to Arabic.
+                Email, company and city come after that, and the buyer can skip them. Export buyers can use the form in Arabic.
               </p>
             </div>
           </div>

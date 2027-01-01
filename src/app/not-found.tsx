@@ -9,7 +9,7 @@ export default function NotFound() {
   return (
     <>
       <header className="wrap flex h-16 items-center lg:h-20">
-        <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+        <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
           <RollLink href="/" text="Shoaib Ansari" />
           <RollLink className="ml-auto" href="/#work" text="Work" />
           <RollLink href="#contact" text="Contact" />

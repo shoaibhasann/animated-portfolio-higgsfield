@@ -45,7 +45,7 @@ export default function Page() {
 
       <div className="sand bg-ground text-ink">
         <header className="wrap flex h-16 items-center lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
             <RollLink href="/" text="Shoaib Ansari" />
             <RollLink className="ml-auto" href="/#work" text="Work" />
             <RollLink href="#contact" text="Contact" />
@@ -62,7 +62,7 @@ export default function Page() {
                 <span className="shine shine-load">A J Trust</span>
               </h1>
               <div>
-                <p className="max-w-[32rem] text-title font-medium">
+                <p className="max-w-[32rem] text-title">
                   A consultancy that helps Indian students study medicine abroad. I built its website, the system its team uses
                   to edit it, and the panel where every enquiry lands.
                 </p>
@@ -153,7 +153,7 @@ export default function Page() {
                 page has the official results for 158 universities in 13 countries, and every exam session links to its source.
               </p>
               <p className="mt-4 max-w-[32rem] text-small text-muted">
-                No other page on the site gets more clicks from Google. Counted from 1 April to 28 December 2026.
+                Counted from 1 April to 28 December 2026.
               </p>
               <a href="https://russianmbbs.com/resources/fmge-pass-rates" className="button mt-6 bg-ink text-ground">
                 Open the pass-rate page
@@ -173,9 +173,8 @@ export default function Page() {
             <div className="md:self-center md:pb-16 lg:pb-28">
               <h2 className="loud">A planner that can say no</h2>
               <p className="mt-6 max-w-[34rem]">
-                It asks four things: entrance exam, school marks, start year and countries. Then it checks India&rsquo;s rules and
-                builds a shortlist from the official exam records. A student who fails a rule is told which one and gets no
-                shortlist.
+                It asks four things: entrance exam, school marks, start year and countries. Then it checks India&rsquo;s rules. A
+                student who fails one is told which it is and gets no shortlist.
               </p>
               <a href="https://russianmbbs.com/resources/mbbs-abroad-planner" className="button mt-6 border border-line hover:border-ink">
                 Try the planner
@@ -195,7 +194,7 @@ export default function Page() {
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
             <h2 className="loud">More than 870 enquiries in one panel</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
-              <p className="text-title font-medium">That was the count in December 2026, from the website forms and Meta lead ads.</p>
+              <p className="text-title">That was the count in December 2026, from the website forms and Meta lead ads.</p>
               <p className="mt-4 text-muted">
                 A website enquiry also saves the page it was sent from and the last country or university the student read about,
                 so the counsellor knows where to start the call.

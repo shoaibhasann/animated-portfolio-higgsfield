@@ -46,7 +46,7 @@ export default function Page() {
 
       <div className="sand bg-ground text-ink">
         <header className="wrap flex h-16 items-center lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
             <RollLink href="/" text="Shoaib Ansari" />
             <RollLink className="ml-auto" href="/#work" text="Work" />
             <RollLink href="#contact" text="Contact" />
@@ -63,7 +63,7 @@ export default function Page() {
                 <span className="shine shine-load">AJSMC</span>
               </h1>
               <div>
-                <p className="max-w-[32rem] text-title font-medium">
+                <p className="max-w-[32rem] text-title">
                   AJ Subaitha Medical Centre is a hospital in Egmore, Chennai: 29 doctors and 12 departments under one roof. I
                   built its website and its library of health guides.
                 </p>
@@ -190,12 +190,12 @@ export default function Page() {
             <div className="md:self-center md:pb-16 lg:pb-28">
               <h2 className="loud">It tells you when to go elsewhere</h2>
               <p className="mt-6 max-w-[34rem]">
-                AJSMC has no emergency department. The dengue guide says so before it explains anything else, and sends people
-                with warning signs to a hospital that is open all night.
+                AJSMC has no emergency department. The dengue guide says so first, and sends people with warning signs to a
+                hospital that is open all night.
               </p>
               <p className="mt-4 max-w-[34rem]">
-                I also took the words &ldquo;24-hour helpline&rdquo; off the site, because nobody could confirm that the phone is
-                answered at night.
+                I also took &ldquo;24-hour helpline&rdquo; off the site, because nobody could confirm that the phone is answered at
+                night.
               </p>
             </div>
             <IPhone
@@ -212,7 +212,7 @@ export default function Page() {
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
             <h2 className="loud">Patients search for the doctor</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
-              <p className="text-title font-medium">
+              <p className="text-title">
                 So each of the 29 doctors has a page with their qualifications and department.
               </p>
               <p className="mt-4 text-muted">

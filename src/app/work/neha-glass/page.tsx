@@ -58,7 +58,7 @@ export default function Page() {
 
       <div className="bar-coral bg-ground text-ink">
         <header className="wrap flex h-16 items-center lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
             <RollLink href="/" text="Shoaib Ansari" />
             <RollLink className="ml-auto" href="/#work" text="Work" />
             <RollLink href="#contact" text="Contact" />
@@ -68,13 +68,13 @@ export default function Page() {
 
       <main id="main">
         {/* The project card from the home page, opened to the full screen. */}
-        <section className="bar-coral overflow-clip bg-ground pb-12 text-ink">
+        <section className="case-screen bar-coral overflow-clip bg-ground pb-12 text-ink [--drop:0] [--free:0.35] [--ratio:1.97] [--text:calc(15.5rem+min(10.5vw,10rem))]">
           <div className="wrap relative z-1 pt-6 lg:pt-8">
             <h1 className="case-name -ml-[0.04em] font-semibold tracking-[-0.05em]">
               <span className="shine shine-load">Neha Glass</span>
             </h1>
-            <p className="mt-6 max-w-[30rem] text-title font-medium md:max-w-[44%]">
-              It makes glassware, tea sets and gift sets in its own factory in Firozabad and sells them in bulk. I built the site
+            <p className="mt-6 max-w-[30rem] text-title md:max-w-[44%] lg:max-w-[36rem]">
+              It makes glassware, tea sets and gift sets in its own factory in Firozabad and sells them in bulk. I&nbsp;built the site
               where buyers pick their designs.
             </p>
             <a href="https://nehaglass.com" className="button mt-6 bg-ink text-ground">
@@ -188,12 +188,11 @@ export default function Page() {
             <div className="md:self-center md:pb-16 lg:pb-28">
               <h2 className="loud">Three designs, one enquiry</h2>
               <p className="mt-6 max-w-[34rem]">
-                The cart works like a shopping list. The buyer adds designs, sets a quantity for each and sends the list. The sales
-                team answers with rates and delivery.
+                The buyer adds designs, sets a quantity for each and sends the list. The sales team answers with rates and
+                delivery.
               </p>
               <p className="mt-4 max-w-[34rem]">
-                Every enquiry lands in an admin panel I built with the site. The team can see who needs a follow-up and who has
-                paid.
+                In the admin panel the team can see who needs a follow-up and who has paid.
               </p>
             </div>
             <IPhone
@@ -210,7 +209,7 @@ export default function Page() {
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
             <h2 className="loud">A big order can be paid in parts</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
-              <p className="text-title font-medium">
+              <p className="text-title">
                 The buyer logs in, picks an enquiry and pays an advance through Razorpay.
               </p>
               <p className="mt-4 text-muted">
