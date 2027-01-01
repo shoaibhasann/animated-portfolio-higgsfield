@@ -66,4 +66,15 @@ export const PROJECTS: Project[] = [
     art: { src: '/work/card-neha.webp', width: 2400, height: 1216 },
     layout: 'ribbon blown',
   },
+  {
+    client: 'AJSMC',
+    tone: 'sand',
+    href: '/work/ajsmc',
+    text: 'A hospital in Egmore, Chennai, with 29 doctors in 12 departments. I built its website and the health guides that bring people in from Google.',
+    figure: '24,272',
+    note: 'Times Google showed the site in December\u00a02026. In October it was 8,894.',
+    link: 'See how it was done',
+    art: { src: '/work/card-ajsmc.webp', width: 1400, height: 1541 },
+    layout: 'suitcase roof',
+  },
 ]

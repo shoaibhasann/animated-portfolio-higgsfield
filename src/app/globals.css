@@ -364,6 +364,11 @@
     }
   }
 
+  .roof .bar-art {
+    top: 1.5rem;
+    width: min(25rem, 44%);
+  }
+
   /* The water runs through the whole card under the text. */
   .water {
     & .bar-in {
@@ -499,9 +504,11 @@
 }
 @media (min-width: 64rem) {
   .bars {
+    --strip: 4.75rem;
+    --open: 29rem;
     position: relative;
     display: block;
-    height: calc(var(--strip) * 4 + var(--open));
+    height: calc(var(--strip) * 5 + var(--open));
     /* clip, not hidden: focusing a covered bar must not scroll the stack. */
     overflow: clip;
     border-radius: 24px;
@@ -512,6 +519,9 @@
       transform: translateY(calc(var(--i) * var(--strip) + var(--down) * (var(--open) - var(--strip))));
       transition: transform 520ms var(--ease);
     }
+  }
+  .bar-in > h3 {
+    font-size: 3.5rem;
   }
   /* The extra height sits behind the next bar's round corners. */
   .bar {
@@ -809,6 +819,82 @@
   .blown-art {
     width: 94%;
     margin: -14.5vw 0 0;
+  }
+}
+
+/* Threads hang from the edge of the umbrella, one for each week. */
+.canopy {
+  display: block;
+  width: 100%;
+  height: clamp(5rem, 11vw, 10rem);
+  fill: var(--coral);
+}
+.threads {
+  display: flex;
+  justify-content: space-between;
+  height: clamp(20rem, 38vw, 31rem);
+  margin-top: -1.5rem;
+  & > span {
+    position: relative;
+    width: 2px;
+    height: var(--long);
+    background: var(--ink);
+    &::after {
+      content: '';
+      position: absolute;
+      left: 50%;
+      bottom: -0.5rem;
+      width: 0.875rem;
+      aspect-ratio: 1;
+      translate: -50%;
+      border: 2px solid var(--ink);
+      border-radius: 50%;
+      background: var(--glint);
+    }
+    &[data-top]::after {
+      background: var(--coral);
+    }
+  }
+  & b {
+    position: absolute;
+    top: calc(100% + 0.875rem);
+    left: 50%;
+    translate: -50%;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+  & > :first-child b {
+    left: -0.375rem;
+    translate: none;
+  }
+}
+/* Narrow screens hang the threads too close for more than the top number. */
+@media (max-width: 63.99rem) {
+  .threads > :not([data-top]) b {
+    display: none;
+  }
+}
+@media (min-width: 64rem) {
+  .threads > span::after {
+    width: 1.25rem;
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .threads {
+      animation: threads-down linear both;
+      animation-timeline: view();
+      animation-range: entry 20% cover 55%;
+    }
+  }
+}
+/* The room at the sides and below keeps the beads and numbers whole. */
+@keyframes threads-down {
+  from {
+    clip-path: inset(0 -2rem 100%);
+  }
+  to {
+    clip-path: inset(0 -2rem -3rem);
   }
 }
 
@@ -1396,6 +1482,9 @@
   color: transparent;
   background: linear-gradient(105deg, var(--ink) 41%, var(--edge) 46%, var(--light) 50%, var(--edge) 54%, var(--ink) 59%) 100% 0 / 300% 100%;
   background-clip: text;
+  /* Tight tracking pulls the box in over the last letter, which then loses its edge. */
+  padding-right: 0.06em;
+  margin-right: -0.06em;
   transition: background-position 1100ms cubic-bezier(0.45, 0, 0.25, 1);
 }
 .bar-coral .shine {
