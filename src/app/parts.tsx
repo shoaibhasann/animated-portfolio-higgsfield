@@ -1,6 +1,5 @@
 import Image from 'next/image'
 import { CopyEmail } from './copy-email'
-import { RollLink } from './roll-link'
 import { EMAIL, LINKS, WHATSAPP } from './site'
 
 export type Screens = { image: string; alt: string; phone?: string }
@@ -66,10 +65,17 @@ export function Contact() {
         >
           <span className="shine">{EMAIL}</span>
         </a>
-        <ul className="mt-14 flex flex-wrap gap-x-8 gap-y-4 border-t border-line pt-6 text-small lg:mt-16">
+        <ul className="mt-14 flex flex-wrap gap-6 border-t border-line pt-8 lg:mt-16">
           {[...LINKS, WHATSAPP].map((link) => (
             <li key={link.name}>
-              <RollLink href={link.href} text={link.name} />
+              <a href={link.href} aria-label={link.name} className="tap roll block">
+                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-8 fill-current">
+                  <g className="roll-logo">
+                    <path d={link.logo} />
+                    <path d={link.logo} transform="translate(0 30)" className="fill-accent" />
+                  </g>
+                </svg>
+              </a>
             </li>
           ))}
         </ul>

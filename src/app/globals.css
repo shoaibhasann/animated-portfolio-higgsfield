@@ -705,9 +705,16 @@
     transition: transform 320ms var(--ease) calc(min(var(--n), 12) * 14ms);
   }
 }
+/* A logo rolls the same way, to a coral copy 30 units below it. */
+.roll-logo {
+  transition: transform 320ms var(--ease);
+}
 @media (hover: hover) {
   .roll:hover .roll-text > span {
     transform: translateY(-1.5em);
+  }
+  .roll:hover .roll-logo {
+    transform: translateY(-30px);
   }
 }
 
@@ -871,7 +878,8 @@
   .bar-link,
   .underlined,
   .shine,
-  .roll-text > span {
+  .roll-text > span,
+  .roll-logo {
     transition: none;
   }
   .button:active {
