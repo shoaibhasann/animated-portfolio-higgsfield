@@ -39,7 +39,7 @@ const jsonLd = {
   jobTitle: 'Freelance Next.js developer',
   description: DESCRIPTION,
   url: SITE_URL,
-  image: `${SITE_URL}/portrait-2.webp`,
+  image: `${SITE_URL}/portrait.webp`,
   address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
   knowsAbout: SKILLS.flatMap((skill) => skill.tools),
   sameAs: LINKS.map((link) => link.href),
@@ -71,7 +71,7 @@ export default function Home() {
             </h1>
             <div className="portrait relative mx-auto -mt-[12.5vw] sm:-mt-[8vw] w-full max-w-[36rem] lg:mt-0 lg:mr-0 lg:max-w-none">
               <Image
-                src="/portrait-2.webp"
+                src="/portrait.webp"
                 alt="Illustrated portrait of Shoaib Ansari"
                 fill
                 preload
