@@ -1,5 +1,7 @@
+import type { CSSProperties } from 'react'
 import type { Metadata } from 'next'
-import { Contact, Shot } from '../../parts'
+import Image from 'next/image'
+import { Contact, IPhone, MacBook } from '../../parts'
 import { RollLink } from '../../roll-link'
 import { SITE_URL } from '../../site'
 
@@ -19,7 +21,6 @@ const FACTS = [
   ['Started', 'April 2026'],
   ['My work', 'Exam platform, admin panel'],
   ['Built with', 'Next.js and PostgreSQL'],
-  ['Question bank', '11,405 in October 2026'],
 ]
 
 const jsonLd = {
@@ -31,12 +32,22 @@ const jsonLd = {
   ],
 }
 
-/* Measured on 31 December 2026 on a local build with the test database: connection cut after question 11. */
-const KEPT = [
-  ['11', 'answered with the connection on'],
-  ['14', 'answered after I cut it, did three more and closed the tab'],
-  ['14', 'still there when I opened the exam again, at question 14'],
-]
+/* Measured on 31 December 2026 on a local build with the test database: connection cut after question 11,
+   14 answered before the tab was closed, all 14 there when the exam was opened again. */
+const ANSWERED = 14
+
+/* One piece of the answer strip: a bubble for each question from `from` to `to`. */
+function Strip({ from, to }: { from: number; to: number }) {
+  return (
+    <div className="strip sand bg-ground text-ink" aria-hidden="true">
+      {Array.from({ length: to - from + 1 }, (_, index) => from + index).map((question) => (
+        <span key={question} className="bubble" data-answered={question <= ANSWERED || undefined} style={{ '--q': question } as CSSProperties}>
+          <span>{question}</span>
+        </span>
+      ))}
+    </div>
+  )
+}
 
 export default function Page() {
   return (
@@ -46,28 +57,97 @@ export default function Page() {
         Skip to the project
       </a>
 
-      <header className="wrap flex h-16 items-center lg:h-20">
-        <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
-          <RollLink href="/" text="Shoaib Ansari" />
-          <RollLink className="ml-auto" href="/#work" text="Work" />
-          <RollLink href="#contact" text="Contact" />
-        </nav>
-      </header>
+      <div className="bar-dark bg-ground text-ink">
+        <header className="wrap flex h-16 items-center lg:h-20">
+          <nav aria-label="Page" className="flex w-full gap-5 text-small font-medium sm:gap-8">
+            <RollLink href="/" text="Shoaib Ansari" />
+            <RollLink className="ml-auto" href="/#work" text="Work" />
+            <RollLink href="#contact" text="Contact" />
+          </nav>
+        </header>
+      </div>
 
       <main id="main">
-        <section className="wrap pt-8 lg:pt-20">
-          <h1 className="case-name enter -ml-[0.04em] font-semibold tracking-[-0.05em]"><span className="shine shine-load">AJ Medical Academy</span></h1>
-          <div className="mt-6 grid gap-10 lg:mt-12 lg:grid-cols-2 lg:gap-12">
-            <div className="enter [--i:1]">
-              <p className="max-w-[34rem] text-title font-medium">
-                Indian students who study medicine abroad have to pass the FMGE before they can practise at home. I built the
-                platform where they sit mock exams for it.
-              </p>
-              <a href="https://ajmedicalacademy.com" className="button mt-6 border border-line hover:border-ink">
-                Visit ajmedicalacademy.com
-              </a>
+        {/* The project card from the home page, opened to the full screen. */}
+        <section className="bar-dark overflow-clip bg-ground text-ink">
+          <div className="wrap relative z-1 pt-6 lg:pt-8">
+            <h1 className="case-name case-name-long -ml-[0.04em] font-semibold tracking-[-0.05em]">
+              <span className="shine shine-load">AJ Medical Academy</span>
+            </h1>
+            <p className="mt-6 max-w-[38rem] text-title font-medium">
+              Indian students who study medicine abroad have to pass the FMGE before they can practise at home. I built the platform
+              where they sit mock exams for it.
+            </p>
+            <a href="https://ajmedicalacademy.com" className="button mt-6 bg-ink text-ground">
+              Visit ajmedicalacademy.com
+            </a>
+          </div>
+          <Image
+            src="/work/card-ajma.webp"
+            alt="Drawing of a hand with a pencil, filling in the bubbles of a long answer sheet that curls away like a ribbon"
+            width={1700}
+            height={867}
+            preload
+            fetchPriority="high"
+            sizes="(min-width: 768px) 100vw, 150vw"
+            className="ribbon-art"
+          />
+        </section>
+
+        <section className="bar-dark overflow-clip bg-ground text-ink">
+          <div className="wrap grid gap-6 pt-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-12 lg:pt-28">
+            <h2 className="loud max-w-[11em]">I cut the connection in the middle of an exam</h2>
+            <p className="max-w-[34rem] lg:justify-self-end">
+              A student may sit the exam on mobile data. Answers go to the server every 12 seconds, and each one is also kept on the
+              device the moment it is picked.
+            </p>
+          </div>
+          <div className="strips mt-10 lg:mt-16">
+            <div>
+              <Strip from={1} to={11} />
+              <p className="strip-note">11 answered with the connection on</p>
             </div>
-            <dl className="enter grid grid-cols-2 content-start gap-x-6 gap-y-6 [--i:2] lg:max-w-[32rem] lg:justify-self-end">
+            <div>
+              <Strip from={12} to={18} />
+              <p className="strip-note">3 more after I cut it. Then I closed the tab</p>
+            </div>
+          </div>
+          <div className="wrap grid gap-6 pt-12 pb-16 lg:grid-cols-[1.3fr_1fr] lg:items-end lg:gap-12 lg:pt-20 lg:pb-28">
+            <p className="flex flex-wrap items-end gap-x-6 gap-y-3">
+              <span className="strip-sum">14</span>
+              <span className="max-w-[16rem] pb-1 text-title font-medium lg:pb-3">still there when I opened the exam again</span>
+            </p>
+            <p className="max-w-[34rem] text-small text-muted lg:justify-self-end lg:pb-3">
+              Tested on 31 December 2026 on a test copy of the platform. Opened on a phone with the same account, the exam was also
+              at question 14 with every answer in place.
+            </p>
+          </div>
+        </section>
+
+        <section className="sand bg-ground text-ink">
+          <div className="wrap py-16 lg:py-28">
+            <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
+              <h2 className="loud max-w-[9em]">300 questions in 300 minutes</h2>
+              <p className="max-w-[30rem] lg:justify-self-end">
+                That is a full mock. It has two parts of 150 questions, each with its own clock. When the time runs out, the exam
+                hands itself in.
+              </p>
+            </div>
+            <div className="relative mt-10 lg:mt-16">
+              <MacBook
+                src="/work/ajma-exam.webp"
+                alt="A mock exam in progress: question 14 of 150, the timer, and the grid of answered questions"
+                sizes="(min-width: 1344px) 1060px, 80vw"
+              />
+              <IPhone
+                src="/work/ajma-exam-phone.webp"
+                alt="The same exam on a phone, at the same question"
+                sizes="(min-width: 1024px) 240px, 24vw"
+                bar="bg-screen text-device"
+                className="absolute right-[1%] -bottom-[5%] w-[24%] sm:w-[19%]"
+              />
+            </div>
+            <dl className="mt-16 grid gap-6 sm:mt-10 sm:max-w-[62%] sm:grid-cols-3">
               {FACTS.map(([label, value]) => (
                 <div key={label}>
                   <dt className="text-small text-muted">{label}</dt>
@@ -76,77 +156,35 @@ export default function Page() {
               ))}
             </dl>
           </div>
-          <div className="mt-12 lg:mt-20">
-            <Shot
-              lead
-              stage="bg-sand"
-              sizes="(min-width: 1344px) 1035px, 80vw"
-              project={{
-                image: '/work/ajma-exam.webp',
-                phone: '/work/ajma-exam-phone.webp',
-                alt: 'A mock exam in progress: question 14 of 150, the timer, and the grid of answered questions',
-              }}
+        </section>
+
+        <section className="bar-coral overflow-x-clip bg-ground text-ink">
+          <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-28">
+            <div>
+              <h2 className="loud">Students build their own test</h2>
+              <p className="mt-6 max-w-[32rem]">
+                Weak in pharmacology? Pick 50 questions, a time limit and how hard they should be, then choose from 20 subjects and
+                go down to a single topic.
+              </p>
+              <p className="mt-4 max-w-[32rem]">
+                The questions come from the academy&apos;s own bank, which had 11,405 of them in October 2026. Its staff add and edit
+                them in an admin panel I built with it.
+              </p>
+            </div>
+            <MacBook
+              src="/work/ajma-practice.webp"
+              alt="The practice builder with number of questions, time limit, difficulty, type and subjects"
+              sizes="(min-width: 1024px) 860px, 130vw"
+              className="bleed-right"
             />
           </div>
         </section>
 
-        <section className="wrap py-20 lg:py-36">
-          <div className="grid gap-4 lg:grid-cols-2 lg:gap-12">
-            <h2 className="text-heading font-semibold tracking-tight">I cut the connection in the middle of an exam</h2>
-            <p className="max-w-[36rem] lg:justify-self-end">
-              A full mock is 300 questions in 300 minutes, and a student may sit it on mobile data. Answers go to the server every
-              12 seconds. Each one is also kept on the device the moment it is picked, so a dropped connection or a closed tab does
-              not lose it.
-            </p>
-          </div>
-          <ol className="mt-10 grid border-y border-line lg:mt-20 lg:grid-cols-3">
-            {KEPT.map(([count, text], index) => (
-              <li
-                key={text}
-                className="flex items-baseline gap-5 border-line py-6 not-first:border-t lg:block lg:py-10 lg:not-first:border-t-0 lg:not-first:border-l lg:not-first:pl-8 lg:pr-8"
-              >
-                <span className={`w-16 shrink-0 text-heading font-semibold tracking-tight tabular-nums ${index === 2 ? '' : 'text-muted'}`}>{count}</span>
-                <span className="lg:mt-3 lg:block lg:max-w-[18rem]">{text}</span>
-              </li>
-            ))}
-          </ol>
-          <p className="mt-4 max-w-[44rem] text-small text-muted">
-            Tested on 31 December 2026 on a test copy of the platform. Opened on a phone with the same account, the exam was also at
-            question 14 with all 14 answers.
-          </p>
-        </section>
-
-        <section className="wrap grid items-center gap-8 lg:grid-cols-[1.5fr_1fr] lg:gap-16">
-          <Shot
-            stage="bg-surface"
-            sizes="(min-width: 1024px) 660px, 80vw"
-            project={{
-              image: '/work/ajma-practice.webp',
-              phone: '/work/ajma-practice-phone.webp',
-              alt: 'The practice builder with number of questions, time limit, difficulty, type and subjects',
-            }}
-          />
-          <div className="max-w-[36rem]">
-            <h2 className="text-heading font-semibold tracking-tight">Students build their own test</h2>
-            <p className="mt-4">
-              Weak in pharmacology? Pick 50 questions, a time limit and how hard they should be, then choose from 20 subjects and go
-              down to a single topic. The test is made from the academy&apos;s own question bank.
-            </p>
-            <p className="mt-4">
-              The academy&apos;s staff add and edit those questions in an admin panel I built with it. They can group them into tests and set the
-              date a test opens.
-            </p>
-          </div>
-        </section>
-
-        <section className="wrap grid gap-4 py-20 lg:grid-cols-2 lg:gap-12 lg:py-40">
-          <h2 className="text-heading font-semibold tracking-tight">Part B stays shut until Part A is handed in</h2>
-          <div className="max-w-[36rem] lg:justify-self-end">
-            <p className="text-title font-medium">
+        <section className="bar-dark relative bg-ground text-ink">
+          <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
+            <h2 className="loud">Part&nbsp;B stays shut until Part&nbsp;A is handed in</h2>
+            <p className="max-w-[34rem] text-title font-medium lg:justify-self-end">
               The browser does not receive the Part B questions early, so a student cannot dig them out of the page.
-            </p>
-            <p className="mt-4 text-muted">
-              Each part has 150 questions and its own clock. When the time runs out, the exam hands itself in.
             </p>
           </div>
         </section>

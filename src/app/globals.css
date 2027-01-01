@@ -667,6 +667,119 @@
   }
 }
 
+/* The answer sheet unrolls across the page, with the sleeve coming in from the left edge. */
+.ribbon-art {
+  width: 150vw;
+  max-width: none;
+  height: auto;
+  margin: 1.5rem 0 0 -5vw;
+}
+@media (min-width: 48rem) {
+  .ribbon-art {
+    width: 100%;
+    margin: -5vw 0 0 -3vw;
+  }
+}
+/* A long client name stays on one line on a laptop. */
+@media (min-width: 64rem) {
+  .case-name-long {
+    font-size: min(9.3vw, 8.35rem);
+    white-space: nowrap;
+  }
+}
+
+/* The connection test as an answer strip, cut where the connection was cut. */
+.strips {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2rem;
+}
+.strip {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 0.75rem;
+  padding: 1.25rem clamp(1.25rem, 4vw, 3.5rem);
+}
+.bubble {
+  display: grid;
+  place-items: center;
+  position: relative;
+  aspect-ratio: 1;
+  border: 2px solid var(--ink);
+  border-radius: 50%;
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  & > span {
+    position: relative;
+  }
+  &[data-answered]::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    border-radius: 50%;
+    background: var(--coral);
+  }
+}
+.strip-note {
+  padding: 0.75rem clamp(1.25rem, 4vw, 3.5rem) 0;
+  font-weight: 500;
+}
+.strip-sum {
+  font-size: clamp(7rem, 17vw, 15rem);
+  font-weight: 600;
+  line-height: 0.8;
+  letter-spacing: -0.06em;
+}
+/* On a phone the second piece is one full row. */
+@media (width < 48rem) {
+  .strips > :last-child .bubble:last-child {
+    display: none;
+  }
+}
+@media (min-width: 48rem) {
+  .strips {
+    --edge: max(clamp(1.25rem, 4vw, 3.5rem), (100vw - 84rem) / 2 + 3.5rem);
+    /* 18 bubbles and the cut fill the page; the last one runs off the right edge. */
+    --cell: calc((100vw - var(--edge)) / 18.1);
+    grid-template-columns: auto minmax(0, 1fr);
+    gap: calc(var(--cell) * 0.6);
+  }
+  .strip {
+    display: flex;
+    gap: calc(var(--cell) * 0.18);
+    padding: calc(var(--cell) * 0.4) calc(var(--cell) * 0.25);
+  }
+  .strips > :first-child > * {
+    padding-left: var(--edge);
+  }
+  .strips > :last-child > .strip-note {
+    padding-left: calc(var(--cell) * 0.25);
+  }
+  .bubble {
+    flex: none;
+    width: calc(var(--cell) * 0.82);
+    font-size: clamp(0.75rem, 1.2vw, 1.125rem);
+  }
+}
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .strips {
+      view-timeline: --strips;
+    }
+    /* Each bubble fills a little after the one before it. */
+    .bubble[data-answered]::before {
+      animation: bubble-fill linear both;
+      animation-timeline: --strips;
+      animation-range: cover calc(14% + var(--q) * 1.8%) cover calc(20% + var(--q) * 1.8%);
+    }
+  }
+}
+@keyframes bubble-fill {
+  from {
+    transform: scale(0);
+  }
+}
+
 /* Devices around the screenshots, measured in cqw: hundredths of the device's own width. */
 .device {
   container-type: inline-size;
