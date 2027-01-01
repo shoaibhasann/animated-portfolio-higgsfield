@@ -123,6 +123,9 @@ export default function Home() {
                         width={1400}
                         height={1400}
                         sizes="(min-width: 768px) 60vh, 100vw"
+                        // Lazy pictures arrive too late: the belt brings them in from the side.
+                        loading="eager"
+                        fetchPriority="low"
                         className="h-auto w-full"
                       />
                       <div className="machine-text">

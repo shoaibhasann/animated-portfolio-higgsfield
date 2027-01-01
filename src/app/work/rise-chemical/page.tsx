@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Image from 'next/image'
 import { Contact, IPhone, MacBook } from '../../parts'
 import { RollLink } from '../../roll-link'
@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: '/work/rise-chemical', siteName: 'Shoaib Ansari', type: 'article' },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
+
+export const viewport: Viewport = { themeColor: '#eb5939' }
 
 const FACTS = [
   ['Started', 'February 2026'],
@@ -88,17 +90,20 @@ export default function Page() {
           </div>
           <figure className="mt-8 lg:mt-12">
             <WaterChart data={WEEKS} />
-            <table className="sr-only">
-              <caption>Google clicks each week</caption>
-              <thead>
-                <tr><th scope="col">Week</th><th scope="col">Clicks</th></tr>
-              </thead>
-              <tbody>
-                {WEEKS.map((week) => (
-                  <tr key={week.name}><th scope="row">{week.name}</th><td>{week.clicks}</td></tr>
-                ))}
-              </tbody>
-            </table>
+            {/* The wrapper hides it: Firefox still shows the caption of a hidden table. */}
+            <div className="sr-only">
+              <table>
+                <caption>Google clicks each week</caption>
+                <thead>
+                  <tr><th scope="col">Week</th><th scope="col">Clicks</th></tr>
+                </thead>
+                <tbody>
+                  {WEEKS.map((week) => (
+                    <tr key={week.name}><th scope="row">{week.name}</th><td>{week.clicks}</td></tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
             <figcaption className="water-sums sand relative bg-ground text-ink">
               <p className="max-w-[26rem] text-small text-muted">
                 From Google Search Console, 28 September to 27 December 2026. The best week brought 56 clicks. The week of

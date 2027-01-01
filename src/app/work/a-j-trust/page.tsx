@@ -1,4 +1,4 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Image from 'next/image'
 import { Contact, IPhone, MacBook } from '../../parts'
 import { RollLink } from '../../roll-link'
@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: '/work/a-j-trust', siteName: 'Shoaib Ansari', type: 'article' },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
+
+export const viewport: Viewport = { themeColor: '#d8ccb8' }
 
 const FACTS = [
   ['Started', 'March 2026'],
@@ -93,17 +95,20 @@ export default function Page() {
             </div>
             <figure className="mt-8 lg:mt-16">
               <TubeChart data={MONTHS} />
-              <table className="sr-only">
-                <caption>Google clicks each month in 2026</caption>
-                <thead>
-                  <tr><th scope="col">Month</th><th scope="col">Clicks</th></tr>
-                </thead>
-                <tbody>
-                  {MONTHS.map((month) => (
-                    <tr key={month.name}><th scope="row">{month.name}</th><td>{month.clicks.toLocaleString('en-IN')}</td></tr>
-                  ))}
-                </tbody>
-              </table>
+              {/* The wrapper hides it: Firefox still shows the caption of a hidden table. */}
+              <div className="sr-only">
+                <table>
+                  <caption>Google clicks each month in 2026</caption>
+                  <thead>
+                    <tr><th scope="col">Month</th><th scope="col">Clicks</th></tr>
+                  </thead>
+                  <tbody>
+                    {MONTHS.map((month) => (
+                      <tr key={month.name}><th scope="row">{month.name}</th><td>{month.clicks.toLocaleString('en-IN')}</td></tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
               <figcaption className="mt-4 text-small text-muted">
                 From Google Search Console. December is the first 28 days.
               </figcaption>
@@ -163,25 +168,27 @@ export default function Page() {
           </div>
         </section>
 
-        <section className="wrap grid gap-10 overflow-y-clip pt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 lg:pt-28">
-          <div className="md:self-center md:pb-16 lg:pb-28">
-            <h2 className="loud">A planner that can say no</h2>
-            <p className="mt-6 max-w-[34rem]">
-              It asks four things: entrance exam, school marks, start year and countries. Then it checks India&rsquo;s rules and
-              builds a shortlist from the official exam records. A student who fails a rule is told which one and gets no
-              shortlist.
-            </p>
-            <a href="https://russianmbbs.com/resources/mbbs-abroad-planner" className="button mt-6 border border-line hover:border-ink">
-              Try the planner
-            </a>
+        <section className="bg-ground">
+          <div className="wrap grid gap-10 overflow-y-clip pt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 lg:pt-28">
+            <div className="md:self-center md:pb-16 lg:pb-28">
+              <h2 className="loud">A planner that can say no</h2>
+              <p className="mt-6 max-w-[34rem]">
+                It asks four things: entrance exam, school marks, start year and countries. Then it checks India&rsquo;s rules and
+                builds a shortlist from the official exam records. A student who fails a rule is told which one and gets no
+                shortlist.
+              </p>
+              <a href="https://russianmbbs.com/resources/mbbs-abroad-planner" className="button mt-6 border border-line hover:border-ink">
+                Try the planner
+              </a>
+            </div>
+            <IPhone
+              src="/work/russianmbbs-planner-phone.webp"
+              alt="First question of the MBBS Abroad Planner on a phone"
+              sizes="(min-width: 768px) 360px, 72vw"
+              bar="bg-russianmbbs text-screen"
+              className="-mb-24 w-[78%] max-w-[23rem] justify-self-center md:w-full md:justify-self-end"
+            />
           </div>
-          <IPhone
-            src="/work/russianmbbs-planner-phone.webp"
-            alt="First question of the MBBS Abroad Planner on a phone"
-            sizes="(min-width: 768px) 360px, 72vw"
-            bar="bg-russianmbbs text-screen"
-            className="-mb-24 w-[78%] max-w-[23rem] justify-self-center md:w-full md:justify-self-end"
-          />
         </section>
 
         <section className="bar-dark relative bg-ground text-ink">

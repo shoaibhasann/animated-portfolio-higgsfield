@@ -96,6 +96,10 @@
   p {
     text-wrap: pretty;
   }
+  /* Large text wraps inside its column and does not push the column off the screen. */
+  main :is(.grid, .bars, .bar-in) > * {
+    min-width: 0;
+  }
   :focus-visible {
     /* --ink always contrasts with the section; the text colour of a filled button does not. */
     outline: 2px solid var(--ink);
@@ -106,6 +110,30 @@
     background: var(--accent);
     color: var(--on-accent);
   }
+}
+
+/* A phone with its browser text set very large: names and buttons may wrap there, and only there. */
+@media (max-width: 18em) {
+  .button,
+  .case-name {
+    white-space: normal;
+  }
+  .button {
+    height: auto;
+    min-height: 3rem;
+    padding-block: 0.5rem;
+  }
+}
+
+/* Safari shows the colour of body behind its bars, so it follows the top of the page. */
+:is(html, body):has(.sand > header) {
+  background: var(--sand);
+}
+:is(html, body):has(.bar-coral > header) {
+  background: var(--coral);
+}
+:is(html, body):has(.bar-dark > header) {
+  background: var(--brown);
 }
 
 @utility wrap {
@@ -254,7 +282,7 @@
 }
 .bar-figure {
   margin-top: 2rem;
-  font-size: clamp(4rem, 9vw, 8rem);
+  font-size: clamp(min(4rem, 20vw), 9vw, 8rem);
   white-space: nowrap;
 }
 .bar-note {
@@ -1157,7 +1185,7 @@
     rgb(from var(--sand) r g b / 0.045) 62%,
     rgb(from var(--sand) r g b / 0.012) 84%,
     transparent
-  );
+  ) var(--black);
 }
 
 /* The growth line is the stethoscope tube: a dark edge, the rubber, a line of light. */
@@ -1284,6 +1312,8 @@
       /* The belt, a short rest, then the ball fills the screen. */
       --flood: 85svh;
       height: calc(100svh + var(--cell) * 3 + var(--flood));
+      /* Tucks the coral section under the flood: a phone rounds the edge and leaves a dark line. */
+      margin-bottom: -1px;
       view-timeline: --machine;
     }
     .machine-stage {
@@ -1484,8 +1514,11 @@
   background-clip: text;
   /* Tight tracking pulls the box in over the last letter, which then loses its edge. */
   padding-right: 0.06em;
-  margin-right: -0.06em;
   transition: background-position 1100ms cubic-bezier(0.45, 0, 0.25, 1);
+}
+/* The two names are placed around the face to the pixel, and never wrap. */
+.hero-name .shine {
+  margin-right: -0.06em;
 }
 .bar-coral .shine {
   --edge: var(--brown);
@@ -1585,7 +1618,8 @@
       animation-timeline: view();
       animation-range: entry 0% entry 65%;
     }
-    main > :last-child {
+    /* Only sections: the last thing on the 404 page is a button. */
+    main > section:last-child {
       padding-bottom: calc(var(--flap) + clamp(3rem, 6vw, 6rem));
     }
   }
@@ -1636,6 +1670,11 @@
     background: var(--color-sand);
     color: var(--ink);
   }
+}
+/* The skip link lies over pages of any colour, so its ring is drawn inside it. */
+a.button.sr-only:focus-visible {
+  outline-color: var(--on-accent);
+  outline-offset: -5px;
 }
 @media (prefers-reduced-motion: reduce) {
   .button,

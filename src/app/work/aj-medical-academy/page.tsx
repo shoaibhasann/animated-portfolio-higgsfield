@@ -1,5 +1,5 @@
 import type { CSSProperties } from 'react'
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Image from 'next/image'
 import { Contact, IPhone, MacBook } from '../../parts'
 import { RollLink } from '../../roll-link'
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: '/work/aj-medical-academy', siteName: 'Shoaib Ansari', type: 'article' },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
+
+export const viewport: Viewport = { themeColor: '#221c16' }
 
 const FACTS = [
   ['Started', 'April 2026'],

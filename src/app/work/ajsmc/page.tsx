@@ -1,13 +1,13 @@
-import type { Metadata } from 'next'
+import type { Metadata, Viewport } from 'next'
 import Image from 'next/image'
 import { Contact, IPhone, MacBook } from '../../parts'
 import { RollLink } from '../../roll-link'
 import { SITE_URL } from '../../site'
 import { LEAST, MOST, WEEKS } from './weeks'
 
-const TITLE = 'AJSMC: a Chennai hospital that Google showed 24,272 times in December'
+const TITLE = 'AJSMC: Google showed this hospital 24,272 times in December'
 const DESCRIPTION =
-  'How I built ajsmc.in for a hospital with 29 doctors in Egmore, Chennai: health guides checked by its doctors, a page for every consultant, and plain words on emergencies.'
+  'How I built ajsmc.in for a hospital with 29 doctors in Egmore, Chennai: health guides checked by its doctors and a page for each of them.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -16,6 +16,8 @@ export const metadata: Metadata = {
   openGraph: { title: TITLE, description: DESCRIPTION, url: '/work/ajsmc', siteName: 'Shoaib Ansari', type: 'article' },
   twitter: { card: 'summary_large_image', title: TITLE, description: DESCRIPTION },
 }
+
+export const viewport: Viewport = { themeColor: '#d8ccb8' }
 
 const FACTS = [
   ['Started', 'July 2026'],
