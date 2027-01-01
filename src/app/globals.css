@@ -10,6 +10,7 @@
   --brown-ink: #4a4338;
   --coral-ink: #2b0f08;
   --sand-line: #a89c87;
+  --glint: #fff4e2;
   --ground: var(--black);
   --surface: #171614;
   --ink: var(--sand);
@@ -775,7 +776,7 @@
 
 /* One band of light crosses the letters. At both ends of the move the text is plain ink. */
 .shine {
-  --light: #fff4e2;
+  --light: var(--glint);
   --edge: var(--coral);
   color: transparent;
   background: linear-gradient(105deg, var(--ink) 41%, var(--edge) 46%, var(--light) 50%, var(--edge) 54%, var(--ink) 59%) 100% 0 / 300% 100%;
