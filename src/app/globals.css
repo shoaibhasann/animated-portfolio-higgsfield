@@ -273,15 +273,37 @@
 }
 .portrait {
   aspect-ratio: 1400 / 1375;
-  mask-image: linear-gradient(to top, transparent, rgb(0 0 0 / 0.2) 6%, rgb(0 0 0 / 0.75) 15%, black 24%);
+  /* The feet of the picture fade out, and so does the cut shoulder on the right. */
+  mask-image:
+    linear-gradient(to top, transparent, rgb(0 0 0 / 0.2) 6%, rgb(0 0 0 / 0.75) 15%, black 24%),
+    linear-gradient(to left, transparent, rgb(0 0 0 / 0.25) 5%, rgb(0 0 0 / 0.8) 13%, black 20%);
+  mask-composite: intersect;
 }
-/* Once the picture stops at the screen edge, the cut shoulder has to fade too. */
-@media (min-width: 36rem) {
+/* Phone and tablet: the hero ends with the screen. The picture takes the height that the name, the line
+   and the buttons leave (--rest); its empty top (8.5%) lies under the name, its faded feet behind the line. */
+@media (max-width: 63.99rem) {
+  .hero {
+    display: flex;
+    flex-direction: column;
+    min-height: calc(100svh - 4rem);
+  }
   .portrait {
-    mask-image:
-      linear-gradient(to top, transparent, rgb(0 0 0 / 0.2) 6%, rgb(0 0 0 / 0.75) 15%, black 24%),
-      linear-gradient(to left, transparent, rgb(0 0 0 / 0.25) 5%, rgb(0 0 0 / 0.8) 13%, black 20%);
-    mask-composite: intersect;
+    --rest: calc(7.5rem + var(--column) * 0.404);
+    --tall: clamp(16rem, (100svh - 4rem - var(--rest)) / 0.885, 145cqw);
+    flex: none;
+    align-self: center;
+    height: var(--tall);
+    margin: calc(var(--tall) * -0.085) 0 calc(var(--tall) * -0.03);
+    /* The face stands a little left of the middle of the picture. */
+    translate: 1.6% 0;
+  }
+  .portrait + div {
+    margin-top: auto;
+  }
+}
+@media (min-width: 40rem) and (max-width: 63.99rem) {
+  .portrait {
+    --rest: calc(2.75rem + var(--column) * 0.167 + 9.7cqw);
   }
 }
 @media (min-width: 64rem) {

@@ -77,17 +77,17 @@ export default function Home() {
               <span className="enter-name"><span className="shine shine-loop">Ansari</span></span>
             </h1>
             <script dangerouslySetInnerHTML={{ __html: INTRO }} />
-            <div className="portrait relative mx-auto -mt-[12.5vw] sm:-mt-[8vw] w-full max-w-[36rem] lg:mt-0 lg:mr-0 lg:max-w-none">
+            <div className="portrait relative">
               <Image
                 src="/shoaib-ansari.webp"
                 alt="Illustrated portrait of Shoaib Ansari"
                 fill
                 preload
                 fetchPriority="high"
-                sizes="(min-width: 1024px) 58vw, (min-width: 576px) 576px, 100vw"
+                sizes="(min-width: 1024px) 58vw, 145vw"
               />
             </div>
-            <div className="wrap relative flex flex-col gap-7 pt-5 pb-16 sm:flex-row sm:items-end sm:justify-between lg:pt-0 lg:pb-12">
+            <div className="wrap relative flex flex-col gap-7 pb-8 sm:flex-row sm:items-end sm:justify-between lg:pb-12">
               <p className="hero-line font-semibold tracking-tight whitespace-nowrap">
                 Full-stack <br className="max-lg:hidden" />
                 developer <br className="lg:hidden" />
