@@ -86,7 +86,7 @@ export default function Page() {
         <section className="sand bg-ground text-ink">
           <div className="wrap pt-8 pb-16 lg:pt-20 lg:pb-28">
             <div className="grid gap-3 lg:grid-cols-2 lg:gap-12">
-              <h2 className="text-title font-semibold">From 70 Google clicks a month to 1,202</h2>
+              <h2 className="text-title font-semibold">Google clicks each month in 2026</h2>
               <p className="max-w-[36rem] lg:justify-self-end">
                 Each page I added answers one question a student types into Google: what a university charges, which rules apply in a country, how its graduates do in the licence exam.
               </p>

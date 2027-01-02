@@ -163,7 +163,7 @@ export default function Page() {
         <section className="bar-coral overflow-x-clip bg-ground text-ink">
           <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-28">
             <div>
-              <h2 className="loud">One guide brought more clicks than the home page</h2>
+              <h2 className="loud">One guide beat the home page</h2>
               <p className="mt-6 max-w-[32rem]">
                 The child vaccination guide got 206 Google clicks from August to December. The home page got 91. It is one of 18
                 guides, and each one names the doctor who reviewed it.

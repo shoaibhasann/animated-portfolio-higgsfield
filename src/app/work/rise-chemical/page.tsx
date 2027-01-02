@@ -82,7 +82,7 @@ export default function Page() {
 
         <section className="bar-coral overflow-clip bg-ground text-ink">
           <div className="wrap grid gap-3 pt-12 lg:grid-cols-2 lg:gap-12 lg:pt-24">
-            <h2 className="text-title font-semibold">From 108 Google clicks to 195 in four weeks</h2>
+            <h2 className="text-title font-semibold">Google clicks each week</h2>
             <p className="max-w-[36rem] lg:justify-self-end">
               The people who buy for a water plant search for a dose, a grade or a supplier near them. I kept adding pages that answer those searches.
             </p>
@@ -204,9 +204,9 @@ export default function Page() {
 
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
-            <h2 className="loud">The enquiry form went from eleven fields to four questions</h2>
+            <h2 className="loud">Eleven form fields became four questions</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
-              <p className="text-title">It asks one at a time: name, product, quantity, phone.</p>
+              <p className="text-title">The form asks one at a time: name, product, quantity, phone.</p>
               <p className="mt-4 text-muted">
                 Email, company and city come after that, and the buyer can skip them. Export buyers can use the form in Arabic.
               </p>

@@ -9,3 +9,5 @@ export const WHATSAPP = { name: 'WhatsApp +91 99102 73634', href: 'https://wa.me
 export const TITLE = 'Shoaib Ansari, full-stack developer and AI builder'
 export const DESCRIPTION =
   'I build websites, online stores, CRMs and AI agents for companies. See six client projects, two with their click numbers from Google Search Console.'
+/* The palette from globals.css, for the link previews: they are drawn without a stylesheet. */
+export const PALETTE = { black: '#0a0a0a', sand: '#d8ccb8', coral: '#eb5939', bar: '#7a7061', surface: '#171614', muted: '#9d9384' }

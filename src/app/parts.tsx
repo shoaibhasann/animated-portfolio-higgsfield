@@ -39,6 +39,19 @@ export function IPhone({ src, alt, sizes, bar, className = '' }: Screen & { bar:
   )
 }
 
+export function WhatsAppButton() {
+  return (
+    <a href={WHATSAPP.href} className="button button-metal">
+      <svg aria-hidden="true" className="slit">
+        {[13, 12, 11, 10, 9, 8, 7, 5].map((long) => (
+          <rect key={long} pathLength="100" style={{ '--long': `${long}px` } as React.CSSProperties} />
+        ))}
+      </svg>
+      WhatsApp me
+    </a>
+  )
+}
+
 export function Contact() {
   return (
     <footer id="contact" className="envelope sand relative bg-ground text-ink">
@@ -50,6 +63,7 @@ export function Contact() {
           </p>
           {/* On phones this row is as tall as the post box beside it, so the text never runs under the box. */}
           <div className="mt-auto flex max-w-[45vw] flex-wrap content-end items-center gap-3 pt-10 pb-4 max-md:min-h-[80vw] lg:pb-8">
+            <WhatsAppButton />
             <CopyEmail />
           </div>
         </div>

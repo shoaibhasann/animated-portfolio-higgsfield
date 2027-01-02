@@ -183,9 +183,9 @@ export default function Page() {
 
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
-            <h2 className="loud">Part&nbsp;B stays locked until Part&nbsp;A is handed in</h2>
+            <h2 className="loud">Part&nbsp;A first, then Part&nbsp;B</h2>
             <p className="max-w-[34rem] text-title lg:justify-self-end">
-              The browser does not receive the Part B questions early, so a student cannot find them in the page either.
+              Part B stays locked until Part A is handed in. The browser does not receive its questions early, so a student cannot find them in the page.
             </p>
           </div>
         </section>

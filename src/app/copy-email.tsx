@@ -26,7 +26,7 @@ export function CopyEmail() {
       <button
         type="button"
         onClick={copy}
-        className="button min-w-36 cursor-pointer bg-accent text-on-accent hover:bg-accent-press"
+        className="button min-w-36 cursor-pointer border border-line hover:border-ink"
       >
         {state === 'copied' ? 'Copied' : 'Copy address'}
       </button>

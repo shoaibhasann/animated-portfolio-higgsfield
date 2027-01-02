@@ -2,11 +2,11 @@ import Image from 'next/image'
 import { Bars } from './bars'
 import { Comic } from './comic'
 import { INTRO } from './intro'
-import { Contact } from './parts'
+import { Contact, WhatsAppButton } from './parts'
 import { RollLink } from './roll-link'
 import { SKILLS } from './skills'
 import { TinString } from './tin-string'
-import { DESCRIPTION, EMAIL, LINKS, SITE_URL, WHATSAPP } from './site'
+import { DESCRIPTION, EMAIL, LINKS, SITE_URL } from './site'
 
 const SERVICES = [
   {
@@ -102,11 +102,9 @@ export default function Home() {
                 AI builder
               </p>
               <div className="grid grid-cols-2 gap-3 sm:flex">
-                <a href={`mailto:${EMAIL}`} className="button bg-accent text-on-accent hover:bg-accent-press">
+                <WhatsAppButton />
+                <a href={`mailto:${EMAIL}`} className="button border border-line hover:border-ink">
                   Email me
-                </a>
-                <a href={WHATSAPP.href} className="button button-metal">
-                  WhatsApp me
                 </a>
               </div>
             </div>

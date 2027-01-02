@@ -11,10 +11,6 @@
   --coral-ink: #2b0f08;
   --sand-line: #a89c87;
   --glint: #fff4e2;
-  --copper-light: #ffdcc0;
-  --copper: #c9763f;
-  --copper-dark: #6f3f27;
-  --copper-deep: #2a1a13;
   --metal-light: #f1ece4;
   --metal: #c9c3b9;
   --metal-dark: #8f897f;
@@ -173,38 +169,57 @@
   }
 }
 
-/* A dark button in a turned copper and steel rim. Every few seconds a light runs once round the rim
-   and crosses the face, then the metal rests. */
-@property --turn {
-  syntax: '<angle>';
-  inherits: false;
-  initial-value: 0deg;
-}
+/* The main button: a coral face in a gunmetal rim. A slit of light runs round the rim at one
+   steady speed and never rests. It is a dash on a path, because a turning gradient would rush
+   along the straight sides. */
 .button-metal {
-  border: 2px solid transparent;
-  color: var(--copper-light);
+  --rim: 3px;
+  position: relative;
+  border: var(--rim) solid transparent;
+  /* Keeps the rim whole on sand, where the light is nearly the colour of the page. */
+  box-shadow: 0 0 0 1px var(--brown);
+  color: var(--on-accent);
   background:
-    linear-gradient(105deg, transparent 44%, rgb(from var(--copper-light) r g b / 0.1) 47%, rgb(from var(--copper-light) r g b / 0.34) 50%, rgb(from var(--copper-light) r g b / 0.1) 53%, transparent 56%) 100% 0 / 300% 100% padding-box,
-    linear-gradient(var(--copper-deep), var(--black) 75%) padding-box,
-    conic-gradient(from calc(var(--turn) - 60deg), transparent 0 78%, rgb(from var(--glint) r g b / 0.35) 86%, var(--glint) 92%, rgb(from var(--glint) r g b / 0.35) 96%, transparent) border-box,
-    conic-gradient(from 200deg, var(--copper-dark), var(--copper) 10%, var(--copper-light) 17%, var(--copper) 24%, var(--copper-dark) 40%, var(--metal-dark) 47%, var(--metal-light) 51%, var(--copper) 57%, var(--copper) 76%, var(--copper-dark)) border-box;
-  transition:
-    transform var(--quick) var(--ease),
-    filter var(--move) var(--ease);
+    linear-gradient(var(--accent), var(--accent)) padding-box,
+    conic-gradient(from 200deg, var(--metal-deep), var(--metal-dark) 13%, var(--metal-deep) 26%, var(--brown) 42%, var(--metal-deep) 52%, var(--metal-dark) 64%, var(--metal-deep) 77%, var(--brown) 92%, var(--metal-deep)) border-box;
   @media (hover: hover) {
     &:hover {
-      filter: brightness(1.22);
+      --accent: var(--accent-press);
     }
   }
+}
+.slit {
+  position: absolute;
+  inset: calc(var(--rim) * -1);
+  width: calc(100% + var(--rim) * 2);
+  height: calc(100% + var(--rim) * 2);
+  overflow: visible;
+  pointer-events: none;
+  & rect {
+    x: calc(var(--rim) / 2);
+    y: calc(var(--rim) / 2);
+    width: calc(100% - var(--rim));
+    height: calc(100% - var(--rim));
+    rx: calc(1.5rem - var(--rim) / 2);
+    fill: none;
+    stroke: var(--glint);
+    stroke-width: var(--rim);
+    /* --long is the length in hundredths of the rim; without a unit Chrome jumps instead of gliding. They all end at the same point and add up to a bright head with a fading tail. */
+    stroke-dasharray: var(--long) calc(100px - var(--long));
+    stroke-dashoffset: var(--long);
+  }
+  & :not(:last-child) {
+    opacity: 0.2;
+  }
   @media (prefers-reduced-motion: no-preference) {
-    animation: metal 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+    & rect {
+      animation: slit 3.2s linear infinite;
+    }
   }
 }
-@keyframes metal {
-  40%,
+@keyframes slit {
   to {
-    --turn: 360deg;
-    background-position: 0 0, 0 0, 0 0, 0 0;
+    stroke-dashoffset: calc(var(--long) - 100px);
   }
 }
 
@@ -1323,9 +1338,9 @@
   height: 2.1cqw;
   border-radius: 0.3cqw 0.3cqw 2cqw 2cqw / 0.3cqw 0.3cqw 1.5cqw 1.5cqw;
   background:
-    linear-gradient(to right, rgb(0 0 0 / 0.42), rgb(0 0 0 / 0.1) 1.6%, rgb(255 255 255 / 0.3) 4%, transparent 11%, transparent 89%, rgb(255 255 255 / 0.3) 96%, rgb(0 0 0 / 0.1) 98.4%, rgb(0 0 0 / 0.42)),
+    linear-gradient(to right, rgb(from var(--black) r g b / 0.42), rgb(from var(--black) r g b / 0.1) 1.6%, rgb(from var(--metal-light) r g b / 0.3) 4%, transparent 11%, transparent 89%, rgb(from var(--metal-light) r g b / 0.3) 96%, rgb(from var(--black) r g b / 0.1) 98.4%, rgb(from var(--black) r g b / 0.42)),
     linear-gradient(var(--metal-light), var(--metal) 42%, var(--metal) 58%, var(--metal-dark) 86%, var(--metal-deep));
-  box-shadow: 0 1.6cqw 2.4cqw -0.8cqw rgb(20 10 4 / 0.55);
+  box-shadow: 0 1.6cqw 2.4cqw -0.8cqw rgb(from var(--coral-ink) r g b / 0.55);
   /* The cut that the thumb opens the lid with. */
   &::before {
     content: '';
@@ -1337,7 +1352,7 @@
     translate: -50%;
     border-radius: 0 0 1cqw 1cqw;
     background: linear-gradient(to right, var(--metal-deep), var(--metal) 9%, var(--metal) 91%, var(--metal-deep));
-    box-shadow: inset 0 0.15cqw 0.3cqw rgb(0 0 0 / 0.3);
+    box-shadow: inset 0 0.15cqw 0.3cqw rgb(from var(--black) r g b / 0.3);
   }
 }
 .phone-body {
@@ -1350,7 +1365,7 @@
     inset 0 0 0 1.3cqw var(--metal),
     inset 0 0 0 1.7cqw var(--metal-light),
     inset 0 0 0 2cqw var(--metal-deep),
-    0 6cqw 14cqw -3cqw rgb(20 10 4 / 0.6);
+    0 6cqw 14cqw -3cqw rgb(from var(--coral-ink) r g b / 0.6);
   /* Buttons: action and volume on the left, power on the right. */
   &::before,
   &::after {
