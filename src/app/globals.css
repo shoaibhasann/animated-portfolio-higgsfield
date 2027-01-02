@@ -421,6 +421,134 @@
   }
 }
 
+/* Phone with scripts: the cards are a pinned deck. Each lies over the one before; opening a card slides the
+   later ones down, so nothing changes size. bars.tsx counts which card is due. A very small screen keeps the plain list. */
+@media (min-width: 22rem) and (max-width: 47.99rem) and (min-height: 30rem) and (scripting: enabled) {
+  .bars-track {
+    --deck: calc(100svh - 1.5rem);
+    height: calc(var(--deck) + 6 * 50svh);
+  }
+  .bars {
+    /* A container, because its height stays the same when the address bar hides; a media query would jump. */
+    container-type: size;
+    --open-speed: 700ms;
+    --glide: cubic-bezier(0.4, 0, 0.1, 1);
+    display: block;
+    position: sticky;
+    top: 0.75rem;
+    height: var(--deck);
+    overflow: clip;
+    border-radius: 24px;
+    & li {
+      --strip: 3rem;
+      --open: calc(var(--deck) - 5 * var(--strip));
+      position: absolute;
+      inset: 0 0 auto;
+      pointer-events: none;
+    }
+    /* Until the script runs, the first card is the open one. */
+    &[data-open='false'] li:not(:first-child) {
+      --down: 1 !important;
+    }
+  }
+  .bar {
+    /* The extra height sits behind the next card's round corners. */
+    height: calc(var(--open) + 1.5rem);
+    pointer-events: auto;
+    transform: translateY(calc(var(--i) * var(--strip) + var(--down) * (var(--open) - var(--strip))));
+    transition: transform var(--open-speed) var(--glide);
+    &:focus-visible::after {
+      bottom: 2rem;
+    }
+  }
+  .bar-in {
+    display: grid;
+    grid-template: var(--strip) auto minmax(0, 1fr) auto auto auto / 1fr auto;
+    height: var(--open);
+    padding: 0 1.25rem 1.25rem;
+    & > .bar-name:first-of-type,
+    & > .bar-side {
+      align-self: center;
+      font-size: 1.25rem;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+  }
+  .bar-in > .bar-name:first-of-type {
+    grid-area: 1 / 1 / auto / 3;
+    white-space: nowrap;
+  }
+  .bar-in > .bar-side {
+    display: block;
+    grid-area: 1 / 2;
+    justify-self: end;
+    transition: opacity var(--move) var(--ease);
+  }
+  .bar[data-open='true'] .bar-side,
+  .bars[data-open='false'] li:first-child .bar-side {
+    opacity: 0;
+  }
+  .bar-in > .bar-copy {
+    grid-area: 2 / 1 / auto / 3;
+    margin: 0.25rem 0 0;
+  }
+  /* The picture takes whatever height is left, from edge to edge. */
+  .bar-in > .bar-art {
+    grid-area: 3 / 1 / auto / 3;
+    align-self: stretch;
+    width: calc(100% + 2.5rem);
+    height: 100%;
+    margin: 0 -1.25rem;
+    padding: 0.75rem 0;
+    object-fit: contain;
+  }
+  .water .bar-in > .bar-art {
+    object-fit: cover;
+    object-position: 100% 50%;
+  }
+  .blown .bar-in > .bar-art {
+    object-position: 0 50%;
+  }
+  .bar-in > .bar-figure {
+    grid-area: 4 / 1 / auto / 3;
+    margin: 0;
+  }
+  .bar-in > .bar-note {
+    grid-area: 5 / 1 / auto / 3;
+  }
+  .bar-in > .bar-link {
+    grid-area: 6 / 1 / auto / 3;
+    justify-self: start;
+    margin-top: 1rem;
+  }
+  /* Less height: the button stands beside the number, which leaves room for the picture. */
+  @container (max-height: 46rem) {
+    .bars li {
+      --strip: 2.75rem;
+    }
+    .bar-in > .bar-copy {
+      margin-top: 0;
+      font-size: var(--text-small);
+      line-height: 1.5;
+    }
+    .bar-in > .bar-figure {
+      grid-column: 1;
+      align-self: center;
+      font-size: 2rem;
+    }
+    .bar-in > .bar-link {
+      grid-area: 4 / 2;
+      margin: 0;
+      padding-inline: 1rem;
+    }
+  }
+  @container (max-height: 35rem) {
+    .bar-in > .bar-art {
+      display: none;
+    }
+  }
+}
+
 /* On a tablet each card has its own arrangement on the same height. */
 @media (min-width: 48rem) and (max-width: 71.99rem) {
   .bars {

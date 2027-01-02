@@ -1,7 +1,6 @@
 import type { Metadata, Viewport } from 'next'
 import Image from 'next/image'
-import { Contact, IPhone, MacBook } from '../../parts'
-import { RollLink } from '../../roll-link'
+import { Contact, IPhone, MacBook, TopMenu } from '../../parts'
 import { SITE_URL } from '../../site'
 
 const TITLE = 'SoldXP: an online store built and selling in 17 days'
@@ -49,13 +48,7 @@ export default function Page() {
       </a>
 
       <div className="sand bg-ground text-ink">
-        <header className="wrap flex h-16 items-center lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
-            <RollLink href="/" text="Shoaib Ansari" />
-            <RollLink className="ml-auto" href="/#work" text="Work" />
-            <RollLink href="#contact" text="Contact" />
-          </nav>
-        </header>
+        <TopMenu />
       </div>
 
       <main id="main">

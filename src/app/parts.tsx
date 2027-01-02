@@ -1,5 +1,6 @@
 import Image from 'next/image'
 import { CopyEmail } from './copy-email'
+import { RollLink } from './roll-link'
 import { EMAIL, LINKS, WHATSAPP } from './site'
 
 type Screen = { src: string; alt: string; sizes: string; className?: string }
@@ -36,6 +37,32 @@ export function IPhone({ src, alt, sizes, bar, className = '' }: Screen & { bar:
         </div>
       </div>
     </div>
+  )
+}
+
+const SECTIONS = [
+  ['Work', '/#work'],
+  ['Services', '/#services'],
+  ['About', '/#about'],
+  ['Contact', '#contact'],
+]
+
+/* Spread over the full width on a phone, one group in the middle from there up. */
+export function TopMenu({ home = false, className = '' }: { home?: boolean; className?: string }) {
+  return (
+    <header className={`wrap flex h-16 items-center lg:h-20 ${className}`}>
+      <nav aria-label="Page" className="relative flex w-full justify-between text-small font-semibold sm:justify-center sm:gap-10">
+        {!home && (
+          <>
+            <RollLink className="sm:hidden" href="/" text="Home" />
+            <span className="absolute left-0 max-sm:hidden">
+              <RollLink href="/" text="Shoaib Ansari" />
+            </span>
+          </>
+        )}
+        {SECTIONS.map(([text, href]) => <RollLink key={text} href={href} text={text} />)}
+      </nav>
+    </header>
   )
 }
 
@@ -83,20 +110,25 @@ export function Contact() {
         >
           <span className="shine">{EMAIL}</span>
         </a>
-        <ul className="mt-14 flex flex-wrap gap-6 border-t border-line pt-8 lg:mt-16">
-          {[...LINKS, WHATSAPP].map((link) => (
-            <li key={link.name}>
-              <a href={link.href} aria-label={link.name} className="tap roll block">
-                <svg viewBox="0 0 24 24" aria-hidden="true" className="size-8 fill-current">
-                  <g className="roll-logo">
-                    <path d={link.logo} />
-                    <path d={link.logo} transform="translate(0 30)" className="fill-accent" />
-                  </g>
-                </svg>
-              </a>
-            </li>
-          ))}
-        </ul>
+        <div className="mt-14 flex flex-col items-center justify-center gap-8 border-t border-line pt-8 sm:flex-row sm:gap-12 lg:mt-16">
+          <nav aria-label="Footer" className="flex gap-6 text-small font-semibold sm:gap-10">
+            {SECTIONS.map(([text, href]) => <RollLink key={text} href={href} text={text} />)}
+          </nav>
+          <ul className="flex gap-6">
+            {[...LINKS, WHATSAPP].map((link) => (
+              <li key={link.name}>
+                <a href={link.href} aria-label={link.name} className="tap roll block">
+                  <svg viewBox="0 0 24 24" aria-hidden="true" className="size-8 fill-current">
+                    <g className="roll-logo">
+                      <path d={link.logo} />
+                      <path d={link.logo} transform="translate(0 30)" className="fill-accent" />
+                    </g>
+                  </svg>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       </div>
     </footer>
   )

@@ -2,8 +2,7 @@ import Image from 'next/image'
 import { Bars } from './bars'
 import { Comic } from './comic'
 import { INTRO } from './intro'
-import { Contact, WhatsAppButton } from './parts'
-import { RollLink } from './roll-link'
+import { Contact, TopMenu, WhatsAppButton } from './parts'
 import { SKILLS } from './skills'
 import { TinString } from './tin-string'
 import { DESCRIPTION, EMAIL, LINKS, SITE_URL } from './site'
@@ -68,14 +67,7 @@ export default function Home() {
           <span />
           <span />
         </div>
-        <header className="wrap flex h-16 items-center lg:absolute lg:inset-x-0 lg:top-0 lg:z-10 lg:h-20">
-          <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
-            <RollLink href="#work" text="Work" />
-            <RollLink href="#services" text="Services" />
-            <RollLink href="#about" text="About" />
-            <RollLink className="ml-auto" href="#contact" text="Contact" />
-          </nav>
-        </header>
+        <TopMenu home className="lg:absolute lg:inset-x-0 lg:top-0 lg:z-10" />
 
         <main>
           <section className="hero relative overflow-x-clip lg:flex lg:items-end">
