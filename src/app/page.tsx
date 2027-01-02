@@ -71,50 +71,53 @@ export default function Home() {
         <TopMenu home className="lg:absolute lg:inset-x-0 lg:top-0 lg:z-10" />
 
         <main>
-          <section className="hero relative overflow-x-clip lg:flex lg:items-end">
-            <h1 className="hero-name wrap flex justify-between pt-3 font-semibold tracking-[-0.05em] whitespace-nowrap lg:pt-0">
-              <span className="enter-name"><span className="shine shine-loop">Shoaib</span></span>{' '}
-              <span className="enter-name"><span className="shine shine-loop">Ansari</span></span>
-            </h1>
-            <script dangerouslySetInnerHTML={{ __html: INTRO }} />
-            <div className="portrait relative">
-              <Image
-                src="/shoaib-ansari.webp"
-                alt="Illustrated portrait of Shoaib Ansari"
-                fill
-                preload
-                fetchPriority="high"
-                sizes="(min-width: 1024px) 58vw, 145vw"
-              />
-            </div>
-            <div className="wrap relative flex flex-col gap-7 pb-8 sm:flex-row sm:items-end sm:justify-between lg:pb-12">
-              <p className="hero-line font-semibold tracking-tight whitespace-nowrap">
-                Full-stack <br className="max-lg:hidden" />
-                developer <br className="lg:hidden" />
-                and <br className="max-lg:hidden" />
-                AI builder
-              </p>
-              <div className="grid grid-cols-2 gap-3 sm:flex">
-                <WhatsAppButton />
-                <a href={`mailto:${EMAIL}`} className="button border border-line hover:border-ink">
-                  Email me
-                </a>
+          {/* Keeps the pinned hero (globals.css) behind the work and no further. */}
+          <div>
+            <section className="hero relative overflow-x-clip lg:flex lg:items-end">
+              <h1 className="hero-name wrap flex justify-between pt-3 font-semibold tracking-[-0.05em] whitespace-nowrap lg:pt-0">
+                <span className="enter-name"><span className="shine shine-loop">Shoaib</span></span>{' '}
+                <span className="enter-name"><span className="shine shine-loop">Ansari</span></span>
+              </h1>
+              <script dangerouslySetInnerHTML={{ __html: INTRO }} />
+              <div className="portrait relative">
+                <Image
+                  src="/shoaib-ansari.webp"
+                  alt="Illustrated portrait of Shoaib Ansari"
+                  fill
+                  preload
+                  fetchPriority="high"
+                  sizes="(min-width: 1024px) 58vw, 145vw"
+                />
               </div>
-            </div>
-          </section>
+              <div className="wrap relative flex flex-col gap-7 pb-8 sm:flex-row sm:items-end sm:justify-between lg:pb-12">
+                <p className="hero-line font-semibold tracking-tight whitespace-nowrap">
+                  Full-stack <br className="max-lg:hidden" />
+                  developer <br className="lg:hidden" />
+                  and <br className="max-lg:hidden" />
+                  AI builder
+                </p>
+                <div className="grid grid-cols-2 gap-3 sm:flex">
+                  <WhatsAppButton />
+                  <a href={`mailto:${EMAIL}`} className="button border border-line hover:border-ink">
+                    Email me
+                  </a>
+                </div>
+              </div>
+            </section>
 
-          <section id="work" className="work relative bg-surface">
-            <div aria-hidden="true" className="risers">
-              {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
-            </div>
-            <div className="wrap py-16 lg:py-28">
-            <div className="flex flex-col gap-3 lg:flex-row lg:items-baseline lg:justify-between">
-              <h2 className="text-heading font-semibold tracking-tight"><span className="shine shine-loop">Six projects, all live</span></h2>
-              <p className="text-muted">I built each one for a client. Click numbers are from Google Search Console.</p>
-            </div>
-            <Bars />
-            </div>
-          </section>
+            <section id="work" className="work relative bg-surface">
+              <div aria-hidden="true" className="risers">
+                {Array.from({ length: 8 }, (_, index) => <span key={index} />)}
+              </div>
+              <div className="wrap py-16 lg:py-28">
+              <div className="flex flex-col gap-3 lg:flex-row lg:items-baseline lg:justify-between">
+                <h2 className="text-heading font-semibold tracking-tight"><span className="shine shine-loop">Six projects, all live</span></h2>
+                <p className="text-muted">I built each one for a client. Click numbers are from Google Search Console.</p>
+              </div>
+              <Bars />
+              </div>
+            </section>
+          </div>
 
           <section id="services" className="machine bg-ground">
             <div className="machine-stage">
