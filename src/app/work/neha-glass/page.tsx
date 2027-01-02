@@ -71,11 +71,10 @@ export default function Page() {
         <section className="case-screen bar-coral overflow-clip bg-ground pb-12 text-ink [--drop:0] [--free:0.35] [--ratio:1.97] [--text:calc(15.5rem+min(10.5vw,10rem))]">
           <div className="wrap relative z-1 pt-6 lg:pt-8">
             <h1 className="case-name -ml-[0.04em] font-semibold tracking-[-0.05em]">
-              <span className="shine shine-load">Neha Glass</span>
+              <span className="shine shine-loop">Neha Glass</span>
             </h1>
             <p className="mt-6 max-w-[30rem] text-title md:max-w-[44%] lg:max-w-[36rem]">
-              It makes glassware, tea sets and gift sets in its own factory in Firozabad and sells them in bulk. I&nbsp;built the site
-              where buyers pick their designs.
+              A manufacturer of glassware, tea sets and gift sets, with its own factory in Firozabad. I&nbsp;built the website where its bulk buyers choose their designs.
             </p>
             <a href="https://nehaglass.com" className="button mt-6 bg-ink text-ground">
               Visit nehaglass.com
@@ -131,10 +130,9 @@ export default function Page() {
         <section className="lamp">
           <div className="wrap py-16 lg:py-28">
             <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
-              <h2 className="loud max-w-[10em]">Made for people who buy in bulk</h2>
+              <h2 className="loud max-w-[10em]">Built for wholesale buyers</h2>
               <p className="max-w-[30rem] lg:justify-self-end">
-                Wholesalers, dealers and companies buy here. So where the factory has set a minimum order, it stands right under
-                the price.
+                Wholesalers, dealers and companies buy here. Where the factory has set a minimum order, it is shown right under the price.
               </p>
             </div>
             <div className="relative mt-10 lg:mt-16">
@@ -165,9 +163,9 @@ export default function Page() {
         <section className="bar-coral overflow-x-clip bg-ground text-ink">
           <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-28">
             <div>
-              <h2 className="loud">A tea set under ₹150?</h2>
+              <h2 className="loud">The right tea set, found by price</h2>
               <p className="mt-6 max-w-[32rem]">
-                A buyer can search by price, category, colour, material, number of pieces and capacity. The number beside each
+                Someone who needs a tea set under ₹150 starts with the price. There are five more filters: category, colour, material, number of pieces and capacity. The number beside each
                 choice says how many designs are left, so nobody ends up on an empty page.
               </p>
               <a href="https://nehaglass.com/products" className="button mt-6 bg-ink text-ground">
@@ -207,7 +205,7 @@ export default function Page() {
 
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
-            <h2 className="loud">A big order can be paid in parts</h2>
+            <h2 className="loud">Large orders can be paid in parts</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
               <p className="text-title">
                 The buyer logs in, picks an enquiry and pays an advance through Razorpay.

@@ -44,11 +44,12 @@ export function Contact() {
     <footer id="contact" className="envelope sand relative bg-ground text-ink">
       <div className="relative overflow-x-clip pt-16 lg:pt-28">
         <div className="post wrap flex flex-col items-start">
-          <h2 className="loud max-w-[9em]"><span className="shine shine-scroll">Tell me what your website should do</span></h2>
+          <h2 className="loud max-w-[9em]"><span className="shine shine-loop">What is slowing your company down?</span></h2>
           <p className="mt-6 max-w-[32rem] text-title md:max-lg:max-w-[50vw] lg:mt-8">
-            A few lines about your business are enough to start. If you already have a site, send its address too.
+            Send me a few lines about it. I will tell you what I would build, or if a small fix to what you already have is enough. Add the address of your website or app.
           </p>
-          <div className="mt-auto flex max-w-[45vw] flex-wrap items-center gap-3 pt-10 pb-4 lg:pb-8">
+          {/* On phones this row is as tall as the post box beside it, so the text never runs under the box. */}
+          <div className="mt-auto flex max-w-[45vw] flex-wrap content-end items-center gap-3 pt-10 pb-4 max-md:min-h-[80vw] lg:pb-8">
             <CopyEmail />
           </div>
         </div>

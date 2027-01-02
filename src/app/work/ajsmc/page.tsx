@@ -60,7 +60,7 @@ export default function Page() {
           <div className="case-top wrap grid gap-8 pt-6 md:grid-cols-[1fr_1fr] lg:pt-10">
             <div className="flex flex-col items-start gap-6 md:justify-between md:pb-12">
               <h1 className="case-name -ml-[0.04em] font-semibold tracking-[-0.05em]">
-                <span className="shine shine-load">AJSMC</span>
+                <span className="shine shine-loop">AJSMC</span>
               </h1>
               <div>
                 <p className="max-w-[32rem] text-title">
@@ -73,10 +73,10 @@ export default function Page() {
               </div>
             </div>
             <Image
-              src="/work/card-ajsmc.webp"
-              alt="Drawing of a hand holding a red umbrella, with a heart, an eye, a kidney, a knee joint, baby shoes and a microscope hanging under it"
-              width={1400}
-              height={1541}
+              src="/work/card-ajsmc-dna.webp"
+              alt="Drawing of a DNA double helix with one red strand"
+              width={1171}
+              height={1263}
               preload
               fetchPriority="high"
               sizes="(min-width: 1024px) 660px, (min-width: 768px) 50vw, 92vw"
@@ -89,16 +89,12 @@ export default function Page() {
           <div className="wrap grid gap-4 pt-16 pb-10 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12 lg:pt-28 lg:pb-16">
             <h2 className="loud max-w-[11em]">Google showed it 24,272 times in December</h2>
             <p className="max-w-[30rem] lg:justify-self-end">
-              Each thread is one week. The longer it hangs, the more often the hospital came up in a Google search. October was
-              weak, with 8,894 for the month. Then it climbed back.
+              Each rung is one week. The longer the rung, the more often the hospital came up in a Google search. October was low, with 8,894 for the month. By December it had climbed back.
             </p>
           </div>
           <div className="sand bg-ground text-ink">
-            <svg viewBox="0 0 700 100" preserveAspectRatio="none" aria-hidden="true" className="canopy relative z-1">
-              <path d="M0 0H700V100Q650 52 600 100Q550 52 500 100Q450 52 400 100Q350 52 300 100Q250 52 200 100Q150 52 100 100Q50 52 0 100Z" />
-            </svg>
-            <figure className="wrap pb-16 lg:pb-28">
-              <div className="threads px-2 lg:px-4" aria-hidden="true">
+            <figure className="wrap py-16 lg:py-28">
+              <div className="rungs px-2 lg:px-4" aria-hidden="true">
                 {WEEKS.map(([week, shown], index) => (
                   <span
                     key={week}
@@ -134,9 +130,9 @@ export default function Page() {
         <section className="lamp">
           <div className="wrap py-16 lg:py-28">
             <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
-              <h2 className="loud max-w-[10em]">From the eye to the knee</h2>
+              <h2 className="loud max-w-[10em]">A page for all 12 departments</h2>
               <p className="max-w-[30rem] lg:justify-self-end">
-                All 12 departments have a page in plain words: what they treat, when to come in and which doctor you would see.
+                Each one says in plain words what the department treats, when to come in and which doctor you would see.
               </p>
             </div>
             <div className="relative mt-10 lg:mt-16">
@@ -167,7 +163,7 @@ export default function Page() {
         <section className="bar-coral overflow-x-clip bg-ground text-ink">
           <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-28">
             <div>
-              <h2 className="loud">Parents came for the vaccine chart</h2>
+              <h2 className="loud">One guide brought more clicks than the home page</h2>
               <p className="mt-6 max-w-[32rem]">
                 The child vaccination guide got 206 Google clicks from August to December. The home page got 91. It is one of 18
                 guides, and each one names the doctor who reviewed it.
@@ -188,7 +184,7 @@ export default function Page() {
         <section className="sand overflow-clip bg-ground text-ink">
           <div className="wrap grid gap-10 pt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 lg:pt-28">
             <div className="md:self-center md:pb-16 lg:pb-28">
-              <h2 className="loud">It tells you when to go elsewhere</h2>
+              <h2 className="loud">The guides say when to go elsewhere</h2>
               <p className="mt-6 max-w-[34rem]">
                 AJSMC has no emergency department. The dengue guide says so first, and sends people with warning signs to a
                 hospital that is open all night.
@@ -210,10 +206,10 @@ export default function Page() {
 
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
-            <h2 className="loud">Patients search for the doctor</h2>
+            <h2 className="loud">Each of the 29 doctors has a page</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
               <p className="text-title">
-                So each of the 29 doctors has a page with their qualifications and department.
+                It shows their qualifications and their department.
               </p>
               <p className="mt-4 text-muted">
                 The chairman&rsquo;s page got 54 Google clicks from August to December, more than any department page.

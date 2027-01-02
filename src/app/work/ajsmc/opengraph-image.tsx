@@ -5,17 +5,17 @@ export const alt = 'AJSMC: Google showed this Chennai hospital 24,272 times in D
 export const size = { width: 1200, height: 630 }
 export const contentType = 'image/png'
 
-/* The threads of the page, one for each week. */
+/* The rungs of the page, one for each week. */
 export default function OgImage() {
   return new ImageResponse(
     (
       <div style={{ width: '100%', height: '100%', display: 'flex', flexDirection: 'column', background: '#0a0a0a', color: '#d8ccb8' }}>
-        <div style={{ height: 36, background: '#eb5939' }} />
-        <div style={{ display: 'flex', justifyContent: 'space-between', height: 300, padding: '0 56px' }}>
+        <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', height: 336, padding: '24px 56px 0' }}>
           {WEEKS.map(([week, shown]) => (
             <div key={week} style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', width: 20 }}>
-              <div style={{ width: 3, height: Math.round((shown / MOST) * 250), background: '#d8ccb8' }} />
-              <div style={{ width: 20, height: 20, borderRadius: 10, background: shown === MOST ? '#eb5939' : '#d8ccb8' }} />
+              <div style={{ width: 20, height: 20, borderRadius: 10, background: '#eb5939' }} />
+              <div style={{ width: 3, height: Math.round((shown / MOST) * 250), background: shown === MOST ? '#eb5939' : '#d8ccb8' }} />
+              <div style={{ width: 20, height: 20, borderRadius: 10, background: '#d8ccb8' }} />
             </div>
           ))}
         </div>

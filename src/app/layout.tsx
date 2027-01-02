@@ -20,7 +20,8 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={site.variable}>
+    // The intro script marks this element before React starts.
+    <html lang="en" className={site.variable} suppressHydrationWarning>
       <body className="bg-ground font-sans text-body text-ink">{children}</body>
     </html>
   )

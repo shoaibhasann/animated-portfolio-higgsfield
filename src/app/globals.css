@@ -11,6 +11,10 @@
   --coral-ink: #2b0f08;
   --sand-line: #a89c87;
   --glint: #fff4e2;
+  --copper-light: #ffdcc0;
+  --copper: #c9763f;
+  --copper-dark: #6f3f27;
+  --copper-deep: #2a1a13;
   --metal-light: #f1ece4;
   --metal: #c9c3b9;
   --metal-dark: #8f897f;
@@ -72,8 +76,6 @@
   --text-heading--line-height: 1.1;
   --text-loud: clamp(2.5rem, 5.6vw, 5rem);
   --text-figure: clamp(min(3.5rem, 20vw), 9vw, 8rem);
-  --text-name: calc(var(--u, 1vw) * 15);
-  --text-name--line-height: 1;
 
   --radius-*: initial;
   --radius-frame: 14px;
@@ -171,6 +173,41 @@
   }
 }
 
+/* A dark button in a turned copper and steel rim. Every few seconds a light runs once round the rim
+   and crosses the face, then the metal rests. */
+@property --turn {
+  syntax: '<angle>';
+  inherits: false;
+  initial-value: 0deg;
+}
+.button-metal {
+  border: 2px solid transparent;
+  color: var(--copper-light);
+  background:
+    linear-gradient(105deg, transparent 44%, rgb(from var(--copper-light) r g b / 0.1) 47%, rgb(from var(--copper-light) r g b / 0.34) 50%, rgb(from var(--copper-light) r g b / 0.1) 53%, transparent 56%) 100% 0 / 300% 100% padding-box,
+    linear-gradient(var(--copper-deep), var(--black) 75%) padding-box,
+    conic-gradient(from calc(var(--turn) - 60deg), transparent 0 78%, rgb(from var(--glint) r g b / 0.35) 86%, var(--glint) 92%, rgb(from var(--glint) r g b / 0.35) 96%, transparent) border-box,
+    conic-gradient(from 200deg, var(--copper-dark), var(--copper) 10%, var(--copper-light) 17%, var(--copper) 24%, var(--copper-dark) 40%, var(--metal-dark) 47%, var(--metal-light) 51%, var(--copper) 57%, var(--copper) 76%, var(--copper-dark)) border-box;
+  transition:
+    transform var(--quick) var(--ease),
+    filter var(--move) var(--ease);
+  @media (hover: hover) {
+    &:hover {
+      filter: brightness(1.22);
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    animation: metal 5s cubic-bezier(0.45, 0, 0.25, 1) infinite;
+  }
+}
+@keyframes metal {
+  40%,
+  to {
+    --turn: 360deg;
+    background-position: 0 0, 0 0, 0 0, 0 0;
+  }
+}
+
 /* 44px tap area without changing how the link looks. */
 @utility tap {
   position: relative;
@@ -183,10 +220,11 @@
   }
 }
 
-/* The name stands on both sides of the face and tucks behind it. Everything is
-   measured in --u, so the gap always matches the width of the head. */
+/* The name runs from one edge of the page column to the other, in line with the menu,
+   the text and the buttons. On a desktop it stands on both sides of the face and tucks
+   behind it: --u sizes the picture, and the letters fill what the head leaves free. */
 .hero {
-  --u: 1vw;
+  container-type: inline-size;
   background: radial-gradient(
     var(--glow, ellipse 78% 34% at 58% 35%),
     rgb(from var(--coral) r g b / 0.17),
@@ -195,6 +233,28 @@
     rgb(from var(--coral) r g b / 0.012) 84%,
     transparent
   );
+}
+.hero > * {
+  --column: calc(min(100cqw, 84rem) - 2 * clamp(1.25rem, 4cqw, 3.5rem));
+}
+.hero-name {
+  /* The two words and the space between them are 6 letter heights wide. */
+  font-size: calc(var(--column) / 6);
+  line-height: 1;
+  /* The S starts a little inside its own box. */
+  & > :first-child {
+    margin-left: -0.025em;
+  }
+}
+/* On a phone this line is as wide as the name; further up it shares its row with the buttons. */
+.hero-line {
+  font-size: calc(var(--column) / 9.3);
+  line-height: 1.1;
+}
+@media (min-width: 40rem) {
+  .hero-line {
+    font-size: 4.4cqw;
+  }
 }
 .portrait {
   aspect-ratio: 1400 / 1375;
@@ -211,17 +271,20 @@
 }
 @media (min-width: 64rem) {
   .hero {
-    --u: min(1vw, 1.65svh, 16.5px);
+    --u: min(1vw, 1.65svh, 14.75px);
     --glow: ellipse 50% 50% at 55% 50%;
-    min-height: max(40rem, min(100svh, 68vw));
+    min-height: max(40rem, min(100svh, 68vw, 58rem));
   }
   .hero-name {
-    font-size: calc(var(--u) * 10.5);
+    font-size: calc((var(--column) - var(--u) * 26.5) * 0.1715);
     position: absolute;
     inset-inline: 0;
     bottom: calc(var(--u) * 26.5);
-    display: grid;
-    grid-template-columns: 1fr calc(var(--u) * 26.5) 1fr;
+  }
+  .hero-line {
+    font-size: min(3.35cqw, 3rem);
+    /* Out past the name, clear of the jacket, and never closer than 1.25rem to the screen edge. */
+    margin-left: calc(-1 * min(3.5rem, (100cqw - var(--column)) / 2 - 1.25rem));
   }
   .portrait {
     position: absolute;
@@ -232,8 +295,8 @@
   }
 }
 
-/* Project bars. On a desktop each one is full height and lies over the one before;
-   opening a bar slides the later ones down. On a phone they are plain cards. */
+/* Project bars. On a desktop they stand in a row and each one lies over the one before;
+   opening a bar slides the later ones aside. Below that they are plain cards. */
 .bar-coral {
   --ground: var(--coral);
   --ink: var(--black);
@@ -343,8 +406,8 @@
   }
 }
 
-/* From a tablet up each card has its own arrangement on the same height. */
-@media (min-width: 48rem) {
+/* On a tablet each card has its own arrangement on the same height. */
+@media (min-width: 48rem) and (max-width: 71.99rem) {
   .bars {
     --strip: 6.25rem;
     --open: 30rem;
@@ -519,7 +582,7 @@
     }
   }
 }
-@media (min-width: 48rem) and (max-width: 63.99rem) {
+@media (min-width: 48rem) and (max-width: 71.99rem) {
   .ribbon .bar-in {
     grid-template-columns: 1fr 19rem;
   }
@@ -536,54 +599,191 @@
     height: 18rem;
   }
 }
-@media (min-width: 64rem) {
+/* How far the row is folded up, like a paper screen. */
+@property --fold {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+/* The same angle a moment later, so a wheel that scrolls in steps still unfolds smoothly. */
+@property --eased {
+  syntax: '<angle>';
+  inherits: true;
+  initial-value: 0deg;
+}
+@media (min-width: 72rem) {
   .bars {
-    --strip: 4.75rem;
-    --open: 29rem;
-    position: relative;
     display: block;
-    height: calc(var(--strip) * 5 + var(--open));
-    /* clip, not hidden: focusing a covered bar must not scroll the stack. */
+    position: relative;
+    height: 37rem;
+    container-type: inline-size;
+    perspective: 1800px;
+    --open-speed: 900ms;
+    --glide: cubic-bezier(0.4, 0, 0.1, 1);
+    --still: 300ms;
+    /* clip, not hidden: focusing a covered bar must not scroll the row. */
     overflow: clip;
     border-radius: 24px;
     & li {
+      --strip: 6.75rem;
+      --equal: calc(100cqw / 6);
+      --open: calc(100cqw - 5 * var(--strip));
       position: absolute;
-      inset-inline: 0;
-      top: 0;
-      transform: translateY(calc(var(--i) * var(--strip) + var(--down) * (var(--open) - var(--strip))));
-      transition: transform var(--move) var(--ease);
+      inset: 0 auto 0 0;
+      width: var(--open);
+      /* The box stays put while its bar slides away: it must not block the bars under it. */
+      pointer-events: none;
+      /* Each panel hangs on the edge of the one before: one goes back, the next comes forward. */
+      transform-origin: 0 50%;
+      transform: translate3d(
+          calc(var(--i) * var(--equal) * cos(var(--eased))),
+          0,
+          calc(var(--odd) * var(--equal) * sin(var(--eased)) * -1)
+        )
+        rotateY(calc((1 - 2 * var(--odd)) * var(--eased)));
     }
   }
-  .bar-in > h3 {
-    font-size: var(--text-heading);
-  }
-  /* The extra height sits behind the next bar's round corners. */
   .bar {
-    height: calc(var(--open) + 1.5rem);
+    /* The extra width sits behind the next bar's round corners. */
+    width: calc(100% + 1.5rem);
+    height: 100%;
+    isolation: isolate;
+    pointer-events: auto;
+    transition: transform var(--open-speed) var(--glide);
+    &:focus-visible::after {
+      z-index: 3;
+      right: 2rem;
+    }
   }
-  .bars li:last-child .bar {
-    height: var(--open);
+  .bars[data-open='true'] .bar {
+    transform: translateX(calc(var(--i) * (var(--strip) - var(--equal)) + var(--down) * (var(--open) - var(--strip))));
   }
-  .bar:focus-visible::after {
-    bottom: auto;
-    height: calc(var(--open) - 1rem);
+  .bar-in {
+    position: absolute;
+    inset: 0 1.5rem 0 0;
+    display: grid;
+    grid-template: 1fr auto auto / 1fr 1fr;
+    gap: 0 2rem;
+    padding: 1.75rem 2rem 2rem;
+    & > :not(.bar-art) {
+      z-index: 2;
+    }
+    & > * {
+      margin: 0;
+      transition: opacity var(--still) var(--ease);
+    }
+  }
+  /* The name always reads left to right, along the top. Shut, it wraps inside its column. */
+  .bar-in > h3:first-of-type,
+  .bar-side {
+    position: absolute;
+    left: 1rem;
+    line-height: 1.1;
+  }
+  .bar-in > h3:first-of-type {
+    top: 1.75rem;
+    /* One word to a line in every state, so opening never moves a word. */
+    width: calc(var(--strip) - 1rem);
+    font-size: 1.25rem;
+    transform-origin: 0 0;
+    transition: transform var(--open-speed) var(--glide);
   }
   .bar-side {
     display: block;
-    grid-row: 1;
-    grid-column: 1 / -1;
-    place-self: center end;
+    bottom: 2rem;
+    font-size: 1.5rem;
   }
-  .ribbon:not(.blown) .bar-side {
+  .bar[data-open='true'] h3:first-of-type {
+    transform: translateX(1rem) scale(1.4);
+  }
+  .bar-figure {
+    grid-area: 2 / 1;
+    align-self: end;
+    font-size: clamp(3.5rem, 5.8cqw, 4.5rem);
+  }
+  .bar-note {
+    grid-area: 3 / 1;
+    margin-top: 0.75rem;
+  }
+  .bar-copy {
+    grid-area: 2 / 2;
+    align-self: end;
+  }
+  .bar-link {
+    grid-area: 3 / 2;
     justify-self: start;
+    align-self: end;
+    margin-top: 1.25rem;
   }
-  .bar-side,
+  /* The picture keeps to the middle of whatever part of the bar shows. */
   .bar-art {
-    transition: opacity var(--move) var(--ease);
+    --shown: var(--equal);
+    position: absolute;
+    top: 1.75rem;
+    left: 0;
+    height: min(18.5rem, 25cqw);
+    width: auto;
+    transform: translate(calc(var(--shown) / 2 - 50%), var(--drop, 8rem));
+    .bar-in > & {
+      transition:
+        transform var(--open-speed) var(--glide),
+        opacity var(--still) var(--ease);
+    }
   }
-  .bar[data-open='true'] .bar-side,
-  .bar[data-open='false'] .bar-art {
+  .bar[data-open='true'] .bar-art {
+    /* A little right of the middle, clear of the name. */
+    --shown: calc(var(--open) + 3rem);
+    --drop: 0rem;
+  }
+  /* The arms come in from the left edge. */
+  .bar[data-open='true'].blown .bar-art {
+    transform: none;
+  }
+  /* The water runs from edge to edge. */
+  .bar[data-open='true'].water .bar-art {
+    --shown: var(--open);
+  }
+  .bar[data-open='true'].ribbon:not(.blown) .bar-art {
+    --shown: calc(var(--open) + 5rem);
+    --drop: 2.75rem;
+  }
+  .bar[data-open='false'] :is(.bar-copy, .bar-figure, .bar-note, .bar-link),
+  .bar[data-open='true'] .bar-side {
     opacity: 0;
+  }
+
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .bars {
+        animation: unfold linear both;
+        animation-timeline: view();
+        animation-range: cover 0% cover 42%;
+        & li {
+          --eased: var(--fold);
+          transition: --eased 500ms ease-out;
+          /* Folded, a panel is only as wide as a column. Flat, it may open again. */
+          clip-path: inset(0 calc((100% + 1.5rem - var(--equal)) * min(1, 50 * sin(var(--eased))) - 1.5rem) 0 -100cqw);
+        }
+        /* A card can be opened halfway through the unfolding: lay the row flat and let the card be whole. */
+        &[data-open='true'] li {
+          --eased: 0deg;
+          clip-path: none;
+        }
+        & li::after {
+          content: '';
+          position: absolute;
+          inset: 0 -1.5rem 0 0;
+          background: var(--black);
+          opacity: calc((0.25 + var(--odd) * 0.45) * sin(var(--eased)));
+          pointer-events: none;
+        }
+      }
+    }
+  }
+}
+@keyframes unfold {
+  from {
+    --fold: 80deg;
   }
 }
 
@@ -875,23 +1075,18 @@
   }
 }
 
-/* Threads hang from the edge of the umbrella, one for each week. */
-.canopy {
-  display: block;
-  width: 100%;
-  height: clamp(5rem, 11vw, 10rem);
-  fill: var(--coral);
-}
-.threads {
+/* The weeks stand side by side like the rungs of a DNA strand, one rung for each. */
+.rungs {
   display: flex;
+  align-items: center;
   justify-content: space-between;
   height: clamp(20rem, 38vw, 31rem);
-  margin-top: -1.5rem;
   & > span {
     position: relative;
     width: 2px;
     height: var(--long);
     background: var(--ink);
+    &::before,
     &::after {
       content: '';
       position: absolute;
@@ -904,7 +1099,12 @@
       border-radius: 50%;
       background: var(--glint);
     }
-    &[data-top]::after {
+    &::before {
+      top: -0.5rem;
+      bottom: auto;
+      background: var(--coral);
+    }
+    &[data-top] {
       background: var(--coral);
     }
   }
@@ -921,33 +1121,34 @@
     translate: none;
   }
 }
-/* Narrow screens hang the threads too close for more than the top number. */
+/* Narrow screens set the rungs too close for more than the top number. */
 @media (max-width: 63.99rem) {
-  .threads > :not([data-top]) b {
+  .rungs > :not([data-top]) b {
     display: none;
   }
 }
 @media (min-width: 64rem) {
-  .threads > span::after {
+  .rungs > span::before,
+  .rungs > span::after {
     width: 1.25rem;
   }
 }
 @supports (animation-timeline: view()) {
   @media (prefers-reduced-motion: no-preference) {
-    .threads {
-      animation: threads-down linear both;
+    .rungs {
+      animation: rungs-in linear both;
       animation-timeline: view();
-      animation-range: entry 20% cover 55%;
+      animation-range: entry 20% cover 45%;
     }
   }
 }
 /* The room at the sides and below keeps the beads and numbers whole. */
-@keyframes threads-down {
+@keyframes rungs-in {
   from {
-    clip-path: inset(0 -2rem 100%);
+    clip-path: inset(-1rem 100% -3rem -2rem);
   }
   to {
-    clip-path: inset(0 -2rem -3rem);
+    clip-path: inset(-1rem -2rem -3rem);
   }
 }
 
@@ -1286,7 +1487,272 @@
   display: none;
 }
 
-/* The services machine. Four pictures side by side make one drawing, so a plain grid already works. */
+/* The comic. Plain panels first: a grid with the text under each picture. */
+.comic-stage {
+  display: grid;
+  gap: 1rem;
+  max-width: 84rem;
+  margin-inline: auto;
+  /* Room for the title, which hangs over the first picture. */
+  padding: calc(5.5rem + var(--text-loud)) clamp(1.25rem, 4vw, 3.5rem) 5rem;
+}
+.scene-in {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+.scene-art {
+  width: 100%;
+  height: auto;
+}
+.scene-done {
+  position: absolute;
+  inset: 0 0 auto;
+}
+/* The second title needs its own room. */
+.scene-studio {
+  margin-top: calc(4rem + var(--text-loud));
+}
+.scene-title {
+  font-size: var(--text-loud);
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  position: absolute;
+  bottom: calc(100% + 1.5rem);
+  white-space: nowrap;
+}
+.scene-caption {
+  flex: 1;
+  padding: 1rem 1.25rem;
+  background: var(--sand);
+  color: var(--black);
+}
+@media (min-width: 48rem) {
+  .comic-stage {
+    grid-template-columns: 1fr 1fr;
+  }
+  .scene-studio {
+    grid-column: 1 / -1;
+  }
+}
+/* With scroll timelines the panels lie on one another. The scroll only counts which panel is due (--now);
+   the change itself runs on time, so it is as smooth with a mouse wheel as with a trackpad and never stops halfway. */
+@property --now {
+  syntax: '<integer>';
+  inherits: true;
+  initial-value: 0;
+}
+@supports (animation-timeline: view()) {
+  @media (min-height: 30rem) and (prefers-reduced-motion: no-preference) {
+    .comic {
+      --scene: 70svh;
+      --glide: cubic-bezier(0.65, 0, 0.35, 1);
+      height: calc(100svh + var(--scene) * 7);
+      margin-bottom: -1px;
+      view-timeline: --comic;
+    }
+    .comic-stage {
+      position: sticky;
+      top: 0;
+      display: block;
+      height: 100svh;
+      max-width: none;
+      padding: 0;
+      overflow: clip;
+      animation: scene-count steps(7) both;
+      animation-timeline: --comic;
+      animation-range: contain -3% contain 97%;
+      /* The script counts instead (comic-stage.tsx). */
+      &[data-live] {
+        animation: none;
+      }
+    }
+    .scene {
+      position: absolute;
+      inset: 0;
+      margin: 0;
+      background: var(--sand);
+    }
+    /* The sand layer runs a little ahead, in and out: the white line between two comic panels. */
+    .scene {
+      --on: clamp(0, var(--now) - var(--i) + 1, 1);
+      --lead: 70ms;
+      transition: clip-path 700ms var(--glide) calc((1 - var(--on)) * var(--lead));
+    }
+    .scene-in {
+      overflow: clip;
+      background: var(--black);
+      transition: clip-path 700ms var(--glide) calc(var(--on) * var(--lead));
+    }
+    /* The first one comes in with the page itself. */
+    .scene-desk,
+    .scene-desk .scene-in {
+      animation: slab linear both;
+      animation-timeline: --comic;
+      animation-range: entry 10% entry 92%;
+    }
+    .scene-desk .scene-in {
+      animation-range: entry 16% entry 100%;
+    }
+    /* Drawn in strips (see strips in comic.tsx). A striped mask would be shorter, but Safari does not repaint one. */
+    :is(.scene-study, .scene-plan, .scene-stay),
+    :is(.scene-study, .scene-plan, .scene-stay) .scene-in {
+      clip-path: var(--strips);
+    }
+    /* A tilted slit that opens. */
+    .scene-building,
+    .scene-building .scene-in {
+      --shut: calc(1 - var(--on));
+      clip-path: polygon(0 calc(54% * var(--shut)), 100% calc(46% * var(--shut)), 100% calc(100% - 54% * var(--shut)), 0 calc(100% - 46% * var(--shut)));
+    }
+    /* These edges cross the whole screen, so a short lead keeps the line thin. */
+    .scene-building,
+    .scene-studio {
+      --lead: 16ms;
+    }
+    /* One slanted sweep from the floor up. */
+    .scene-studio,
+    .scene-studio .scene-in {
+      --shut: calc(1 - var(--on));
+      clip-path: polygon(0 calc(115% * var(--shut)), 100% calc(100% * var(--shut)), 100% 100%, 0 100%);
+    }
+    .scene-keys,
+    .scene-keys .scene-in {
+      clip-path: polygon(
+        calc(50% + 0.0vmax * var(--on)) calc(50% + -150.0vmax * var(--on)),
+        calc(50% + 17.4vmax * var(--on)) calc(50% + -76.0vmax * var(--on)),
+        calc(50% + 65.1vmax * var(--on)) calc(50% + -135.1vmax * var(--on)),
+        calc(50% + 48.6vmax * var(--on)) calc(50% + -61.0vmax * var(--on)),
+        calc(50% + 117.3vmax * var(--on)) calc(50% + -93.5vmax * var(--on)),
+        calc(50% + 70.3vmax * var(--on)) calc(50% + -33.8vmax * var(--on)),
+        calc(50% + 146.2vmax * var(--on)) calc(50% + -33.4vmax * var(--on)),
+        calc(50% + 78.0vmax * var(--on)) calc(50% + 0.0vmax * var(--on)),
+        calc(50% + 146.2vmax * var(--on)) calc(50% + 33.4vmax * var(--on)),
+        calc(50% + 70.3vmax * var(--on)) calc(50% + 33.8vmax * var(--on)),
+        calc(50% + 117.3vmax * var(--on)) calc(50% + 93.5vmax * var(--on)),
+        calc(50% + 48.6vmax * var(--on)) calc(50% + 61.0vmax * var(--on)),
+        calc(50% + 65.1vmax * var(--on)) calc(50% + 135.1vmax * var(--on)),
+        calc(50% + 17.4vmax * var(--on)) calc(50% + 76.0vmax * var(--on)),
+        calc(50% + 0.0vmax * var(--on)) calc(50% + 150.0vmax * var(--on)),
+        calc(50% + -17.4vmax * var(--on)) calc(50% + 76.0vmax * var(--on)),
+        calc(50% + -65.1vmax * var(--on)) calc(50% + 135.1vmax * var(--on)),
+        calc(50% + -48.6vmax * var(--on)) calc(50% + 61.0vmax * var(--on)),
+        calc(50% + -117.3vmax * var(--on)) calc(50% + 93.5vmax * var(--on)),
+        calc(50% + -70.3vmax * var(--on)) calc(50% + 33.8vmax * var(--on)),
+        calc(50% + -146.2vmax * var(--on)) calc(50% + 33.4vmax * var(--on)),
+        calc(50% + -78.0vmax * var(--on)) calc(50% + 0.0vmax * var(--on)),
+        calc(50% + -146.2vmax * var(--on)) calc(50% + -33.4vmax * var(--on)),
+        calc(50% + -70.3vmax * var(--on)) calc(50% + -33.8vmax * var(--on)),
+        calc(50% + -117.3vmax * var(--on)) calc(50% + -93.5vmax * var(--on)),
+        calc(50% + -48.6vmax * var(--on)) calc(50% + -61.0vmax * var(--on)),
+        calc(50% + -65.1vmax * var(--on)) calc(50% + -135.1vmax * var(--on)),
+        calc(50% + -17.4vmax * var(--on)) calc(50% + -76.0vmax * var(--on))
+      );
+    }
+    /* The pictures never change size: their fine lines shimmer when they do. */
+    .scene-art {
+      position: absolute;
+      inset: 0;
+      height: 100%;
+      object-fit: cover;
+      /* A wide, low screen cuts the dark floor and keeps the heads. */
+      object-position: 50% 10%;
+    }
+    /* The finished website rises over the outline once the scene is in. */
+    .scene-done {
+      clip-path: inset(calc((1 - var(--on)) * 100%) 0 0);
+      transition: clip-path 900ms var(--glide) calc(var(--on) * 1100ms);
+    }
+    .scene-title {
+      top: clamp(1.5rem, 7svh, 4.5rem);
+      bottom: auto;
+      left: max(clamp(1.25rem, 4vw, 3.5rem), (100vw - 84rem) / 2 + 3.5rem);
+      padding: 0.3em 0.4em 0.35em;
+      font-size: clamp(1.75rem, 3.6vw, 3.25rem);
+      white-space: nowrap;
+      /* The heading comes before the picture in the page, and lies on top of it here. */
+      z-index: 1;
+      background: var(--sand);
+      color: var(--black);
+    }
+    .scene-caption {
+      position: absolute;
+      left: max(clamp(1.25rem, 4vw, 3.5rem), (100vw - 84rem) / 2 + 3.5rem);
+      bottom: clamp(1.5rem, 7svh, 4.5rem);
+      width: min(28rem, 100% - 2.5rem);
+      opacity: var(--on);
+      transform: translateY(calc((1 - var(--on)) * 1.5rem));
+      transition: opacity 350ms var(--ease) calc(var(--on) * 400ms), transform 350ms var(--ease) calc(var(--on) * 400ms);
+    }
+    /* The director sits at the left edge, a narrow screen must not cut them off. */
+    .scene-desk .scene-art {
+      object-position: 0% 50%;
+    }
+    /* The screens hang at the top of this one, so its heading stands on the caption. */
+    .scene-studio .scene-title {
+      top: auto;
+      bottom: calc(clamp(1.5rem, 7svh, 4.5rem) + 10.5rem);
+    }
+    /* A tall screen shows the middle of the picture; the picture ends in black and the text lies there. */
+    @media (max-aspect-ratio: 1/1) {
+      .scene-art {
+        height: 74svh;
+        mask-image: linear-gradient(black 82%, rgb(0 0 0 / 0.5) 92%, transparent);
+      }
+      /* The headings stay clear of the heads. */
+      .scene-title,
+      .scene-studio .scene-title {
+        top: 1.5rem;
+        bottom: auto;
+      }
+      .scene-studio .scene-art {
+        top: 8svh;
+        /* The chat, the AI agent and the lamp; the middle of the room is empty. */
+        object-position: 90% 50%;
+      }
+      /* The pen that signs. */
+      .scene-plan .scene-art {
+        object-position: 72% 50%;
+      }
+      .scene-caption {
+        bottom: 13svh;
+      }
+    }
+    /* On the side where nothing of the story is covered. */
+    :is(.scene-plan, .scene-building, .scene-keys) .scene-caption {
+      left: auto;
+      right: max(clamp(1.25rem, 4vw, 3.5rem), (100vw - 84rem) / 2 + 3.5rem);
+    }
+    .scene-desk .scene-caption {
+      animation: scene-caption linear both;
+      animation-timeline: --comic;
+      animation-range: entry 80% contain 3%;
+    }
+  }
+}
+@keyframes scene-count {
+  to {
+    --now: 7;
+  }
+}
+@keyframes slab {
+  from {
+    clip-path: polygon(0 62%, 100% 0, 100% 100%, 0 100%);
+  }
+  to {
+    clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%);
+  }
+}
+@keyframes scene-caption {
+  from {
+    opacity: 0;
+    transform: translateY(2.5rem);
+  }
+}
+
+/* The services track. The rails of the cells join into one line, so a plain grid already works. */
 .machine {
   scroll-margin-top: 0;
 }
@@ -1306,6 +1772,12 @@
 .machine-text {
   padding: 1rem clamp(1.25rem, 4vw, 3.5rem) 0;
 }
+/* The rail the ball rolls on, marked off like a ruler: ten steps to a service. */
+.rail {
+  height: 1.5rem;
+  border-top: 2px solid var(--sand);
+  background: repeating-linear-gradient(to right, var(--sand-line) 0 1px, transparent 1px var(--step, 10%)) 0 0 / 100% 0.5rem no-repeat;
+}
 .machine-name {
   font-size: var(--text-title);
   line-height: 1.35;
@@ -1320,7 +1792,7 @@
 }
 @media (min-width: 64rem) {
   .machine-track {
-    grid-template-columns: repeat(4, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     padding-inline: 1.5rem;
   }
   .machine-text {
@@ -1328,15 +1800,15 @@
   }
 }
 /* With room and scroll timelines, the machine passes sideways while the ball stays in the
-   middle and turns, so it looks like it rolls along the belt. Page scroll and machine move 1:1. */
+   middle and turns, so it looks like it rolls along the rail. Page scroll and machine move 1:1. */
 @supports (animation-timeline: view()) {
   @media (min-height: 36rem) and (prefers-reduced-motion: no-preference) {
     .machine {
       --cell: min(100vw, 54svh);
       --ball: calc(var(--cell) * 0.1);
-      /* The belt, a short rest, then the ball fills the screen. */
+      /* The rail, a short rest, then the ball fills the screen. */
       --flood: 85svh;
-      height: calc(100svh + var(--cell) * 3 + var(--flood));
+      height: calc(100svh + var(--cell) * 5 + var(--flood));
       /* Tucks the coral section under the flood: a phone rounds the edge and leaves a dark line. */
       margin-bottom: -1px;
       view-timeline: --machine;
@@ -1355,14 +1827,24 @@
       margin-top: clamp(0.5rem, 2svh, 1.5rem);
     }
     .machine-track {
-      grid-template-columns: repeat(4, var(--cell));
-      width: calc(var(--cell) * 4);
+      grid-template-columns: repeat(6, var(--cell));
+      width: calc(var(--cell) * 6);
       max-width: none;
       margin-inline: calc(50vw - var(--cell) / 2) 0;
       padding-inline: 0;
       animation: machine-pass linear both;
       animation-timeline: --machine;
       animation-range: contain 0% contain calc(100% - var(--flood));
+    }
+    /* The rail runs on past the first and the last service to the edges of the screen. */
+    .rail {
+      --step: calc(var(--cell) / 10);
+      li:first-child > & {
+        margin-left: -50vw;
+      }
+      li:last-child > & {
+        margin-right: -50vw;
+      }
     }
     .machine-text {
       padding: 0.5rem 1.25rem 0;
@@ -1374,14 +1856,14 @@
       top: calc(var(--cell) * 0.8 - var(--ball));
       width: var(--ball);
     }
-    /* 3 cells of belt over a ball of 0.1 cell is 9.55 turns. */
+    /* 5 cells of rail under a ball of 0.1 cell is 15.92 turns. */
     .ball-seam {
       transform-origin: 50px 50px;
       animation: ball-roll linear both;
       animation-timeline: --machine;
       animation-range: contain 0% contain calc(100% - var(--flood));
     }
-    /* About: the ball grows until the screen is coral, and the coral section carries on from there. */
+    /* Comic: the ball grows until the screen is coral, and the first panel rises out of that coral. */
     .flood {
       display: block;
       position: absolute;
@@ -1425,7 +1907,7 @@
 }
 @keyframes machine-pass {
   to {
-    transform: translateX(calc(var(--cell) * -3));
+    transform: translateX(calc(var(--cell) * -5));
   }
 }
 @keyframes flood {
@@ -1443,7 +1925,110 @@
 }
 @keyframes ball-roll {
   to {
-    transform: rotate(3438deg);
+    transform: rotate(5730deg);
+  }
+}
+
+/* The tools as one keyboard. All logos take one colour, printed on the keys with the names. */
+.keyboard {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.5rem;
+  padding: 0.75rem;
+  border-radius: 24px;
+  background: var(--sand);
+  /* A lit top edge, the front of the case, and its shadow on the coral. */
+  box-shadow:
+    inset 0 2px 0 var(--glint),
+    0 0.625rem 0 var(--sand-line),
+    0 1.75rem 2rem -0.5rem color-mix(in oklab, var(--brown), transparent 55%);
+}
+.key {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  aspect-ratio: 320 / 304;
+  /* Keeps the print on the top face, clear of the front of the key. */
+  padding: 0 8% 15%;
+  background: url('/art/key.webp') center / 100% 100% no-repeat;
+  color: var(--sand);
+  font-size: 0.75rem;
+  font-weight: 500;
+  line-height: 1.2;
+  text-align: center;
+  text-wrap: balance;
+  cursor: pointer;
+  transition:
+    transform var(--quick) var(--ease),
+    color var(--quick) var(--ease);
+  & svg {
+    flex: none;
+    width: 1.75rem;
+    overflow: visible;
+    fill: currentColor;
+  }
+}
+@media (max-width: 47.99rem) {
+  .key:last-child {
+    grid-column: 1 / -1;
+    aspect-ratio: auto;
+    height: 5.25rem;
+    padding-bottom: 1rem;
+    flex-direction: row;
+    /* The same picture cut in nine, so the corners keep their shape on the wide key. */
+    background: none;
+    border-image: url('/art/key.webp') 110 110 100 fill / 1.75rem / 0 stretch;
+  }
+}
+@media (max-width: 22rem) {
+  .keyboard {
+    gap: 0.375rem;
+    padding: 0.5rem;
+  }
+  .key {
+    gap: 0.25rem;
+    & svg {
+      width: 1.25rem;
+    }
+  }
+}
+@media (min-width: 48rem) {
+  .keyboard {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0.75rem;
+    padding: 1.25rem;
+  }
+  .key {
+    gap: 0.75rem;
+    font-size: var(--text-small);
+    & svg {
+      width: 2.75rem;
+    }
+  }
+}
+@media (min-width: 64rem) {
+  .keyboard {
+    grid-template-columns: repeat(8, minmax(0, 1fr));
+    gap: 0.625rem;
+  }
+  .key {
+    gap: 0.625rem;
+    font-size: clamp(0.75rem, 1vw, 0.875rem);
+    & svg {
+      width: clamp(1.75rem, 2.7vw, 2.375rem);
+    }
+  }
+}
+@media (hover: hover) {
+  .key:hover {
+    transform: translateY(4px) scale(0.97);
+    color: var(--coral);
+  }
+  /* Shrinking would show the nine cuts as thin lines. */
+  .key:last-child:hover {
+    transform: translateY(4px);
   }
 }
 
@@ -1483,13 +2068,9 @@
   line-height: 1.05;
   min-height: 2.75rem;
   align-content: center;
-  text-decoration: underline transparent;
+  text-decoration: underline;
   text-decoration-thickness: 0.05em;
   text-underline-offset: 0.12em;
-  transition: text-decoration-color var(--quick) var(--ease);
-  &:hover {
-    text-decoration-color: currentColor;
-  }
 }
 
 /* A thin line at rest; on hover a thicker one draws itself over it from the left. */
@@ -1530,12 +2111,144 @@
   }
 }
 
-/* One band of light crosses the letters. At both ends of the move the text is plain ink. */
+/* The opening of the home page (intro.ts). wait: nothing. name: the name on black, a line loads under it.
+   open: the line opens into the screen, coral first, then sand, then the page itself. done: no trace. */
+.intro-sheets {
+  display: none;
+}
+[data-intro]:not([data-intro='done']) {
+  --open: 1500ms cubic-bezier(0.76, 0, 0.18, 1);
+  overflow: hidden;
+  scrollbar-gutter: stable;
+  & .intro-sheets {
+    display: block;
+    & > * {
+      position: fixed;
+      inset: 0;
+      background: var(--coral);
+    }
+    & > :nth-child(2) {
+      background: var(--sand);
+    }
+    & > :nth-child(3) {
+      background: var(--black);
+    }
+  }
+}
+[data-intro='wait'] :is(.hero-name, .intro-sheets) {
+  visibility: hidden;
+}
+[data-intro='name'] {
+  & .hero-name {
+    transform: translateY(var(--intro-y));
+    clip-path: inset(-0.1em 0 -0.05em);
+    & > * {
+      transform: translateX(var(--intro-a));
+      transform-origin: 0 100%;
+      animation: intro-rise 1100ms cubic-bezier(0.16, 1, 0.3, 1) both;
+    }
+    & > * + * {
+      transform: translateX(var(--intro-b));
+      animation-delay: 130ms;
+    }
+  }
+  & .intro-sheets > :first-child {
+    animation: intro-line 1300ms cubic-bezier(0.65, 0, 0.2, 1) 350ms both;
+  }
+}
+[data-intro]:not([data-intro='open'], [data-intro='done']) {
+  & body > div > header,
+  & .portrait ~ div,
+  & .work {
+    opacity: 0;
+  }
+  & .portrait ~ div {
+    transform: translateY(2.5rem);
+  }
+  & .intro-sheets > * {
+    clip-path: inset(var(--intro-top) var(--intro-side) var(--intro-bottom));
+  }
+  & .intro-sheets > * + * {
+    visibility: hidden;
+  }
+  /* The portrait is cut by the same opening as the black sheet. */
+  & .portrait {
+    visibility: hidden;
+    clip-path: inset(
+      calc(var(--intro-top) - var(--intro-face-top)) calc(var(--intro-side) - var(--intro-face-right))
+        calc(var(--intro-bottom) - var(--intro-face-bottom)) calc(var(--intro-side) - var(--intro-face-left))
+    );
+    & img {
+      transform: scale(1.22);
+    }
+  }
+}
+[data-intro='open'] {
+  & .intro-sheets > * {
+    clip-path: inset(0);
+    transition: clip-path var(--open);
+  }
+  /* A keyframe, as the line was: browsers do not start a transition where an animation just ended. */
+  & .intro-sheets > :first-child {
+    animation: intro-fill var(--open) both;
+    transition: none;
+  }
+  /* Close to the black one: the name is sand too, and is lost on a wide band. */
+  & .intro-sheets > :nth-child(2) {
+    transition-delay: 180ms;
+  }
+  & .intro-sheets > :nth-child(3) {
+    transition-delay: 210ms;
+  }
+  & .hero-name,
+  & .hero-name > * {
+    transition: transform var(--open) 120ms;
+  }
+  & .portrait {
+    clip-path: inset(
+      calc(var(--intro-face-top) * -1) calc(var(--intro-face-right) * -1) calc(var(--intro-face-bottom) * -1)
+        calc(var(--intro-face-left) * -1)
+    );
+    transition: clip-path var(--open) 210ms;
+    & img {
+      transform-origin: 50% 60%;
+      transition: transform 2300ms cubic-bezier(0.22, 1, 0.36, 1) 350ms;
+    }
+  }
+  & body > div > header,
+  & .portrait ~ div,
+  & .work {
+    transition:
+      opacity 800ms ease-out 1350ms,
+      transform 1100ms cubic-bezier(0.16, 1, 0.3, 1) 1350ms;
+  }
+}
+@keyframes intro-rise {
+  from {
+    translate: 0 130%;
+    rotate: 9deg;
+  }
+}
+@keyframes intro-fill {
+  from {
+    clip-path: inset(var(--intro-top) var(--intro-side) var(--intro-bottom));
+  }
+  to {
+    clip-path: inset(0 0 0);
+  }
+}
+@keyframes intro-line {
+  from {
+    clip-path: inset(var(--intro-top) calc(100% - var(--intro-side)) var(--intro-bottom) var(--intro-side));
+  }
+}
+
+/* One band of coral crosses the letters. At both ends of the move the text is plain ink. */
 .shine {
-  --light: var(--glint);
-  --edge: var(--coral);
+  --light: var(--coral);
+  --edge: color-mix(in oklab, var(--ink), var(--light));
   color: transparent;
-  background: linear-gradient(105deg, var(--ink) 41%, var(--edge) 46%, var(--light) 50%, var(--edge) 54%, var(--ink) 59%) 100% 0 / 300% 100%;
+  background: linear-gradient(105deg, var(--ink) 39%, var(--edge) 44%, var(--light) 48%, var(--light) 52%, var(--edge) 56%, var(--ink) 61%) 100% 0 / 300% 100%;
   background-clip: text;
   /* Tight tracking pulls the box in over the last letter, which then loses its edge. */
   padding-right: 0.06em;
@@ -1545,15 +2258,12 @@
 .hero-name .shine {
   margin-right: -0.06em;
 }
+/* Coral cannot be seen on coral. */
 .bar-coral .shine {
-  --edge: var(--brown);
-}
-.sand .shine {
-  --light: var(--coral);
-  --edge: var(--brown-ink);
+  --light: var(--glint);
+  --edge: color-mix(in oklab, var(--brown-ink), var(--coral) 45%);
 }
 @media (hover: hover) {
-  .shine:hover,
   .email:hover .shine {
     background-position: 0 0;
   }
@@ -1563,21 +2273,21 @@
   from {
     background-position: 100% 0;
   }
+  /* The rest of each round is the pause before the next one. */
+  40%,
   to {
     background-position: 0 0;
   }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .shine-load {
-    animation: shine var(--sweep) 700ms backwards;
+  .shine-loop {
+    animation: shine 3.5s cubic-bezier(0.45, 0, 0.25, 1) 700ms infinite backwards;
+  }
+  /* The light leaves the first name and reaches the second. */
+  .enter-name + .enter-name .shine-loop {
+    animation-delay: 1000ms;
   }
   @supports (animation-timeline: view()) {
-    .shine-scroll {
-      animation: shine linear both;
-      animation-timeline: view();
-      animation-range: cover 20% cover 60%;
-    }
-
     /* Work: the colours of the project bars rise over the hero, one column after another. */
     .work {
       view-timeline: --work;
@@ -1703,17 +2413,18 @@ a.button.sr-only:focus-visible {
 }
 @media (prefers-reduced-motion: reduce) {
   .button,
-  .email,
-  .bars li,
-  .bar-side,
-  .bar-art,
-  .bar-link,
+  .bar,
+  .bar-in > *,
+  .bar-in > .bar-art,
   .underlined,
   .shine,
   .roll-text > span,
-  .roll-logo {
+  .roll-logo,
+  .key {
     transition: none;
   }
+  .key:hover,
+  .key:last-child:hover,
   .button:active {
     transform: none;
   }

@@ -4,9 +4,9 @@ import { Contact, IPhone, MacBook } from '../../parts'
 import { RollLink } from '../../roll-link'
 import { SITE_URL } from '../../site'
 
-const TITLE = 'SoldXP: a shop built and selling in 17 days'
+const TITLE = 'SoldXP: an online store built and selling in 17 days'
 const DESCRIPTION =
-  'How I built soldxp.com, a shop for used consoles and cameras: condition grades, 10% now and the rest on delivery, and an admin panel for the staff.'
+  'How I built soldxp.com, an online store for used consoles and cameras: condition grades, 10% now and the rest on delivery, and an admin panel for the staff.'
 
 export const metadata: Metadata = {
   title: TITLE,
@@ -20,7 +20,7 @@ export const viewport: Viewport = { themeColor: '#d8ccb8' }
 
 const FACTS = [
   ['Started', 'December 2026'],
-  ['My work', 'Shop, admin panel, guides'],
+  ['My work', 'Online store, admin panel, guides'],
   ['Built with', 'Next.js and PostgreSQL'],
 ]
 
@@ -35,7 +35,7 @@ const jsonLd = {
 
 const DAYS = [
   ['14 December', 'First line of code'],
-  ['20 December', 'Shop open to browse'],
+  ['20 December', 'Store open to browse'],
   ['30 December', 'Online payment open'],
   ['31 December', 'First online order, from a buyer who paid 10% upfront'],
 ]
@@ -64,11 +64,11 @@ export default function Page() {
           <div className="case-top wrap grid gap-8 pt-6 pb-12 md:grid-cols-[1fr_1fr] lg:pt-10">
             <div className="flex flex-col items-start gap-6 md:justify-between">
               <h1 className="case-name -ml-[0.04em] font-semibold tracking-[-0.05em] whitespace-nowrap">
-                <span className="shine shine-load">SoldXP</span>
+                <span className="shine shine-loop">SoldXP</span>
               </h1>
               <div>
                 <p className="max-w-[30rem] text-title">
-                  A Delhi store that sells new and used consoles, games and cameras. I built its online shop, from the product pages
+                  A Delhi retailer of new and used consoles, games and cameras. I built its online store, from the product pages
                   to the panel where staff handle orders.
                 </p>
                 <a href="https://soldxp.com" className="button mt-6 bg-ink text-ground">
@@ -123,9 +123,9 @@ export default function Page() {
         <section className="lamp">
           <div className="wrap py-16 lg:py-28">
             <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
-              <h2 className="loud max-w-[10em]">The shop opened before it was finished</h2>
+              <h2 className="loud max-w-[10em]">Open to buyers while I built the checkout</h2>
               <p className="max-w-[30rem] lg:justify-self-end">
-                People could look around first. A few days later they could order on WhatsApp, while I finished the checkout.
+                At first people could only look around. A few days later they could order on WhatsApp, and online payment opened on 30 December.
               </p>
             </div>
             <div className="relative mt-10 lg:mt-16">
@@ -156,9 +156,9 @@ export default function Page() {
         <section className="bar-coral overflow-x-clip bg-ground text-ink">
           <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:py-28">
             <div className="lg:order-2">
-              <h2 className="loud">How&nbsp;worn is&nbsp;it?</h2>
+              <h2 className="loud">Buyers see how worn it&nbsp;is</h2>
               <p className="mt-6 max-w-[32rem]">
-                That is the first worry with a used console. Each one gets a grade: Mint, Solid or Battle-worn. Small pictures of a
+                Wear is the first worry with a used console. So each one gets a grade: Mint, Solid or Battle-worn. Small pictures of a
                 scratched panel show what each word means.
               </p>
               <p className="mt-4 max-w-[32rem]">
@@ -179,7 +179,7 @@ export default function Page() {
             <div className="md:self-center md:pb-16 lg:pb-28">
               <h2 className="loud">Pay 10% now, the rest at the door</h2>
               <p className="mt-6 max-w-[34rem]">
-                Sending ₹56,999 to a shop you have never used is hard. So buyers outside Delhi NCR can pay ₹5,700 online and
+                ₹56,999 is a lot to send to a store you have never used. So buyers outside Delhi NCR can pay ₹5,700 online and
                 give the courier the rest. In Delhi NCR they can pay everything on delivery.
               </p>
             </div>
@@ -195,7 +195,7 @@ export default function Page() {
 
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
-            <h2 className="loud">Then the order goes to the courier by itself</h2>
+            <h2 className="loud">Orders go to the courier by themselves</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
               <p className="text-title">
                 That is for orders outside Delhi NCR. Staff get an email that says how much is left to collect.

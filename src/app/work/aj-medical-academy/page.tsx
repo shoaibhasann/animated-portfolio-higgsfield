@@ -74,11 +74,11 @@ export default function Page() {
         <section className="case-screen bar-dark overflow-x-clip bg-ground text-ink [--drop:0.1] [--free:0.21] [--ratio:1.96] [--text:calc(15.5rem+min(9vw,8rem))]">
           <div className="wrap relative z-1 pt-6 lg:pt-8">
             <h1 className="case-name case-name-long -ml-[0.04em] font-semibold tracking-[-0.05em]">
-              <span className="shine shine-load">AJ Medical Academy</span>
+              <span className="shine shine-loop">AJ Medical Academy</span>
             </h1>
             <p className="mt-6 max-w-[38rem] text-title lg:max-w-[43rem]">
               Indian students who study medicine abroad have to pass the FMGE before they can practise at home. I built the platform
-              where they sit mock exams for it.
+              where they practise for it with full mock exams.
             </p>
             <a href="https://ajmedicalacademy.com" className="button mt-6 bg-ink text-ground">
               Visit ajmedicalacademy.com
@@ -163,14 +163,13 @@ export default function Page() {
         <section className="bar-coral overflow-x-clip bg-ground text-ink">
           <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-28">
             <div>
-              <h2 className="loud">Students build their own test</h2>
+              <h2 className="loud">Students build their own practice test</h2>
               <p className="mt-6 max-w-[32rem]">
                 Weak in pharmacology? Pick 50 questions, a time limit and how hard they should be, then choose from 20 subjects and
                 go down to a single topic.
               </p>
               <p className="mt-4 max-w-[32rem]">
-                The questions come from the academy&apos;s own bank, which had 11,405 of them in October 2026. Its staff add and edit
-                them in an admin panel I built with it.
+                The questions come from the academy&apos;s own bank, which had 11,405 of them in October 2026. Its staff add and edit them in the admin panel, which I built too.
               </p>
             </div>
             <MacBook
@@ -184,9 +183,9 @@ export default function Page() {
 
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
-            <h2 className="loud">Part&nbsp;B stays shut until Part&nbsp;A is handed in</h2>
+            <h2 className="loud">Part&nbsp;B stays locked until Part&nbsp;A is handed in</h2>
             <p className="max-w-[34rem] text-title lg:justify-self-end">
-              The browser does not receive the Part B questions early, so a student cannot dig them out of the page.
+              The browser does not receive the Part B questions early, so a student cannot find them in the page either.
             </p>
           </div>
         </section>

@@ -58,7 +58,7 @@ export default function Page() {
         <section className="river bar-coral bg-ground text-ink">
           <div className="wrap relative z-1 pt-6 lg:pt-10">
             <h1 className="case-name -ml-[0.04em] font-semibold tracking-[-0.05em]">
-              <span className="shine shine-load">Rise Chemical</span>
+              <span className="shine shine-loop">Rise Chemical</span>
             </h1>
             <p className="mt-6 max-w-[32rem] text-title lg:mt-8">
               A Delhi company that makes ferric alum and sells water treatment chemicals in bulk. I built its website and wrote the
@@ -82,10 +82,9 @@ export default function Page() {
 
         <section className="bar-coral overflow-clip bg-ground text-ink">
           <div className="wrap grid gap-3 pt-12 lg:grid-cols-2 lg:gap-12 lg:pt-24">
-            <h2 className="text-title font-semibold">Google clicks each week</h2>
+            <h2 className="text-title font-semibold">From 108 Google clicks to 195 in four weeks</h2>
             <p className="max-w-[36rem] lg:justify-self-end">
-              People who buy for a water plant search for a dose, a grade or a supplier near them. I kept adding pages that answer
-              those searches.
+              The people who buy for a water plant search for a dose, a grade or a supplier near them. I kept adding pages that answer those searches.
             </p>
           </div>
           <figure className="mt-8 lg:mt-12">
@@ -124,9 +123,9 @@ export default function Page() {
         <section className="sand bg-ground text-ink">
           <div className="wrap py-16 lg:py-28">
             <div className="grid gap-4 lg:grid-cols-[1.4fr_1fr] lg:items-end lg:gap-12">
-              <h2 className="loud max-w-[10em]">32 pages, and eight of them are guides</h2>
+              <h2 className="loud max-w-[10em]">32 pages, eight of them buying guides</h2>
               <p className="max-w-[30rem] lg:justify-self-end">
-                There are also ten product pages, and a page each for Delhi and seven states.
+                Ten more are product pages. Delhi and seven states have a page each.
               </p>
             </div>
             <div className="relative mt-10 lg:mt-16">
@@ -157,13 +156,13 @@ export default function Page() {
         <section className="lamp overflow-x-clip">
           <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1.35fr_1fr] lg:gap-16 lg:py-28">
             <div className="lg:order-2">
-              <h2 className="loud">One guide brought 113 clicks</h2>
+              <h2 className="loud">One guide brought 113 Google clicks</h2>
               <p className="mt-6 max-w-[32rem]">
                 People ask Google how much sodium hypochlorite goes into a litre of water. This guide opens with a short answer, then
                 shows the formula, worked out for a plant that treats 10 million litres a day.
               </p>
               <p className="mt-4 max-w-[32rem] text-small text-muted">
-                The whole site had 396 in the same 13 weeks.
+                The whole website had 396 in the same 13 weeks.
               </p>
               <a
                 href="https://risechemicalindia.com/guides/sodium-hypochlorite-dosing"
@@ -184,7 +183,7 @@ export default function Page() {
         <section className="bar-coral overflow-clip bg-ground text-ink">
           <div className="wrap grid gap-10 pt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 lg:pt-28">
             <div className="md:self-center md:pb-16 lg:pb-28">
-              <h2 className="loud">A calculator that leads to a quote</h2>
+              <h2 className="loud">A calculator that starts the enquiry</h2>
               <p className="mt-6 max-w-[34rem]">
                 A buyer enters how much water the plant treats and the dose. The page works out the kilos per day and the tonnes
                 per month. One button then opens the enquiry form with ferric alum already chosen.
@@ -205,9 +204,9 @@ export default function Page() {
 
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
-            <h2 className="loud">The old form had eleven fields. Now it asks four things</h2>
+            <h2 className="loud">The enquiry form went from eleven fields to four questions</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
-              <p className="text-title">One question at a time: name, product, quantity, phone.</p>
+              <p className="text-title">It asks one at a time: name, product, quantity, phone.</p>
               <p className="mt-4 text-muted">
                 Email, company and city come after that, and the buyer can skip them. Export buyers can use the form in Arabic.
               </p>

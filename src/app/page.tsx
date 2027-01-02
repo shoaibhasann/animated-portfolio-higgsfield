@@ -1,47 +1,56 @@
 import Image from 'next/image'
 import { Bars } from './bars'
+import { Comic } from './comic'
+import { INTRO } from './intro'
 import { Contact } from './parts'
 import { RollLink } from './roll-link'
+import { SKILLS } from './skills'
 import { TinString } from './tin-string'
 import { DESCRIPTION, EMAIL, LINKS, SITE_URL, WHATSAPP } from './site'
 
 const SERVICES = [
   {
-    name: 'A website built for Google',
-    text: 'Fast pages in Next.js, with the titles, schema and sitemap done before launch. Enquiries reach your email and you can see where each visitor came from.',
+    art: 'website',
+    name: 'A website Google can find',
+    text: 'Built in Next.js, with the titles, schema and sitemap done before launch. Every enquiry reaches your email, and you can see where each visitor came from.',
   },
   {
-    name: 'SEO fixes in the code',
-    text: 'For a Next.js or React site that does not show up in search. I find what is blocking it and fix it in your code.',
+    art: 'search',
+    name: 'SEO fixed in the code',
+    text: 'Your Next.js or React site is live, but people do not find it in search. I look for what is blocking it, then fix it in your code myself.',
   },
   {
-    name: 'Lead automation with n8n',
-    text: 'Leads from WhatsApp and Meta ads land in one place, so nobody on your team copies them by hand.',
+    art: 'app',
+    name: 'One app for Android and iPhone',
+    text: 'I write it once in React Native and it runs on both. It can use the same logins and the same data as your website.',
   },
   {
-    name: 'A CRM, store or web app',
-    text: 'Logins, payments and an admin panel, made to fit how your business already works.',
+    art: 'agent',
+    name: 'An AI agent for the daily questions',
+    text: 'It answers what people ask your team again and again, sorts enquiries or fills in records from your own data. You decide what it does alone and what a person approves first.',
   },
-]
-
-// Only tools used in the client projects, or sold as a service above.
-const SKILLS = [
-  { name: 'Websites', tools: ['Next.js', 'React', 'TypeScript', 'Tailwind CSS'] },
-  { name: 'Data and logins', tools: ['PostgreSQL', 'Prisma', 'MongoDB', 'Better Auth'] },
-  { name: 'Search', tools: ['Technical SEO', 'Schema markup', 'Google Search Console'] },
-  { name: 'Leads and payments', tools: ['n8n', 'WhatsApp', 'Meta lead ads', 'Razorpay'] },
+  {
+    art: 'flow',
+    name: 'Every lead in one place',
+    text: 'I connect WhatsApp and your Meta ads with n8n. New leads arrive in one list, and your sales team stops copying them by hand.',
+  },
+  {
+    art: 'crm',
+    name: 'A CRM, store or web app of your own',
+    text: 'It has logins, payments and an admin panel, and it follows the way your company already works.',
+  },
 ]
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'Person',
   name: 'Shoaib Ansari',
-  jobTitle: 'Freelance Next.js developer',
+  jobTitle: 'Full-stack developer and AI builder',
   description: DESCRIPTION,
   url: SITE_URL,
-  image: `${SITE_URL}/portrait.webp`,
+  image: `${SITE_URL}/shoaib-ansari.webp`,
   address: { '@type': 'PostalAddress', addressLocality: 'Delhi', addressCountry: 'IN' },
-  knowsAbout: SKILLS.flatMap((skill) => skill.tools),
+  knowsAbout: SKILLS.map((skill) => skill.name),
   sameAs: LINKS.map((link) => link.href),
 }
 
@@ -54,6 +63,11 @@ export default function Home() {
       </a>
 
       <div className="relative">
+        <div aria-hidden="true" className="intro-sheets">
+          <span />
+          <span />
+          <span />
+        </div>
         <header className="wrap flex h-16 items-center lg:absolute lg:inset-x-0 lg:top-0 lg:z-10 lg:h-20">
           <nav aria-label="Page" className="flex w-full gap-5 text-small font-semibold sm:gap-8">
             <RollLink href="#work" text="Work" />
@@ -65,13 +79,14 @@ export default function Home() {
 
         <main>
           <section className="hero relative overflow-x-clip lg:flex lg:items-end">
-            <h1 className="hero-name flex justify-center gap-[0.2em] pt-3 text-name font-semibold tracking-[-0.05em] whitespace-nowrap lg:gap-0 lg:pt-0">
-              <span className="enter-name lg:text-right [--from:40%]"><span className="shine shine-load">Shoaib</span></span>{' '}
-              <span className="enter-name [--from:-40%] lg:col-start-3"><span className="shine shine-load">Ansari</span></span>
+            <h1 className="hero-name wrap flex justify-between pt-3 font-semibold tracking-[-0.05em] whitespace-nowrap lg:pt-0">
+              <span className="enter-name"><span className="shine shine-loop">Shoaib</span></span>{' '}
+              <span className="enter-name"><span className="shine shine-loop">Ansari</span></span>
             </h1>
+            <script dangerouslySetInnerHTML={{ __html: INTRO }} />
             <div className="portrait relative mx-auto -mt-[12.5vw] sm:-mt-[8vw] w-full max-w-[36rem] lg:mt-0 lg:mr-0 lg:max-w-none">
               <Image
-                src="/portrait.webp"
+                src="/shoaib-ansari.webp"
                 alt="Illustrated portrait of Shoaib Ansari"
                 fill
                 preload
@@ -79,20 +94,20 @@ export default function Home() {
                 sizes="(min-width: 1024px) 58vw, (min-width: 576px) 576px, 100vw"
               />
             </div>
-            <div className="wrap relative grid gap-6 pt-5 pb-16 lg:grid-cols-[13rem_auto] lg:items-end lg:justify-between lg:pt-0 lg:pb-12 xl:grid-cols-[15.5rem_auto]">
-              <p className="enter text-title [--i:3]">
-                I build websites that people find on Google, and the lead systems behind them.
+            <div className="wrap relative flex flex-col gap-7 pt-5 pb-16 sm:flex-row sm:items-end sm:justify-between lg:pt-0 lg:pb-12">
+              <p className="hero-line font-semibold tracking-tight whitespace-nowrap">
+                Full-stack <br className="max-lg:hidden" />
+                developer <br className="lg:hidden" />
+                and <br className="max-lg:hidden" />
+                AI builder
               </p>
-              <div className="enter flex flex-col gap-4 [--i:4]">
-                <p className="text-muted max-xl:order-last">Freelance Next.js developer, Delhi</p>
-                <div className="flex flex-wrap gap-3">
-                  <a href={`mailto:${EMAIL}`} className="button bg-accent text-on-accent hover:bg-accent-press">
-                    Email me
-                  </a>
-                  <a href={WHATSAPP.href} className="button border border-line bg-ground hover:border-ink">
-                    WhatsApp me
-                  </a>
-                </div>
+              <div className="grid grid-cols-2 gap-3 sm:flex">
+                <a href={`mailto:${EMAIL}`} className="button bg-accent text-on-accent hover:bg-accent-press">
+                  Email me
+                </a>
+                <a href={WHATSAPP.href} className="button button-metal">
+                  WhatsApp me
+                </a>
               </div>
             </div>
           </section>
@@ -103,8 +118,8 @@ export default function Home() {
             </div>
             <div className="wrap py-16 lg:py-28">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-baseline lg:justify-between">
-              <h2 className="text-heading font-semibold tracking-tight">Six client projects</h2>
-              <p className="text-muted">Click numbers are from Google Search Console.</p>
+              <h2 className="text-heading font-semibold tracking-tight"><span className="shine shine-loop">Six projects, all live</span></h2>
+              <p className="text-muted">I built each one for a client. Click numbers are from Google Search Console.</p>
             </div>
             <Bars />
             </div>
@@ -112,22 +127,23 @@ export default function Home() {
 
           <section id="services" className="machine bg-ground">
             <div className="machine-stage">
-              <h2 className="wrap text-heading font-semibold tracking-tight">What you can hire me for</h2>
+              <h2 className="wrap text-heading font-semibold tracking-tight"><span className="shine shine-loop">What I build for companies</span></h2>
               <div className="machine-window">
                 <ul className="machine-track">
-                  {SERVICES.map((service, index) => (
+                  {SERVICES.map((service) => (
                     <li key={service.name}>
                       <Image
-                        src={`/art/machine-${index + 1}.webp`}
+                        src={`/art/service-${service.art}.webp`}
                         alt=""
                         width={1400}
-                        height={1400}
+                        height={1120}
                         sizes="(min-width: 768px) 60vh, 100vw"
-                        // Lazy pictures arrive too late: the belt brings them in from the side.
+                        // Lazy pictures arrive too late: the rail brings them in from the side.
                         loading="eager"
                         fetchPriority="low"
                         className="h-auto w-full"
                       />
+                      <div aria-hidden="true" className="rail" />
                       <div className="machine-text">
                         <h3 className="machine-name font-semibold tracking-tight">{service.name}</h3>
                         <p className="mt-3 max-w-[30rem] text-muted">{service.text}</p>
@@ -146,8 +162,10 @@ export default function Home() {
             </div>
           </section>
 
+          <Comic />
+
           <section id="about" className="bar-coral overflow-clip bg-ground pt-16 pb-20 text-ink lg:pt-28 lg:pb-32">
-            <h2 className="loud wrap"><span className="shine shine-scroll">You talk to the person writing the code</span></h2>
+            <h2 className="loud wrap"><span className="shine shine-loop">A direct line to your developer</span></h2>
             <div className="phones relative mt-10 lg:mt-10">
               <Image src="/art/can-left.webp" alt="" width={1010} height={1000} sizes="(min-width: 768px) 36vw, 44vw" className="absolute top-0 left-0 h-auto w-[44%] md:w-[36%]" />
               <Image src="/art/can-right.webp" alt="" width={1010} height={1000} sizes="(min-width: 768px) 36vw, 44vw" className="absolute top-[22vw] right-0 h-auto w-[44%] md:top-0 md:w-[36%]" />
@@ -155,24 +173,23 @@ export default function Home() {
               <TinString box="0 0 1000 356" from={[348, 100]} to={[669, 102]} className="max-md:hidden" />
               <div className="phones-text grid gap-6 text-title">
                 <p>
-                  I have finished more than 10 paid projects for clinics, shops, manufacturers and education companies. Six
-                  of those clients pay me every month to keep improving their sites.
+                  No account manager sits in between: I take the call and I write the code. I have finished more than 10 paid projects in healthcare, manufacturing, retail and education. Six of those companies still work with me every month.
                 </p>
-                <p>While I work on yours, I send you an update every two days.</p>
               </div>
             </div>
             <div className="wrap mt-16 lg:mt-24">
-              <h3 className="text-title font-semibold">What I work with</h3>
-              <dl className="mt-6 grid grid-cols-2 gap-x-6 gap-y-8 border-t border-line pt-6 lg:grid-cols-4">
+              <h3 className="text-heading font-semibold tracking-tight">The tools I build with</h3>
+              <ul className="keyboard mt-8 lg:mt-12">
                 {SKILLS.map((skill) => (
-                  <div key={skill.name}>
-                    <dt className="text-small font-semibold">{skill.name}</dt>
-                    {skill.tools.map((tool) => (
-                      <dd key={tool} className="mt-1">{tool}</dd>
-                    ))}
-                  </div>
+                  <li key={skill.name} className="key">
+                    <svg viewBox="0 0 24 24" aria-hidden="true">
+                      {skill.phone && <path d="M7.500 0h9A3 3 0 0 1 19.500 3v18a3 3 0 0 1-3 3h-9a3 3 0 0 1-3-3V3a3 3 0 0 1 3-3zm0 1.700A1.300 1.300 0 0 0 6.200 3v18c0 .7.6 1.300 1.300 1.300h9c.7 0 1.300-.6 1.300-1.300V3c0-.7-.6-1.300-1.300-1.300zM10.500 19.300h3v1.200h-3z" />}
+                      <path d={skill.logo} transform={skill.phone && 'translate(7.200 5.700) scale(0.4)'} />
+                    </svg>
+                    {skill.name}
+                  </li>
                 ))}
-              </dl>
+              </ul>
             </div>
           </section>
         </main>

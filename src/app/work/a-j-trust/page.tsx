@@ -59,12 +59,11 @@ export default function Page() {
           <div className="case-top wrap grid gap-8 pt-6 pb-12 md:grid-cols-[1fr_1fr] lg:pt-10">
             <div className="flex flex-col items-start gap-6 md:justify-between">
               <h1 className="case-name -ml-[0.04em] font-semibold tracking-[-0.05em] whitespace-nowrap">
-                <span className="shine shine-load">A J Trust</span>
+                <span className="shine shine-loop">A J Trust</span>
               </h1>
               <div>
                 <p className="max-w-[32rem] text-title">
-                  A consultancy that helps Indian students study medicine abroad. I built its website, the system its team uses
-                  to edit it, and the panel where every enquiry lands.
+                  A consultancy that helps Indian students study medicine abroad. I built its website, the system its team edits it with, and the panel where every enquiry lands.
                 </p>
                 <a href="https://russianmbbs.com" className="button mt-6 bg-ink text-ground">
                   Visit russianmbbs.com
@@ -87,10 +86,9 @@ export default function Page() {
         <section className="sand bg-ground text-ink">
           <div className="wrap pt-8 pb-16 lg:pt-20 lg:pb-28">
             <div className="grid gap-3 lg:grid-cols-2 lg:gap-12">
-              <h2 className="text-title font-semibold">Google clicks each month in 2026</h2>
+              <h2 className="text-title font-semibold">From 70 Google clicks a month to 1,202</h2>
               <p className="max-w-[36rem] lg:justify-self-end">
-                I kept adding pages that each answer one question a student types into Google: what a university charges, which
-                rules apply in a country, how its graduates do in the licence exam.
+                Each page I added answers one question a student types into Google: what a university charges, which rules apply in a country, how its graduates do in the licence exam.
               </p>
             </div>
             <figure className="mt-8 lg:mt-16">
@@ -118,7 +116,7 @@ export default function Page() {
 
         <section className="lamp">
           <div className="wrap py-16 lg:py-28">
-            <h2 className="loud max-w-[12em]">247 pages, edited by the client&rsquo;s own team</h2>
+            <h2 className="loud max-w-[12em]">247 pages the client&rsquo;s team can edit</h2>
             <div className="relative mt-10 lg:mt-16">
               <MacBook
                 src="/work/russianmbbs.webp"
@@ -147,7 +145,7 @@ export default function Page() {
         <section className="bar-coral overflow-x-clip bg-ground text-ink">
           <div className="wrap grid items-center gap-10 py-16 lg:grid-cols-[1fr_1.35fr] lg:gap-16 lg:py-28">
             <div>
-              <h2 className="loud">One page brought 1,024 clicks</h2>
+              <h2 className="loud">One page brought 1,024 Google clicks</h2>
               <p className="mt-6 max-w-[32rem]">
                 Indian students who study medicine abroad must pass an exam called FMGE before they can practise at home. This
                 page has the official results for 158 universities in 13 countries, and every exam session links to its source.
@@ -171,10 +169,9 @@ export default function Page() {
         <section className="bg-ground">
           <div className="wrap grid gap-10 overflow-y-clip pt-16 md:grid-cols-[1.4fr_1fr] md:gap-16 lg:pt-28">
             <div className="md:self-center md:pb-16 lg:pb-28">
-              <h2 className="loud">A planner that can say no</h2>
+              <h2 className="loud">A planner that checks the rules first</h2>
               <p className="mt-6 max-w-[34rem]">
-                It asks four things: entrance exam, school marks, start year and countries. Then it checks India&rsquo;s rules. A
-                student who fails one is told which it is and gets no shortlist.
+                It asks for four things: entrance exam, school marks, start year and countries. Then it checks them against India&rsquo;s rules. A student who fails one is told which one it is, and gets no shortlist.
               </p>
               <a href="https://russianmbbs.com/resources/mbbs-abroad-planner" className="button mt-6 border border-line hover:border-ink">
                 Try the planner
@@ -192,9 +189,9 @@ export default function Page() {
 
         <section className="bar-dark relative bg-ground text-ink">
           <div className="wrap grid gap-6 py-16 lg:grid-cols-2 lg:items-end lg:gap-12 lg:py-28">
-            <h2 className="loud">More than 870 enquiries in one panel</h2>
+            <h2 className="loud">Every enquiry in one panel</h2>
             <div className="max-w-[34rem] lg:justify-self-end">
-              <p className="text-title">That was the count in December 2026, from the website forms and Meta lead ads.</p>
+              <p className="text-title">There were more than 870 by December 2026, from the website forms and Meta lead ads.</p>
               <p className="mt-4 text-muted">
                 A website enquiry also saves the page it was sent from and the last country or university the student read about,
                 so the counsellor knows where to start the call.

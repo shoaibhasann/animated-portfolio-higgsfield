@@ -5,13 +5,18 @@ import { useRef, useState } from 'react'
 import { PROJECTS } from './projects'
 
 export function Bars() {
-  const [open, setOpen] = useState(0)
-  const wasOpen = useRef(true)
+  const [open, setOpen] = useState<number | null>(null)
+  const wasOpen = useRef(false)
 
   return (
-    <ul className="bars mt-8 lg:mt-12">
+    <ul
+      className="bars mt-8 lg:mt-12"
+      data-open={open !== null}
+      onPointerLeave={(event) => event.pointerType === 'mouse' && setOpen(null)}
+      onBlur={(event) => !event.currentTarget.contains(event.relatedTarget) && setOpen(null)}
+    >
       {PROJECTS.map((project, index) => (
-        <li key={project.client} style={{ '--i': index, '--down': index > open ? 1 : 0 } as React.CSSProperties}>
+        <li key={project.client} style={{ '--i': index, '--odd': index % 2, '--down': open !== null && index > open ? 1 : 0 } as React.CSSProperties}>
           <a
             href={project.href}
             className={`bar bg-ground text-ink ${project.tone} ${project.layout}`}
@@ -23,7 +28,7 @@ export function Bars() {
             }}
             onClick={(event) => {
               // With no hover, the first tap opens a closed bar and the second follows the link.
-              if (!wasOpen.current && matchMedia('(min-width: 64rem)').matches) event.preventDefault()
+              if (!wasOpen.current && matchMedia('(min-width: 72rem)').matches) event.preventDefault()
               wasOpen.current = true
               setOpen(index)
             }}
