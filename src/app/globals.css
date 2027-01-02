@@ -2103,6 +2103,11 @@
   text-align: center;
   text-wrap: balance;
   cursor: pointer;
+  /* Fast taps must not zoom the page, select the name or flash grey. */
+  touch-action: manipulation;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
   transition:
     transform var(--quick) var(--ease),
     color var(--quick) var(--ease);
@@ -2171,6 +2176,17 @@
   }
   /* Shrinking would show the nine cuts as thin lines. */
   .key:last-child:hover {
+    transform: translateY(4px);
+  }
+}
+/* The same under a finger (keyboard.tsx): down at once, up at the normal speed. */
+.key[data-pressed] {
+  transform: translateY(4px) scale(0.97);
+  color: var(--coral);
+  transition-duration: 70ms;
+}
+@media (max-width: 47.99rem) {
+  .key[data-pressed]:last-child {
     transform: translateY(4px);
   }
 }
@@ -2568,6 +2584,8 @@ a.button.sr-only:focus-visible {
   }
   .key:hover,
   .key:last-child:hover,
+  .key[data-pressed],
+  .key[data-pressed]:last-child,
   .button:active {
     transform: none;
   }

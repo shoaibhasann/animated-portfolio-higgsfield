@@ -2,6 +2,7 @@ import Image from 'next/image'
 import { Bars } from './bars'
 import { Comic } from './comic'
 import { INTRO } from './intro'
+import { Keyboard } from './keyboard'
 import { Contact, TopMenu, WhatsAppButton } from './parts'
 import { SKILLS } from './skills'
 import { TinString } from './tin-string'
@@ -169,7 +170,7 @@ export default function Home() {
             </div>
             <div className="wrap mt-16 lg:mt-24">
               <h3 className="text-heading font-semibold tracking-tight">The tools I build with</h3>
-              <ul className="keyboard mt-8 lg:mt-12">
+              <Keyboard className="mt-8 lg:mt-12">
                 {SKILLS.map((skill) => (
                   <li key={skill.name} className="key">
                     <svg viewBox="0 0 24 24" aria-hidden="true">
@@ -179,7 +180,7 @@ export default function Home() {
                     {skill.name}
                   </li>
                 ))}
-              </ul>
+              </Keyboard>
             </div>
           </section>
         </main>
